@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.85cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[unicode]{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{\textbf{Beyond the Vacuum Null Cone: Exact 24-Cell Light-Cone Decomposition, Covariant AeST Raychaudhuri Phase-Space Obstructions, and Matter-Dressed Black-Hole Logarithmic Entropy}}
+
+\author{Jozsef Olcsak\\[0.25em]
+\small Independent Researcher $\cdot$ ORCID: \href{https://orcid.org/0009-0003-7311-6522}{0009-0003-7311-6522}\\
+\small Tau Core Research Program --- Paper 33 (\texttt{v1.0.0})}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A recent preprint by Chandrasekaran (\texttt{arXiv:2611.34924}) proposes a background-independent canonical quantization of four-dimensional \emph{pure vacuum} general relativity on intersecting null cones bounding a causal diamond, using the vacuum Sachs--Raychaudhuri focusing constraint to eliminate the conformal null-cone metric mode, soften ultraviolet graviton-pair divergences via $\exp(-c_{\mathrm{Raych}} G_N \omega^2)$ focusing damping, and recover Bekenstein--Hawking entropy together with Sen's pure-gravity logarithmic correction $+\frac{106}{45}\ln A_H$ in the summed-angular-momentum ensemble. Here we execute a deterministic, single-command-verified (\texttt{python3 -W error}, \texttt{rc = 0}) four-pillar mathematical audit testing whether vacuum null-cone quantization is an exact subsector of the Tau Core framework---which unifies discrete 4D 24-cell ($D_4/F_4$) causal kinematics, 4-simplex $\mathrm{Spin}(10)$ chiral matter, and covariant Aether-Scalar-Tensor (\texttt{AeST}) infrared gravity---and what exact obstructions arise once realistic dark-sector and Standard Model fields are turned on.
+First (\textbf{Pillar~I}), under Lorentzian signature $\eta = \mathrm{diag}(-1,1,1,1)$, we prove that the $24$ roots of $D_4$ ($|W(D_4)|=192$, spatial octahedral subgroup $|O_h|=48$) split identically into $6$ future-directed null + $6$ past-directed null + $12$ equal-time spacelike + $0$ timelike vectors, with isotropic celestial-octahedron moment tensor $M_{\mathrm{fut}}^{\mu\nu} = \mathrm{diag}(6,2,2,2)$. Solving for the unique continuum-matching wave stencil $-\Box_{D_4}$ fixes $(w_{\mathrm{null}}, w_{\mathrm{space}}) = (-1/6, +1/3)$ (whose equal-time spacelike links induce a tiny $\mathcal{O}(a^2 k^4)$ UV-superluminal dispersion shift, rigorously distinguished from the kinematic null-root cone), while symbolic parity-cancelled summation over the pure null-root causal diamond $\mathcal{D}_{D_4}(T)$ proves an exact discrete horizon area law $|\partial\mathcal{B}_{D_4}(T)| = 4T^2 + 2$ ($T\ge 1$) alongside $|\mathcal{D}_{D_4}(T)| = \frac{1}{3}(T+1)^2[(T+1)^2+2]$.
+Second (\textbf{Pillar~II}), on arbitrary curved 4D double-null geometries prior to geodesic caustics, we prove a \textbf{Curved Vacuum Subset Theorem}: for hypersurface-orthogonal synchronous $A_\mu = -\partial_\mu T_s(u,v)$, constant $\phi$, and $\mathcal{F}(0,0)=0$, the covariant Skordis--Z\l{}o\'snik \texttt{AeST} stress tensor satisfies $T_{vv}^{\mathrm{AeST}} \equiv 0$, reducing exactly to the vacuum Raychaudhuri constraint $R_{vv}=0$. Conversely, full 4D Euler--Lagrange variation on the unit-norm surface $g^{\mu\nu}A_\mu A_\nu = -1$ (verified identically via both Lagrange-multiplier elimination and direct norm substitution for general $\mathcal{F}(\mathcal{Y},\mathcal{Q})$ and $A_A\neq 0$) uncovers \textbf{nine linear second-derivative Palatini terms} in $8\pi G T_{vv}^{\mathrm{AeST}}$---four scalar terms proportional to $(2-K_B)$ and five vector terms proportional to $K_B$---whose combined norm $\sqrt{(2-K_B)^2 + K_B^2} \ge \sqrt{2} > 0$ never vanishes for any real $K_B \in \mathbb{R}$, establishing an unconditional \texttt{PROVEN NO-GO} against pure single-null-cone vacuum phase-space reduction once \texttt{AeST} is excited.
+Third (\textbf{Pillar~III}), deriving the Seeley--DeWitt $a_4(x)$ heat-kernel traces from first principles on 4D Ricci-flat Schwarzschild ($K=48M^2/r^6$, $\chi(\mathbb{R}^2\times S^2)=2$, $b_1=0$), we reproduce Christensen--Duff and Sen's exact rational numerators $N_{90} = (+2_{\mathrm{scalar}}, +7_{\mathrm{Dirac}}, -26_{U(1)}, -24_{\mathrm{Proca}}, +424_{\mathrm{graviton}})$ across all three rotational ensembles ($\text{summed-}\vec{J}$, fixed $J_z=0$, and $SO(3)$ singlet $j=0$), prove that curved-bundle Stueckelberg/Proca spin-1 modes reverse the sign of naive spin-0 counting ($\Delta N_{90} = -24$ vs.\ $+6$), and establish a sharp 8-rung $C(\ln A_H)$ diagnostic ladder separating pure vacuum GR ($+\frac{106}{45} \approx +2.3556$) from astrophysical SM ($+\frac{803}{360}$ or $+\frac{199}{90}$), gapped-aether Tau Core ($+\frac{811}{360}$), luminal Proca \texttt{AeST} ($+\frac{253}{120}$ or $+\frac{763}{360}$, \texttt{CONDITIONAL}), UV $\mathrm{SM}+3\nu_R$ ($+\frac{8}{5}$), and Branch~II Split-SUSY ($+\frac{136}{45} \approx +3.0222$).
+Fourth (\textbf{Pillar~IV}), we derive the exact directional null Brillouin cutoff of the reciprocal 24-cell, $\omega_{\mathrm{BZ}}(\hat{n}) = \frac{2\pi}{a(1+|\hat{n}_x|+|\hat{n}_y|+|\hat{n}_z|)} \in [(\sqrt{3}-1)\tfrac{\pi}{a}, \tfrac{\pi}{a}] = [0.2649, 0.3618]\,M_{\mathrm{Pl}}$ at $a = \ell_* = \sqrt{24\pi}\,\ell_P$, compare unreduced $G_N\omega_{\mathrm{BZ}}^2 < 1$ against reduced Einstein $8\pi G_N\omega_{\mathrm{BZ}}^2 > 1$, and verify super-exponential convergence to the continuum damped integral as $a/\ell_P \to 0$.
+\end{abstract}
+
+\paragraph{Publication audit: assumptions, claim boundaries, and open gates.}
+In accordance with the workspace verification charter, every statement in this paper is segregated into four strict epistemic tiers (\texttt{PROVEN}, \texttt{PROVEN NO-GO}, \texttt{CONDITIONAL}, \texttt{OPEN}) and verified deterministically by \path{scripts/verify_paper33_null_cone_24cell_aest_bridge.py} (\texttt{python3 -W error -B}, \texttt{rc = 0}):
+\begin{itemize}
+    \item \texttt{PROVEN}: Exact Lorentzian $24 = 6+6+12+0$ light-cone split of $D_4$, unique $-\Box_{D_4}$ stencil weights $(-1/6,+1/3)$ and trigonometric dispersion, exact symbolic causal-diamond polynomials $|\partial\mathcal{B}_{D_4}(T)|=4T^2+2$ and $|\mathcal{D}_{D_4}(T)|=\frac{1}{3}(T+1)^2[(T+1)^2+2]$; the local Curved Double-Null Vacuum Subset Theorem ($T_{vv}^{\mathrm{AeST}}\equiv 0$ prior to caustics); exact equivalence of constrained (Method~A) and norm-eliminated (Method~B) 4D metric variations and the complete 9-term linear second-derivative Palatini obstruction across all $K_B\in\mathbb{R}$; first-principles Seeley--DeWitt $a_4(x)$ reproduction of Sen's three rotational ensembles and the curved Stueckelberg/Proca $\Delta N_{90}=-24$ spin-1 shift; and the exact 4D reciprocal-24-cell directional null Brillouin cutoff $\omega_{\mathrm{BZ}}(\hat{n})$.
+    \item \texttt{PROVEN NO-GO}: Single-null-cone vacuum-GR phase-space reduction cannot accommodate dynamically excited covariant \texttt{AeST} fields for \emph{any} real $K_B\in\mathbb{R}$ without enlarging the canonical phase space and resolving cross-cone ($\partial_u\partial_v$) and along-cone ($\partial_v^2$) second derivatives; likewise, modeling the three perturbations of a luminal unit-timelike vector on a curved horizon as three minimally coupled spin-0 scalars ($\Delta N_{90}=+6$) violates curved tangent-bundle Stueckelberg equivalence ($\Delta N_{90}=-24$) and gets the sign of the vector 1-loop shift backward.
+    \item \texttt{CONDITIONAL}: Horizon logarithmic entropy values for astrophysical black holes in luminal Stueckelberg/Proca \texttt{AeST} ($+253/120$ minimal 6-DOF; $+763/360$ extended $+\sigma_{\mathrm{scr}}$) assume an idealized luminal Laplace-type kinetic operator ($c_T=c_V=c_S=1$) with negligible background static acceleration $J_\mu$ across the macro-horizon; similarly, whether the 24-cell Brillouin cutoff precedes continuum Raychaudhuri focusing saturation depends on the unreduced ($c_{\mathrm{Raych}}=1 \implies G_N\omega_{\mathrm{BZ}}^2 \in [0.0702,0.1309] < 1$) vs.\ reduced Einstein ($c_{\mathrm{Raych}}=8\pi \implies 8\pi G_N\omega_{\mathrm{BZ}}^2 \in [1.763,3.290] > 1$) normalization of the focusing exponent.
+    \item \texttt{OPEN}: Rigorous operator-algebraic convergence of the interacting 4D Lorentzian 24-cell path integral as $a\to 0$ to a continuum type-I causal-diamond von Neumann factor, exact non-Laplace heat-kernel asymptotics for non-luminal unit-timelike vectors with $J_\mu\neq 0$, and independent external human peer review of both \texttt{arXiv:2611.34924} and the Tau Core series. Accordingly, \texttt{NATURE\_LEVEL\_CLOSURE = false}.
+\end{itemize}
+
+\section{Introduction: Vacuum Null-Cone Quantization vs.\ Matter--Gravity Unification}
+Quantizing gravitational degrees of freedom directly on null hypersurfaces has a distinguished history stretching from Sachs's characteristic initial-value formulation \cite{Sachs1961} and Raychaudhuri's focusing equation \cite{Raychaudhuri1955} to null-boundary symmetries \cite{CFP2018} and horizon thermodynamics \cite{Wall2012}. In a notable recent preprint, Chandrasekaran \cite{Chandrasekaran2026} formulated an algebraic quantization of four-dimensional \emph{pure vacuum} general relativity on two intersecting light cones bounding a finite causal diamond. By integrating the null Raychaudhuri constraint $R_{vv}=0$ along the generators, that approach eliminates the conformal null-cone area mode in favor of transverse shear $\sigma_{AB}$, constructs a continuum Gaussian type-I factor Hilbert space, argues that non-perturbative $\exp(-c_{\mathrm{Raych}} G_N \omega^2)$ gravitational focusing renders 4D graviton-pair amplitudes ultraviolet-finite without extra dimensions, and recovers Bekenstein--Hawking horizon entropy $S_{\mathrm{BH}} = A_H/(4G_N\hbar)$ together with Sen's pure-gravity 1-loop logarithmic term $+\frac{106}{45}\ln A_H$ \cite{Sen2013}.
+
+At the same time, pure vacuum general relativity contains zero Standard Model fermions or gauge bosons, zero dark-matter/MOND galactic phenomenology, and zero early-universe inflationary or baryogenesis dynamics. By contrast, the Tau Core program (Papers~21--30 \cite{OlcsakP21,OlcsakP27,OlcsakP28,OlcsakP29,OlcsakP30}) addresses microscopic matter genesis, lattice ultraviolet completion, and astrophysical/cosmological gravity within a coupled architecture:
+\begin{enumerate}
+    \item a discrete 4D 24-cell ($D_4/F_4$) lattice regularization with fourth-order Euclidean continuum isotropy \cite{OlcsakP27,OlcsakP29} and a 4-simplex ($\partial\sigma_4$) Clifford $\mathrm{Spin}(10)$ chiral fermion + Yukawa sector \cite{OlcsakP30}; and
+    \item a covariant infrared Aether-Scalar-Tensor (\texttt{AeST}) effective theory \cite{SkordisZlosnik2021,Bataki2023,OlcsakP28} built on a fundamental unit-timelike 1-form $A_\mu$ ($g^{\mu\nu}A_\mu A_\nu = -1$) and scalar $\phi$.
+\end{enumerate}
+
+A natural structural question immediately arises: \emph{Is Chandrasekaran's continuum vacuum null-cone framework mathematically an exact subset of Tau Core, or do the two programs collide?} In this paper we prove that the exact mathematical answer is two-sided and sharply informative:
+\begin{itemize}
+    \item \textbf{Exact kinematic and vacuum-limit inclusion (\texttt{PROVEN}):} At the discrete level, the 24-cell root system already carries an intrinsic 12-ray Lorentzian light cone generating exact causal diamonds with an area-scaling waist horizon $|\partial\mathcal{B}_{D_4}(T)| = 4T^2+2$. At the continuum level, whenever the covariant \texttt{AeST} condensate lies in its unexcited synchronous configuration ($A_\mu = -\partial_\mu T_s$, $\phi = \text{const}$, $\mathcal{F}(0,0)=0$) and Standard Model excitations vanish, $T_{vv}^{\mathrm{AeST}} \equiv 0$ holds identically on \emph{any} curved double-null spacetime prior to caustics, reducing Tau Core's null constraint directly to Chandrasekaran's vacuum Raychaudhuri equation.
+    \item \textbf{Unconditional dynamical departure beyond the vacuum (\texttt{PROVEN NO-GO}):} The moment $\phi$ or $A_\mu$ is dynamically perturbed off the synchronous vacuum slice, unit-timelike covariance injects \emph{nine} linear second-derivative Palatini terms into $8\pi G T_{vv}^{\mathrm{AeST}}$ that cannot simultaneously vanish for \emph{any} real coupling $K_B \in \mathbb{R}$, breaking single-cone vacuum phase-space reduction and shifting the 4D Schwarzschild logarithmic entropy away from $+\frac{106}{45}\ln A_H$ by exact, spin-sensitive rational increments.
+\end{itemize}
+
+\section{\texorpdfstring{Pillar I: Exact Lorentzian 24-Cell ($D_4$) Light-Cone Split and Causal Diamonds}{Pillar I: Exact Lorentzian 24-Cell (D4) Light-Cone Split and Causal Diamonds}}
+
+Consider the four-dimensional $D_4$ root system consisting of the $24$ integer vectors in $\mathbb{Z}^4$ of Euclidean squared length $2$, obtained as all permutations and sign choices of $(\pm 1, \pm 1, 0, 0)$. Its full Weyl symmetry group $W(D_4) = (\mathbb{Z}_2)^3 \rtimes S_4$ has order $|W(D_4)| = 8 \times 24 = 192$, while the spatial octahedral subgroup preserving the time axis $x^0$ has order $|O_h| = 2^3 \times 3! = 48$. Equipping $\mathbb{R}^{1,3}$ with Minkowski metric $\eta_{\mu\nu} = \mathrm{diag}(-1,+1,+1,+1)$, we obtain the exact Lorentzian causal partition of the 24-cell:
+
+\begin{theorem}[Lorentzian 24-Cell Light-Cone Decomposition and $-\Box_{D_4}$ Weights---\texttt{PROVEN}]
+\label{thm:d4-split}
+Under $\eta_{\mu\nu} = \mathrm{diag}(-1,1,1,1)$, the $24$ roots $r^\mu \in \Phi(D_4)$ partition into zero timelike roots ($\eta_{\mu\nu} r^\mu r^\nu < 0$), twelve null roots ($\eta_{\mu\nu} r^\mu r^\nu = 0$), and twelve equal-time spacelike roots ($\eta_{\mu\nu} r^\mu r^\nu = +2$):
+\begin{equation}
+    \Phi(D_4) = \Phi_{\mathrm{null}}^+ \sqcup \Phi_{\mathrm{null}}^- \sqcup \Phi_{\mathrm{space}}, \qquad
+    |\Phi_{\mathrm{null}}^+| = 6,\quad |\Phi_{\mathrm{null}}^-| = 6,\quad |\Phi_{\mathrm{space}}| = 12,\quad |\Phi_{\mathrm{time}}| = 0,
+    \label{eq:d4-partition}
+\end{equation}
+where $\Phi_{\mathrm{null}}^\pm = \{(\pm 1, \pm 1, 0, 0),\, (\pm 1, 0, \pm 1, 0),\, (\pm 1, 0, 0, \pm 1)\}$ form regular spatial octahedra on the celestial slices $r^0 = \pm 1$ with second-moment tensor $M_{\mathrm{fut}}^{\mu\nu} = \sum_{r\in\Phi_{\mathrm{null}}^+} r^\mu r^\nu = \mathrm{diag}(6,2,2,2)$, while $\Phi_{\mathrm{space}} = \{(0, \pm 1, \pm 1, 0),\, (0, \pm 1, 0, \pm 1),\, (0, 0, \pm 1, \pm 1)\}$ forms a spatial cuboctahedron at $r^0 = 0$. Furthermore, for a plane wave $e^{i(-\omega t + \mathbf{k}\cdot\mathbf{x})}$ on lattice spacing $a$, the general $O_h$-invariant 24-root difference operator
+\begin{equation}
+    (-\Box_{D_4} f)(x) = \frac{1}{a^2}\sum_{r \in \Phi(D_4)} w(r)\,\bigl[f(x) - f(x + a r)\bigr]
+\end{equation}
+reproduces the continuum hyperbolic wave symbol $\sigma(-\Box)(\omega,\mathbf{k}) = -\omega^2 + |\mathbf{k}|^2 + \mathcal{O}(a^2)$ if and only if
+\begin{equation}
+    w_{\mathrm{null}} = -\frac{1}{6}, \qquad w_{\mathrm{space}} = +\frac{1}{3}.
+    \label{eq:box-weights}
+\end{equation}
+\end{theorem}
+
+Setting $\sigma(-\Box_{D_4})(\omega,\mathbf{k}) = 0$ with $c_\mu \equiv \cos(a k_\mu)$ yields the exact closed-form lattice dispersion relation
+\begin{equation}
+    \cos(a\omega) = \frac{2(c_x c_y + c_x c_z + c_y c_z) - 3}{c_x + c_y + c_z}
+    \;\Longrightarrow\;
+    \omega^2 = |\mathbf{k}|^2 + \frac{a^2}{12}\Bigl(|\mathbf{k}|^4 + k_x^4 + k_y^4 + k_z^4\Bigr) + \mathcal{O}(a^4 k^6).
+    \label{eq:d4-dispersion}
+\end{equation}
+Equation~\eqref{eq:d4-dispersion} highlights an essential physical distinction verified in Gate~2 of our code audit: because $-\Box_{D_4}$ requires the $12$ equal-time ($r^0=0$) spacelike links with $w_{\mathrm{space}}=+1/3$ to cancel the spatial overshoot of $M_{\mathrm{fut}}^{ij}=2\delta^{ij}$, its continuum-matching stencil exhibits an $\mathcal{O}(a^2 k^4) > 0$ UV-superluminal group-velocity correction. By contrast, a strictly causal \emph{kinematic} discrete light cone is generated exclusively by directed walks along the $6$ future-null roots $\Phi_{\mathrm{null}}^+$ and $6$ past-null roots $\Phi_{\mathrm{null}}^-$.
+
+\begin{theorem}[Exact Kinematic 24-Cell Causal-Diamond Polynomials---\texttt{PROVEN}]
+\label{thm:causal-diamond}
+Let $J_{\mathrm{null}}^+(0)$ denote the set of $D_4$ lattice sites reachable from the origin in $t \ge 0$ steps along $\Phi_{\mathrm{null}}^+$, and define the discrete symmetric causal diamond of half-height $T \in \mathbb{Z}_{\ge 1}$ between $(0,\mathbf{0})$ and $(2T,\mathbf{0})$ by $\mathcal{D}_{D_4}(T) = J_{\mathrm{null}}^+(0) \cap J_{\mathrm{null}}^-(2T,\mathbf{0})$, with waist 3-ball $\mathcal{B}_{D_4}(T) = \{x \in \mathcal{D}_{D_4}(T) : x^0 = T\}$ and octahedral waist horizon boundary $\partial\mathcal{B}_{D_4}(T) = \{(T,\mathbf{x}) \in \mathcal{B}_{D_4}(T) : |x_1|+|x_2|+|x_3| = T\}$. By exact parity-restricted lattice enumeration ($x_1+x_2+x_3 \equiv t \pmod 2$, $|x_1|+|x_2|+|x_3|\le t$), the odd/even floor terms cancel identically, yielding single closed-form polynomials valid for all $T \ge 1$:
+\begin{equation}
+    |\partial\mathcal{B}_{D_4}(T)| = 4T^2 + 2, \qquad
+    |\mathcal{B}_{D_4}(T)| = \frac{2}{3}T^3 + 2T^2 + \frac{7}{3}T + 1, \qquad
+    |\mathcal{D}_{D_4}(T)| = \frac{(T+1)^2\bigl[(T+1)^2 + 2\bigr]}{3}.
+    \label{eq:diamond-polys}
+\end{equation}
+\end{theorem}
+
+Table~\ref{tab:diamond} displays the exact site counts for $T=1,\dots,6$ (cross-checked by brute-force 4D breadth-first search up to $T=14$, $|\mathcal{D}_{D_4}(14)| = 17{,}025$). For every finite $T$, a single local spin or fermionic multiplet of dimension $d_{\mathrm{loc}}$ per waist-horizon site endows the causal diamond boundary with a manifestly finite Hilbert space $\dim\mathcal{H}_{\partial\mathcal{B}}(T) = d_{\mathrm{loc}}^{\,4T^2+2}$ obeying an exact discrete Bekenstein--Hawking area law $\ln\dim\mathcal{H}_{\partial\mathcal{B}}(T) = (4T^2+2)\ln d_{\mathrm{loc}} \propto A_{\mathrm{waist}}/a^2$ without invoking an \emph{ad hoc} continuum brick-wall regulator.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact kinematic causal-diamond lattice counts on the 4D Lorentzian 24-cell ($D_4$) generated by the $6$ future-null and $6$ past-null octahedral roots, verifying Theorem~\ref{thm:causal-diamond} against 4D breadth-first search (\texttt{PROVEN}).}
+\label{tab:diamond}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Half-height $T$ & Apex $2T$ & Waist horizon $|\partial\mathcal{B}_{D_4}(T)|$ & Waist 3-ball $|\mathcal{B}_{D_4}(T)|$ & Causal diamond $|\mathcal{D}_{D_4}(T)|$ & Area/4-vol ratio \\
+\midrule
+$1$ & $2$  & $6$   & $6$   & $8$   & $0.7500$ \\
+$2$ & $4$  & $18$  & $19$  & $33$  & $0.5455$ \\
+$3$ & $6$  & $38$  & $44$  & $96$  & $0.3958$ \\
+$4$ & $8$  & $66$  & $85$  & $225$ & $0.2933$ \\
+$5$ & $10$ & $102$ & $146$ & $456$ & $0.2237$ \\
+$6$ & $12$ & $146$ & $231$ & $833$ & $0.1753$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Pillar II: Curved Vacuum Subset Theorem and 9-Term AeST Raychaudhuri Obstruction}
+
+To test whether continuum null-cone quantization \cite{Chandrasekaran2026} embeds inside covariant \texttt{AeST} \cite{SkordisZlosnik2021}, consider a curved 4D double-null coordinate chart $(u,v,x^A)$ ($A\in\{x,y\}$) with metric
+\begin{equation}
+    ds^2 = \varepsilon\,h_{uu}(u,v,x^A)\,du^2 - 2 e^{\lambda_g(u,v,x^A)}\,du\,dv + \gamma_{AB}(u,v,x^C)\,dx^A dx^B,
+    \label{eq:double-null-metric}
+\end{equation}
+evaluated at $\varepsilon \to 0$ so that $u = \mathrm{const}$ is a null hypersurface generated by $\ell^\mu = (\partial_v)^\mu$ with $g_{vv}=0$ and inverse component $g^{vv} = -\varepsilon\,e^{-2\lambda_g} h_{uu} + \mathcal{O}(\varepsilon^2)$. Writing $\sqrt{\det\gamma_{AB}} = e^{\Omega}$, null expansion $\theta_v = \partial_v\Omega$, inaffinity $\kappa_v = \partial_v\lambda_g$, and traceless shear $\sigma_{AB}$, direct Christoffel/Ricci evaluation in \texttt{SymPy} reproduces the exact non-affine Sachs--Raychaudhuri equation (covariant under $v \mapsto f(V)$, $R_{VV} = [f'(V)]^2 R_{vv}$):
+\begin{equation}
+    R_{vv} = -\partial_v\theta_v + \kappa_v\theta_v - \frac{1}{2}\theta_v^2 - \sigma_{AB}\sigma^{AB} = 8\pi G_N\,T_{vv}.
+    \label{eq:sachs-raychaudhuri}
+\end{equation}
+In pure vacuum GR ($T_{vv}\equiv 0$), Eq.~\eqref{eq:sachs-raychaudhuri} is a purely geometric ODE determining $\Omega(v)$ along each single null generator $v$ from free shear data $\sigma_{AB}(v)$. Now couple gravity to the full covariant Skordis--Z\l{}o\'snik \texttt{AeST} action \cite{SkordisZlosnik2021},
+\begin{equation}
+    S_{\mathrm{AeST}} = \int \frac{d^4x\,\sqrt{-g}}{16\pi G_N}\Bigl[ R - \frac{K_B}{2}F_{\mu\nu}F^{\mu\nu} + 2(2 - K_B)J^\mu\nabla_\mu\phi - (2 - K_B)(1 + \lambda_s)\mathcal{Y} - \mathcal{F}(\mathcal{Y},\mathcal{Q}) - \lambda(g^{\mu\nu}A_\mu A_\nu + 1) \Bigr],
+    \label{eq:aest-action}
+\end{equation}
+where $F_{\mu\nu} = \nabla_\mu A_\nu - \nabla_\nu A_\mu$, $J_\mu = A^\alpha\nabla_\alpha A_\mu$, $\mathcal{Q} = A^\mu\nabla_\mu\phi$, and $\mathcal{Y} = (g^{\mu\nu} + A^\mu A^\nu)\nabla_\mu\phi\,\nabla_\nu\phi$. Varying $S_{\mathrm{AeST}}$ with respect to $h_{uu}$ at $\varepsilon=0$ yields $R_{vv} = \delta\mathcal{L}_1/\delta h_{uu} = 8\pi G_N T_{vv}^{\mathrm{AeST}}$ (verified against a canonical Klein--Gordon benchmark $\mathcal{L}_{\mathrm{KG}} = -8\pi G_N(\nabla\psi)^2 \implies R_{vv} = +8\pi G_N(\partial_v\psi)^2 \ge 0$).
+
+\begin{theorem}[Curved Double-Null Vacuum Subset Theorem---\texttt{PROVEN}]
+\label{thm:vacuum-subset}
+On any curved double-null spacetime \eqref{eq:double-null-metric} admitting a local synchronous time function $T_s(u,v)$ prior to timelike geodesic caustics ($\partial_u T_s > 0$, $\partial_v T_s > 0$) with $e^{\lambda_g} = 2(\partial_u T_s)(\partial_v T_s)$, the unexcited configuration $A_\mu = -\partial_\mu T_s$ (maintained on $g^{\mu\nu}A_\mu A_\nu = -1$ at $\mathcal{O}(\varepsilon)$ via $A_u(\varepsilon) = -\partial_u T_s + \frac{\varepsilon}{2}h_{uu} e^{-\lambda_g}\partial_v T_s$), $\phi = \mathrm{const}$, and $\mathcal{F}(0,0)=0$ satisfies $F_{\mu\nu}\big|_{\varepsilon=0} = 0$, $\mathcal{Q} = \mathcal{Y} = 0$, and $T_{vv}^{\mathrm{AeST}} \equiv 0$ identically for arbitrary curved transverse data $(\Omega,\gamma_{AB})$. Hence Chandrasekaran's vacuum Raychaudhuri constraint $R_{vv}=0$ is an exact zero-excitation subsector of covariant \texttt{AeST}.
+\end{theorem}
+
+What happens as soon as $\phi(u,v,x^A)$ or $A_\mu(u,v,x^A)$ departs from this synchronous vacuum? Because $A^\mu\nabla_\mu A_\nu$ contains the metric connection $\Gamma^\lambda_{\mu\nu}(g)$ while $g^{\mu\nu}A_\mu A_\nu = -1$ couples $A_u$ algebraically to $h_{uu}$, integrating by parts with respect to $\partial_\alpha h_{uu}$ generates Palatini metric-variation terms linear in second derivatives of $(\phi, A_\mu)$! Crucially, one must enforce the unit-norm constraint consistently: solving $\delta S_0/\delta A_u = 0$ for the Lagrange multiplier $\lambda$ after varying $h_{uu}$ (\textbf{Method~A}) gives the \emph{identical} on-norm stress tensor $T_{vv}^{\mathrm{AeST}}$ as eliminating $A_u(\varepsilon) = \frac{1 + A_A A^A - \varepsilon h_{uu} A_v^2}{2 A_v}$ directly inside \eqref{eq:aest-action} before varying $h_{uu}$ (\textbf{Method~B}), verified symbolically in \texttt{SymPy} for completely general $\mathcal{F}(\mathcal{Y},\mathcal{Q})$ and non-zero transverse $A_A \neq 0$. Notice that before eliminating $\lambda$, the raw off-shell $\partial_u\partial_v\phi$ coefficient is $-2(2-K_B)A_v^2$; eliminating $\lambda$ cancels exactly half of it, leaving $-(2-K_B)A_v^2$ alongside an along-cone $\partial_v^2\phi$ term and seven additional 4D terms:
+
+\begin{theorem}[Complete 9-Term Real-$K_B$ Palatini Obstruction---\texttt{PROVEN} / \texttt{PROVEN NO-GO}]
+\label{thm:palatini-nogo}
+On the unit-norm surface $g^{\mu\nu}A_\mu A_\nu = -1$ around $e^{\lambda_g}=1$, $\gamma_{AB}=\delta_{AB}$ with general $\mathcal{F}(\mathcal{Y},\mathcal{Q})$ and $A_v \neq 0$, exhaustive symbolic enumeration over all second derivatives of $(\phi, A_v, A_A)$ proves that $8\pi G_N T_{vv}^{\mathrm{AeST}}$ contains \textbf{nine} linear second-derivative operators:
+\begin{align}
+    \bigl(8\pi G_N T_{vv}^{\mathrm{AeST}}\bigr)_{\partial^2} &=
+    (2 - K_B)\Bigl[ -A_v^2\,\partial_u\partial_v\phi + \frac{1 + A_A A^A}{2}\,\partial_v^2\phi - A_v A^A\,\partial_A\partial_v\phi + A_v^2\,\Delta_\perp\phi \Bigr] \nonumber\\
+    &\quad + K_B\Bigl[ -A_v\,\partial_u\partial_v A_v - \frac{1 + A_A A^A}{2 A_v}\,\partial_v^2 A_v + A_v\,\Delta_\perp A_v + A^A\,\partial_v^2 A_A - A_v\,\partial_A\partial_v A^A \Bigr].
+    \label{eq:9term-palatini}
+\end{align}
+The 4-term scalar block vanishes if and only if $K_B = 2$ (where the scalar kinetic normalization degenerates), whereas the 5-term Maxwell/aether vector block vanishes if and only if $K_B = 0$ (where the vector kinetic term degenerates). Their combined dimensionless amplitude satisfies $\sqrt{(2-K_B)^2 + K_B^2} \ge \sqrt{2} > 0$ for every $K_B \in \mathbb{R}$, with zero real simultaneous roots. Furthermore, even on constant-$A_v$ configurations ($A_v = c_v, A_A = 0, \mathcal{F}=0$) with $\partial^2\phi = 0$, the remaining quadratic scalar flux
+\begin{equation}
+    \bigl(8\pi G_N T_{vv}^{\mathrm{AeST}}\bigr)_{(\partial\phi)^2} = (2 - K_B)(1 + \lambda_s)\Bigl[ \frac{1}{2}(\partial_v\phi)^2 - c_v^2(\partial_u\phi)(\partial_v\phi) \Bigr]
+    \label{eq:indefinite-flux}
+\end{equation}
+couples the null cone $u=\mathrm{const}$ to transverse cross-cone derivatives $\partial_u\phi$ with indefinite sign off shell. Consequently, pure single-null-cone vacuum phase-space reduction (\texttt{arXiv:2611.34924}) cannot close on excited covariant \texttt{AeST} for any real $K_B \in \mathbb{R}$.
+\end{theorem}
+
+\section{Pillar III: Matter-Dressed 4D Schwarzschild Logarithmic Entropy Ladder}
+
+A flagship benchmark of Ref.~\cite{Chandrasekaran2026} is its reproduction of the pure-gravity 1-loop logarithmic correction $+\frac{106}{45}\ln A_H$ to the entropy of a non-extremal 4D Schwarzschild black hole ($A_H \equiv 4\pi r_H^2 \equiv a^2$). By Sen's Euclidean path-integral theorem \cite{Sen2013}, the coefficient of $\ln A_H = 2\ln a$ for any massless (i.e.\ Compton wavelength $\gg r_H$) field theory on 4D Ricci-flat Schwarzschild ($R_{\mu\nu}=0$, Kretschmann scalar $K = R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma} = 48 G_N^2 M^2/r^6$, Euler characteristic $\chi(\mathbb{R}^2\times S^2) = \frac{1}{32\pi^2}\int K\sqrt{g}\,d^4x = 2$) is governed by the integrated Seeley--DeWitt $a_4(x)$ heat-kernel coefficient \cite{ChristensenDuff1978,Vassilevich2003} corrected for zero modes:
+\begin{equation}
+    a_4(E) = \frac{1}{(4\pi)^2\cdot 360}\,\mathrm{Tr}_V\bigl(60 R E + 180 E^2 + 30\,\Omega_{\mu\nu}\Omega^{\mu\nu} + 2 K I_V\bigr)\big|_{R_{\mu\nu}=0}, \quad
+    \Delta C(\ln a) = \int d^4x\sqrt{g}\,a_4 + \Delta C_{\mathrm{zm}}.
+    \label{eq:a4-general}
+\end{equation}
+Evaluating the representation traces $\mathrm{Tr}_V(\Omega_{\mu\nu}\Omega^{\mu\nu})$ and $E^2$ explicitly in \texttt{SymPy} on $\mathbb{R}^2\times S^2$ (where the first Betti number $b_1(\mathbb{R}^2\times S^2)=0$ guarantees zero normalizable $L^2$ 1-form zero modes on non-extremal 4D Schwarzschild, $\beta_{U(1)}=1$ causes zero $D=4$ $U(1)$ charge-projection log shift, and the $N_{\mathrm{grav}}=6$ Killing vectors of $\mathbb{R}^2\times S^2$ have scaling dimension $\beta_{\mathrm{grav}}=2$, contributing $\Delta C_{\mathrm{zm}}^{\mathrm{grav}}(\ln a) = (2-1)\times 6 = +6$ alongside Lichnerowicz + vector-ghost $a_4 = -\frac{58}{45}$ to give $-\frac{58}{45} + 6 = +\frac{212}{45}$) yields the exact numerators $N_{90}$ in $\Delta C(\ln a) = N_{90}/90$:
+\begin{equation}
+    N_{90}^{\mathrm{scalar}} = +2, \quad
+    N_{90}^{\mathrm{Weyl}} = +\frac{7}{2}\;\;(N_{90}^{\mathrm{Dirac}} = +7), \quad
+    N_{90}^{U(1)} = -26, \quad
+    N_{90}^{\mathrm{Proca}} = -24, \quad
+    N_{90}^{\mathrm{grav}} = +424.
+    \label{eq:n90-master}
+\end{equation}
+
+Two subtle physical distinctions emerge directly from Eq.~\eqref{eq:n90-master} and Sen's rotational partition-function projections \cite{Sen2013}:
+\begin{enumerate}
+    \item \textbf{Three rotational ensembles (\texttt{PROVEN}):} Summing over angular-momentum states $Z_{\mathrm{mixed}}(M) \propto \sum_{j\ge 0}(2j+1)^2 e^{-j(j+1)/(2 I T_H)}\,d_{\mathrm{sing}}(M)$ with $I T_H \propto r_H^2 \propto A_H$ yields zero ensemble shift ($\Delta C_{\mathrm{rot}}=0$, giving pure-GR $+\frac{106}{45}\ln A_H$ as quoted in Ref.~\cite{Chandrasekaran2026}), whereas fixing Cartan $J_z = 0$ subtracts $\frac{1}{2}\ln A_H$ ($+\frac{167}{90}\ln A_H$) and projecting onto true non-rotating $SO(3)$ singlets $j=0$ subtracts $\frac{3}{2}\ln A_H$ ($+\frac{77}{90}\ln A_H$).
+    \item \textbf{Curved tangent-bundle spin-1 reversal for luminal vectors (\texttt{PROVEN NO-GO} vs.\ \texttt{CONDITIONAL}):} In flat space, a unit-timelike vector perturbation carries $3$ spatial polarizations. However, modeling those $3$ polarizations on a curved Schwarzschild horizon as three minimally coupled spin-0 scalars ($3\times(+2) = +6$ in $N_{90}$) is a \texttt{PROVEN NO-GO}: on a curved manifold, covariant Stueckelberg/Proca decomposition splits a massive/unit-norm vector into a transverse gauge-fixed 1-form (carrying the curved Riemann endomorphism $E^\mu{}_\nu = R^\mu{}_\nu$ and spin-1 bundle curvature $\mathrm{Tr}\,\Omega^2 = -K$, contributing $-26$) plus one longitudinal scalar ($+2$), yielding $N_{90}^{\mathrm{Proca}} = -26 + 2 = -24$! Thus active luminal vector modes pull $C(\ln A_H)$ \emph{downward} by $-\frac{24}{180} = -\frac{2}{15}$, opposite in sign to naive scalar counting.
+\end{enumerate}
+
+Table~\ref{tab:entropy-ladder} compiles the complete 8-rung $C(\ln A_H)$ diagnostic ladder across horizon scales $r_H$: from pure vacuum GR ($+2.3556$), through astrophysical solar/supermassive black holes ($r_H \gtrsim \mathrm{km}$, where electrons, quarks, $W^\pm/Z^0$, and heavy neutrinos decouple, leaving the photon, rank-2 massless or massive $\nu_1$, and ultralight dark-sector modes), down to trans-electroweak/trans-seesaw primordial micro-black-holes ($r_H \ll M_t^{-1}, M_{\nu_R}^{-1}, M_S^{-1}$) where Tau Core's surviving Branch~II Low-$\tan\beta$ Split-SUSY spectrum \cite{OlcsakP30} flips the total matter shift positive to $+\frac{136}{45}\ln A_H \approx +3.0222\ln A_H$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact 1-loop logarithmic entropy coefficients $C(\ln A_H)$ for 4D non-extremal Schwarzschild black holes across field-content and horizon-scale regimes, derived via Eq.~\eqref{eq:n90-master}. Columns list $(n_S, n_W, n_{U(1)}, n_{\mathrm{Proca}})$ alongside the summed-$\vec{J}$, fixed-$J_z=0$, and $SO(3)$-singlet ($j=0$) ensembles.}
+\label{tab:entropy-ladder}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Model / Horizon Regime & $(n_S, n_W, n_{U(1)}, n_P)$ & $C_{\mathrm{sum}J}(\ln A_H)$ & Decimal & $C_{J_z=0}$ & $C_{j=0}$ & $\Delta C$ vs.\ GR & Tier \\
+\midrule
+1.\ Pure Vacuum GR \cite{Chandrasekaran2026,Sen2013} & $(0,0,0,0)$ & $+106/45$ & $+2.3556$ & $+167/90$ & $+77/90$ & $0$ & \texttt{PROVEN} \\
+2a.\ Astrophys.\ BH: SM ($m_{\nu_1} > T_H$) & $(0,0,1,0)$ & $+199/90$ & $+2.2111$ & $+77/45$ & $+32/45$ & $-0.1444$ & \texttt{PROVEN} \\
+2b.\ Astrophys.\ BH: SM (rank-2 $m_{\nu_1}=0$) & $(0,1,1,0)$ & $+803/360$ & $+2.2306$ & $+623/360$ & $+263/360$ & $-0.1250$ & \texttt{PROVEN} \\
+3.\ Astrophys.\ BH: Gapped-Aether Scalar--Helmholtz & $(2,1,1,0)$ & $+811/360$ & $+2.2528$ & $+631/360$ & $+271/360$ & $-0.1028$ & \texttt{COND.} \\
+4a.\ Astrophys.\ BH: Minimal 6-DOF \texttt{AeST} (Proca) & $(1,1,1,1)$ & $+253/120$ & $+2.1083$ & $+193/120$ & $+73/120$ & $-0.2472$ & \texttt{COND.} \\
+4b.\ Astrophys.\ BH: Extended \texttt{AeST}$+\sigma_{\mathrm{scr}}$ (Proca) & $(2,1,1,1)$ & $+763/360$ & $+2.1194$ & $+583/360$ & $+223/360$ & $-0.2361$ & \texttt{COND.} \\
+5.\ Micro-BH UV: $\mathrm{SM}+3\nu_R$ ($r_H \ll M_t^{-1}, M_{\nu_R}^{-1}$) & $(4,48,12,0)$ & $+8/5$ & $+1.6000$ & $+11/10$ & $+1/10$ & $-0.7556$ & \texttt{PROVEN} \\
+6.\ Micro-BH UV: Branch~II $\mathrm{MSSM}+3\nu_R$ ($n_{3/2}=0$) & $(104,64,12,0)$ & $+136/45$ & $+3.0222$ & $+227/90$ & $+137/90$ & $+0.6667$ & \texttt{COND.} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Pillar IV: Reciprocal-24-Cell Null Brillouin Cutoff vs.\ Raychaudhuri Damping}
+
+In perturbative quantum gravity ($G_N \to 0$ prior to high-frequency null integration), longitudinal graviton-pair exchange diverges logarithmically as $\int_0^\infty \frac{\omega}{\omega^2+\mu^2}\,d\omega = \infty$. Retaining non-perturbative gravitational focusing inserts a Gaussian damping factor $\exp(-c_{\mathrm{Raych}} G_N \omega^2)$ \cite{Chandrasekaran2026}, yielding the exact closed-form exponential-integral identity (verified to $2.22\times 10^{-16}$ against numerical quadrature in Gate~1D):
+\begin{equation}
+    I(\varepsilon_r; \omega_{\mathrm{cut}}, \mu) \equiv \int_0^{\omega_{\mathrm{cut}}} \frac{\omega}{\omega^2 + \mu^2}\,e^{-\varepsilon_r \omega^2}\,d\omega
+    = \frac{1}{2}\,e^{\varepsilon_r \mu^2}\Bigl[ E_1(\varepsilon_r \mu^2) - E_1\bigl(\varepsilon_r(\omega_{\mathrm{cut}}^2 + \mu^2)\bigr) \Bigr],
+    \label{eq:expint-identity}
+\end{equation}
+where $\varepsilon_r = c_{\mathrm{Raych}} G_N$ and $\lim_{\omega_{\mathrm{cut}}\to\infty} I(\varepsilon_r;\omega_{\mathrm{cut}},\mu) = \frac{1}{2}e^{\varepsilon_r\mu^2} E_1(\varepsilon_r\mu^2) = \frac{1}{2}[-\ln(\varepsilon_r\mu^2) - \gamma_E] + \mathcal{O}(\varepsilon_r\mu^2\ln(\varepsilon_r\mu^2))$, confirming non-commutativity of the perturbative $\varepsilon_r\to 0$ expansion and UV integration.
+
+In Tau Core, the 4D $D_4$ lattice ($V_{\mathrm{cell}} = 2a^4$) supplies an \emph{independent, purely geometric} hard UV boundary: its reciprocal lattice $2\pi D_4^*$ is generated by $(2\pi/a)(\pm 1,0,0,0)$ ($8$ vectors) and $(2\pi/a)(\pm\frac{1}{2},\pm\frac{1}{2},\pm\frac{1}{2},\pm\frac{1}{2})$ ($16$ vectors), whose Wigner--Seitz First Brillouin Zone is a regular reciprocal 24-cell bounded by $|k_\mu| \le \pi/a$ and $\sum_{\mu=0}^3 |k_\mu| \le 2\pi/a$. Evaluating the second inequality on a null ray $k^\mu = \omega(1,\hat{n})$ ($|\hat{n}|=1$, where $1 \le |\hat{n}_x|+|\hat{n}_y|+|\hat{n}_z| \le \sqrt{3}$ always dominates $|k_\mu|\le\pi/a$) yields the exact directional null Brillouin cutoff:
+\begin{equation}
+    \omega_{\mathrm{BZ}}(\hat{n}) = \frac{2\pi}{a\bigl(1 + |\hat{n}_x| + |\hat{n}_y| + |\hat{n}_z|\bigr)}
+    \in \left[(\sqrt{3}-1)\frac{\pi}{a},\; \frac{\pi}{a}\right].
+    \label{eq:omega-bz}
+\end{equation}
+Table~\ref{tab:uv-cutoff} evaluates Eq.~\eqref{eq:omega-bz} on the 24-cell induced-gravity relation $G_N/\ell_*^2 = 1/(24\pi) \implies \ell_*/\ell_P = \sqrt{24\pi} \approx 8.6832$ \cite{OlcsakP30} under both coordinate-step ($a = \ell_*$) and root-length ($\sqrt{2}a = \ell_*$) conventions. For unreduced $c_{\mathrm{Raych}} = 1$, $G_N\omega_{\mathrm{BZ}}^2 \in [0.0702, 0.1309] < 1$, so the 24-cell Brillouin boundary truncates trans-Planckian modes \emph{before} continuum focusing damping saturates; conversely, for reduced Einstein normalization $c_{\mathrm{Raych}} = 8\pi$, $8\pi G_N\omega_{\mathrm{BZ}}^2 \in [1.763, 3.290] > 1$, so Raychaudhuri focusing already suppresses the integrand by $\mathcal{O}(e^{-2}\text{--}e^{-3})$ inside the Brillouin zone (\texttt{CONDITIONAL}). Taking the formal continuum limit $a/\ell_P \to 0$ recovers the continuum damped integral super-exponentially ($|\Delta I| = 8.85\times 10^{-20}$ at $a = 0.5\,\ell_P$ and $8.26\times 10^{-72}$ at $a = 0.25\,\ell_P$, Figure~\ref{fig:main}d).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact directional 4D reciprocal-24-cell null Brillouin cutoffs $\omega_{\mathrm{BZ}}(\hat{n})$ from Eq.~\eqref{eq:omega-bz} at $\ell_* = \sqrt{24\pi}\,\ell_P$, comparing coordinate-step ($a=\ell_*$) and root-length ($\sqrt{2}a=\ell_*$) identifications against unreduced ($c_{\mathrm{Raych}}=1$) and reduced Einstein ($c_{\mathrm{Raych}}=8\pi$) focusing exponents.}
+\label{tab:uv-cutoff}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Lattice Scale Convention & $a/\ell_P$ & $\omega_{\mathrm{BZ}}^{\mathrm{body}}/M_{\mathrm{Pl}}$ & $\omega_{\mathrm{BZ}}^{\mathrm{axis}}/M_{\mathrm{Pl}}$ & $G_N\omega_{\mathrm{BZ}}^2$ ($c_{\mathrm{Raych}}=1$) & $8\pi G_N\omega_{\mathrm{BZ}}^2$ ($c_{\mathrm{Raych}}=8\pi$) \\
+\midrule
+Coordinate step $a = \ell_*$ & $8.6832$ & $0.2649$ & $0.3618$ & $[0.0702,\; 0.1309]$ & $[1.7630,\; 3.2899]$ \\
+Root length $\sqrt{2}a = \ell_*$ & $6.1400$ & $0.3746$ & $0.5117$ & $[0.1403,\; 0.2618]$ & $[3.5261,\; 6.5797]$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_paper33_null_cone_24cell_bridge_en.pdf}
+    \caption{\textbf{Four-pillar comparison between vacuum null-cone quantization and Tau Core.} (a)~Exact Lorentzian $24 = 6+6+12+0$ light-cone split of $D_4$ and kinematic causal-diamond area law $|\partial\mathcal{B}_{D_4}(T)| = 4T^2+2$. (b)~Curved Vacuum Subset Theorem ($T_{vv}^{\mathrm{AeST}}\equiv 0$) vs.\ the unconditional 9-term real-$K_B$ Palatini second-derivative obstruction $\sqrt{(2-K_B)^2+K_B^2} \ge \sqrt{2} > 0$. (c)~4D Schwarzschild 1-loop $C_{\mathrm{sum}J}(\ln A_H)$ diagnostic ladder across pure GR, SM, gapped-aether Tau Core, luminal Proca \texttt{AeST}, and Branch~II Split-SUSY. (d)~Reciprocal-24-cell null Brillouin cutoff bands vs.\ continuum Raychaudhuri focusing damping.}
+    \label{fig:main}
+\end{figure}
+
+\section{Synthesis and Comparative Verdict}
+
+Table~\ref{tab:synthesis} synthesizes our side-by-side audit of pure-vacuum null-cone quantization (\texttt{arXiv:2611.34924}) and Tau Core. Chandrasekaran's vacuum Raychaudhuri phase-space reduction represents a clean, mathematically consistent zero-excitation boundary limit of Tau Core (Theorem~\ref{thm:vacuum-subset}), while Tau Core's 4D 24-cell lattice supplies a concrete microscopic realization of finite causal-diamond area scaling (Theorem~\ref{thm:causal-diamond}) and geometric Brillouin UV finiteness (Eq.~\eqref{eq:omega-bz}). At the same time, Theorem~\ref{thm:palatini-nogo} and Table~\ref{tab:entropy-ladder} prove rigorously why any realistic unification of quantum gravity with the dark sector and the Standard Model must move \emph{beyond} the pure vacuum null cone: dynamical unit-timelike and matter fields obstruct single-cone vacuum reduction across all $K_B \in \mathbb{R}$, imprint spin-1 and fermionic shifts on black-hole logarithmic entropy, and connect ultraviolet quantum-gravity structure to falsifiable proton-decay (Hyper-K/DUNE), CMB lensing (\texttt{ACT DR6} / Simons Observatory), and galactic dynamics observables \cite{OlcsakP28,OlcsakP29,OlcsakP30}.
+
+\begin{table}[htbp]
+\centering
+\caption{Side-by-side structural comparison between vacuum null-cone quantization (\texttt{arXiv:2611.34924}) and the coupled Tau Core framework verified in Pillars~I--IV.}
+\label{tab:synthesis}
+\smallskip
+\footnotesize
+\begin{tabular}{@{}p{3.2cm}p{5.5cm}p{6.4cm}@{}}
+\toprule
+Physical / Mathematical Axis & Vacuum Null-Cone GR (\texttt{arXiv:2611.34924}) & Tau Core Architecture (Papers 21--33) \\
+\midrule
+Causal diamond \& area law & Continuum intersecting null cones; finite $\dim\mathcal{H}$ inferred via focusing & Discrete $D_4$ $6+6$ null octahedron: $|\partial\mathcal{B}_{D_4}(T)|=4T^2+2$, $|\mathcal{D}_{D_4}(T)|=\frac{1}{3}(T+1)^2[(T+1)^2+2]$ (\texttt{PROVEN}) \\
+Raychaudhuri reduction & Exact in pure vacuum ($R_{vv}=0 \implies \Omega[\sigma_{AB}]$) & Exact in curved synchronous vacuum ($T_{vv}^{\mathrm{AeST}}\equiv 0$); obstructed by 9 Palatini $\partial^2$ terms for all $K_B\in\mathbb{R}$ when excited (\texttt{PROVEN NO-GO}) \\
+Matter \& dark sector & Zero SM fermions/gauge bosons, zero DM/MOND & 4-simplex $\mathrm{Spin}(10)$ $\mathbf{16}$ + Low-$\tan\beta$ Split-SUSY + 100\% geometric \texttt{AeST} condensate \\
+4D BH $\ln A_H$ ($\text{summed-}\vec{J}$) & Pure graviton only: $+\frac{106}{45} \approx +2.3556$ & Scale-dependent ladder: $+2.2528$ (Scalar--Helmholtz), $+2.1083/+2.1194$ (Proca \texttt{AeST}), $+3.0222$ (UV Branch~II) \\
+UV graviton finiteness & Continuum focusing damping $e^{-c_{\mathrm{Raych}}G_N\omega^2}$ & Directional reciprocal-24-cell Brillouin cutoff $\omega_{\mathrm{BZ}}(\hat{n}) \in [0.265, 0.362]\,M_{\mathrm{Pl}}$ + focusing damping \\
+Empirical falsifiability & Planckian-only; zero near-term observables & Hyper-K/DUNE $p\to\pi^+\bar\nu$, $m_h=125.25\;\mathrm{GeV}$, \texttt{SPARC} RAR, \texttt{ACT DR6} CMB lensing, void ISW \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility.}
+Running \texttt{python3 -W error -B} on \path{scripts/verify_paper33_null_cone_24cell_aest_bridge.py} and \path{scripts/generate_paper33_figures.py} regenerates all symbolic proofs, numerical tables, JSON diagnostics, and Figure~\ref{fig:main} from scratch in $\sim 12\;\mathrm{s}$ with zero external dependencies beyond \texttt{NumPy}, \texttt{SciPy}, \texttt{SymPy}, and \texttt{Matplotlib}.
+
+\begin{thebibliography}{99}\small
+\bibitem{Chandrasekaran2026}
+V.~Chandrasekaran, ``An algebraic quantization of gravity from the null cone,'' Stanford University / Leinweber Institute preprint, \texttt{arXiv:2611.34924} (November 2026).
+
+\bibitem{Sachs1961}
+R.~K.~Sachs, ``Gravitational waves in general relativity.\ VI.\ The outgoing radiation condition,'' \emph{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{264}, 309--338 (1961).
+
+\bibitem{Raychaudhuri1955}
+A.~Raychaudhuri, ``Relativistic cosmology.\ I,'' \emph{Phys.\ Rev.} \textbf{98}, 1123--1126 (1955).
+
+\bibitem{CFP2018}
+V.~Chandrasekaran, \'E.~\'E.~Flanagan, and K.~Prabhu, ``Symmetries and charges of general relativity at null boundaries,'' \emph{JHEP} \textbf{11}, 125 (2018), \texttt{arXiv:1807.11499}.
+
+\bibitem{Wall2012}
+A.~C.~Wall, ``A proof of the generalized second law for rapidly changing fields and arbitrary horizon slices,'' \emph{Phys.\ Rev.\ D} \textbf{85}, 104049 (2012), \texttt{arXiv:1105.3445}.
+
+\bibitem{Sen2013}
+A.~Sen, ``Logarithmic corrections to Schwarzschild and other non-extremal black hole entropy in different dimensions,'' \emph{JHEP} \textbf{04}, 156 (2013), \texttt{arXiv:1205.0971}.
+
+\bibitem{ChristensenDuff1978}
+S.~M.~Christensen and M.~J.~Duff, ``Axial and conformal anomalies for arbitrary spin in gravity and supergravity,'' \emph{Phys.\ Lett.\ B} \textbf{76}, 571--574 (1978).
+
+\bibitem{Vassilevich2003}
+D.~V.~Vassilevich, ``Heat kernel expansion: user's manual,'' \emph{Phys.\ Rept.} \textbf{388}, 279--360 (2003), \texttt{arXiv:hep-th/0306138}.
+
+\bibitem{SkordisZlosnik2021}
+C.~Skordis and T.~Z\l{}o\'snik, ``New relativistic theory for modified Newtonian dynamics,'' \emph{Phys.\ Rev.\ Lett.} \textbf{127}, 161302 (2021), \texttt{arXiv:2007.00082}.
+
+\bibitem{Bataki2023}
+M.~Bataki, C.~Skordis, and T.~Z\l{}o\'snik, ``Aether scalar tensor theory: Linear stability on Minkowski space,'' \emph{Phys.\ Rev.\ D} \textbf{108}, 124070 (2023), \texttt{arXiv:2307.15126}.
+
+\bibitem{OlcsakP21}
+J.~Olcsak, ``Tau Core Paper~21: Black Holes, Big Bounce, and Cosmic Expansion in Painlev\'e--Gullstrand Fluid Geometry,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24371529}{10.5281/zenodo.24371529}.
+
+\bibitem{OlcsakP27}
+J.~Olcsak, ``Tau Core Paper~27: 24-Cell $D_4/F_4$ Continuum Limit and Fourth-Order Lorentz Isotropy,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24477434}{10.5281/zenodo.24477434}.
+
+\bibitem{OlcsakP28}
+J.~Olcsak, ``Tau Core Paper~28 (\texttt{v4.5.0}): Multi-Terminal Cosmology, ACT DR6 Lensing, Hubble Clock Diagnostics, and Void ISW Tests,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24564934}{10.5281/zenodo.24564934}.
+
+\bibitem{OlcsakP29}
+J.~Olcsak, ``Tau Core Paper~29 (\texttt{v3.6.0}): Frontier Closures, Q-DEC/T-DEC Pointer Readout, Wald--Noether Entropy, and 24-Cell FAST-PT Lightcone Forecasts,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24564944}{10.5281/zenodo.24564944}.
+
+\bibitem{OlcsakP30}
+J.~Olcsak, ``Tau Core Paper~30 (\texttt{v1.8.0}): Four-Simplex $\mathrm{Spin}(10)$ Particle Genesis, Parity--Hermitian Flavor Closure, Dimension-5 Proton Decay, and 24-Cell Chiral Lattice SMG,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24564959}{10.5281/zenodo.24564959}.
+\end{thebibliography}
+
+\end{document}

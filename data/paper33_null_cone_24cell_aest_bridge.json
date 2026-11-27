@@ -1,0 +1,310 @@
+{
+  "module": "Paper 33 (v1.0.0, Rev 2) \u2014 Beyond the Vacuum Null Cone: 24-Cell Light-Cone Decomposition, AeST Raychaudhuri Phase-Space Obstructions & Matter-Dressed BH Logarithmic Entropy",
+  "NATURE_LEVEL_CLOSURE": false,
+  "epistemic_tiers": {
+    "PROVEN": [
+      "Exact Lorentzian (-,+,+,+) decomposition of the 24-cell (D_4) root system (|W(D_4)| = 192, |O_h| = 48) into 12 null vectors (6 future + 6 past forming an O_h-isotropic celestial octahedron) + 12 spacelike vectors + 0 timelike vectors; unique weights (-1/6, +1/3) for -Box_{D_4} (distinct from the kinematic null-root causal diamond); and symbolic `sp.summation` proof of the exact kinematic causal-diamond Area Law |dB_{D_4}(T)| = 4 T^2 + 2 (T >= 1) and 4-volume |D_{D_4}(T)| = (T + 1)^2 [(T + 1)^2 + 2] / 3.",
+      "Curved Double-Null Vacuum Subset Theorem: on any curved double-null spacetime (prior to geodesic caustics), covariant Skordis-Zlosnik AeST reduces identically to the vacuum-GR Sachs-Raychaudhuri constraint (R_{vv} == 0) for synchronous A_mu = -d_mu T_s, phi = const, and F(0, 0) = 0.",
+      "Unconditional Real-K_B Palatini Obstruction Theorem: full 4D Euler-Lagrange variation on the unit-norm surface (Method A == Method B for general F(Y, Q) and A_A != 0) proves 9 linear second-derivative terms in 8 pi G T_{vv}^{AeST} whose scalar block vanishes iff K_B = 2 while its vector F^2 block vanishes iff K_B = 0 (zero common solutions in R), alongside an indefinite quadratic cross-cone coupling -(2 - K_B)(1 + lam_s) c_v^2 (d_u phi)(d_v phi).",
+      "First-principles SymPy Seeley-DeWitt a_4(x) matrix-trace derivation of Christensen-Duff (1978) & Sen (2013, arXiv:1205.0971) 4D Schwarzschild logarithmic entropy coefficients (+212/45 ln a = +106/45 ln A_H summed-J, +167/90 fixed-J_z=0, +77/90 SO(3) singlet j=0), proving that curved spin-1 Stueckelberg/Proca modes carry Delta N_90 = -24 (pulling C(ln A_H) downward, opposite to naive spin-0 counting +6).",
+      "Exact 4D reciprocal-24-cell First Brillouin Zone directional null cutoff omega_{BZ}(n_hat) = 2 pi / [a (1 + |n_x| + |n_y| + |n_z|)] in [(sqrt(3)-1) pi/a, pi/a], yielding [0.2649, 0.3618] M_Pl at coordinate step a = ell_* ([1.328, 1.814] M_Pl_bar)."
+    ],
+    "PROVEN_NO_GO": [
+      "Pure vacuum-GR single-null-cone reduced-phase-space quantization (Chandrasekaran 2026, arXiv:2611.34924) CANNOT describe excited covariant AeST or Standard Model sectors for ANY real K_B without extending the canonical phase space by (phi, A_A, matter) and resolving cross-cone and along-cone Palatini second derivatives.",
+      "Modeling the 3 spatial perturbations of a luminal unit-timelike vector on a curved black-hole horizon as 3 minimally coupled spin-0 scalars (+6 in N_90) violates curved tangent-bundle Stueckelberg equivalence (-24 in N_90) and reverses the sign of the vector loop shift."
+    ],
+    "CONDITIONAL": [
+      "Luminal Stueckelberg/Proca horizon estimate (c_T = c_V = c_S = 1) for astrophysical Schwarzschild black holes in Minimal 6-DOF AeST (+253/120 = +2.1083 ln A_H summed-J) and Extended AeST + sigma_scr (+763/360 = +2.1194) vs. gapped-aether Scalar-Helmholtz (+811/360 = +2.2528) and SM + nu_1 (+803/360 = +2.2306; +199/90 = +2.2111 for massive nu_1).",
+      "Comparison of 24-cell Brillouin UV cutoff vs. continuum Raychaudhuri focusing damping exp(-c_Raych G_N omega^2), which precedes damping saturation for unreduced c_Raych = 1 (G_N omega_{BZ}^2 in [0.0702, 0.1309] < 1) whereas reduced Einstein coupling c_Raych = 8 pi already reaches O(1) damping inside the BZ (8 pi G_N omega_{BZ}^2 in [1.763, 3.290])."
+    ],
+    "OPEN": [
+      "Rigorous operator-algebraic convergence of the interacting 4D Lorentzian 24-cell path integral as a -> 0 to a continuum type-I causal-diamond von Neumann factor, exact non-Laplace horizon heat kernel for static-acceleration (J_mu != 0) non-luminal unit-timelike vectors, and external human peer review of both arXiv:2611.34924 and Tau Core."
+    ]
+  },
+  "pillar1_lorentzian_24cell_causal_diamond": {
+    "d4_total_roots": 24,
+    "weyl_group_WD4_order": 192,
+    "celestial_octahedron_Oh_order": 48,
+    "future_null_roots": 6,
+    "past_null_roots": 6,
+    "spacelike_roots": 12,
+    "timelike_roots": 0,
+    "future_null_moment_tensor_diag": [
+      6,
+      2,
+      2,
+      2
+    ],
+    "minus_Box_D4_weights": {
+      "w_null": "-1/6",
+      "w_space": "+1/3"
+    },
+    "minus_Box_D4_exact_trig_dispersion": "cos(a*omega) = [2*(cos(a*k_x)*cos(a*k_y) + cos(a*k_x)*cos(a*k_z) + cos(a*k_y)*cos(a*k_z)) - 3] / (cos(a*k_x) + cos(a*k_y) + cos(a*k_z))",
+    "minus_Box_D4_null_cone_O_a2_shift": "k_x**4/6 + k_x**2*k_y**2/6 + k_x**2*k_z**2/6 + k_y**4/6 + k_y**2*k_z**2/6 + k_z**4/6",
+    "wave_stencil_uv_superluminal_vs_kinematic_diamond_distinguished": true,
+    "causal_diamond_waist_area_exact_T_ge_1": "4*T**2 + 2",
+    "causal_diamond_waist_3vol_exact_T_ge_0": "2*T**3/3 + 2*T**2 + 7*T/3 + 1",
+    "causal_diamond_4vol_exact_factored": "(T + 1)**2 * ((T + 1)**2 + 2) / 3",
+    "bfs_verified_T_range": [
+      1,
+      14
+    ],
+    "sample_counts_T1_to_T6": [
+      {
+        "T": 1,
+        "waist_boundary_area_sites": 6,
+        "waist_3vol_sites": 6,
+        "diamond_4vol_sites": 8
+      },
+      {
+        "T": 2,
+        "waist_boundary_area_sites": 18,
+        "waist_3vol_sites": 19,
+        "diamond_4vol_sites": 33
+      },
+      {
+        "T": 3,
+        "waist_boundary_area_sites": 38,
+        "waist_3vol_sites": 44,
+        "diamond_4vol_sites": 96
+      },
+      {
+        "T": 4,
+        "waist_boundary_area_sites": 66,
+        "waist_3vol_sites": 85,
+        "diamond_4vol_sites": 225
+      },
+      {
+        "T": 5,
+        "waist_boundary_area_sites": 102,
+        "waist_3vol_sites": 146,
+        "diamond_4vol_sites": 456
+      },
+      {
+        "T": 6,
+        "waist_boundary_area_sites": 146,
+        "waist_3vol_sites": 231,
+        "diamond_4vol_sites": 833
+      }
+    ]
+  },
+  "pillar2_double_null_raychaudhuri_aest": {
+    "gate1b_sachs_raychaudhuri_exact": true,
+    "gate1b_klein_gordon_nec_sign_and_prefactor_exact": true,
+    "gate3_null_reparameterization_covariant": true,
+    "theorem_2_1_curved_double_null_vacuum_subset_exact": true,
+    "gate3_methodA_equals_methodB_with_general_F_and_transverse_Ax": true,
+    "exhaustive_18_second_derivative_completeness_verified": true,
+    "raw_offshell_dudv_phi_coeff_before_lam_elimination": "-2*(2 - K_B)*A_v**2",
+    "complete_9term_unit_norm_linear_second_derivative_obstructions": {
+      "d_u_d_v_phi": "-(2 - K_B)*A_v**2",
+      "d_v2_phi": "(1/2)*(2 - K_B)*(1 + A_A*A^A)",
+      "d_A_d_v_phi": "-(2 - K_B)*A_v*A^A",
+      "laplacian_perp_phi": "+(2 - K_B)*A_v**2",
+      "d_u_d_v_Av": "-K_B*A_v",
+      "d_v2_Av": "-K_B*(1 + A_A*A^A)/(2*A_v)",
+      "laplacian_perp_Av": "+K_B*A_v",
+      "d_v2_AA": "+K_B*A^A",
+      "div_perp_d_v_AA": "-K_B*A_v"
+    },
+    "simultaneous_vanishing_real_KB_solutions": [],
+    "quadratic_first_deriv_scalar_form_at_F0_Ax0_constAv": {
+      "along_cone_dv_phi_sq_coeff": "-K_B*lam_s/2 - K_B/2 + lam_s + 1",
+      "indefinite_cross_cone_du_phi_dv_phi_coeff": "c_v**2*(K_B*lam_s + K_B - 2*lam_s - 2)"
+    }
+  },
+  "pillar3_sen_logarithmic_bh_entropy": {
+    "gate1c_seeley_dewitt_numerators_90": {
+      "real_scalar": 2,
+      "dirac_fermion": 7,
+      "u1_vector_b1_zero": -26,
+      "proca_stueckelberg_2spin1_plus_1spin0": -24,
+      "einstein_graviton": 424
+    },
+    "pure_GR_C_ln_a": "212/45",
+    "pure_GR_C_ln_AH_summedJ_Chandrasekaran": "106/45",
+    "pure_GR_C_ln_AH_fixedJz0_Sen": "167/90",
+    "pure_GR_C_ln_AH_SO3singlet_j0_Sen": "77/90",
+    "d4_u1_charge_ensemble_shift": 0,
+    "horizon_scale_c_log_ladder": {
+      "1_Pure_Vacuum_GR_Chandrasekaran2026": {
+        "n_S_real": 0,
+        "n_Weyl": 0,
+        "n_U1_vec": 0,
+        "n_Proca_Stueckelberg": 0,
+        "C_ln_AH_summedJ_exact": "106/45",
+        "C_ln_AH_summedJ_float": 2.3555555555555556,
+        "C_ln_AH_fixedJz0_exact": "167/90",
+        "C_ln_AH_SO3singlet_j0_exact": "77/90",
+        "C_ln_AH_SO3singlet_j0_float": 0.8555555555555555,
+        "shift_vs_pure_GR_ln_AH": 0.0
+      },
+      "2a_Astrophysical_BH_SM_massive_nu1": {
+        "n_S_real": 0,
+        "n_Weyl": 0,
+        "n_U1_vec": 1,
+        "n_Proca_Stueckelberg": 0,
+        "C_ln_AH_summedJ_exact": "199/90",
+        "C_ln_AH_summedJ_float": 2.2111111111111112,
+        "C_ln_AH_fixedJz0_exact": "77/45",
+        "C_ln_AH_SO3singlet_j0_exact": "32/45",
+        "C_ln_AH_SO3singlet_j0_float": 0.7111111111111111,
+        "shift_vs_pure_GR_ln_AH": -0.14444444444444443
+      },
+      "2b_Astrophysical_BH_SM_rank2_massless_nu1": {
+        "n_S_real": 0,
+        "n_Weyl": 1,
+        "n_U1_vec": 1,
+        "n_Proca_Stueckelberg": 0,
+        "C_ln_AH_summedJ_exact": "803/360",
+        "C_ln_AH_summedJ_float": 2.2305555555555556,
+        "C_ln_AH_fixedJz0_exact": "623/360",
+        "C_ln_AH_SO3singlet_j0_exact": "263/360",
+        "C_ln_AH_SO3singlet_j0_float": 0.7305555555555555,
+        "shift_vs_pure_GR_ln_AH": -0.125
+      },
+      "3_Astrophysical_BH_TauCore_ScalarHelmholtz_gappedAether": {
+        "n_S_real": 2,
+        "n_Weyl": 1,
+        "n_U1_vec": 1,
+        "n_Proca_Stueckelberg": 0,
+        "C_ln_AH_summedJ_exact": "811/360",
+        "C_ln_AH_summedJ_float": 2.2527777777777778,
+        "C_ln_AH_fixedJz0_exact": "631/360",
+        "C_ln_AH_SO3singlet_j0_exact": "271/360",
+        "C_ln_AH_SO3singlet_j0_float": 0.7527777777777778,
+        "shift_vs_pure_GR_ln_AH": -0.10277777777777777
+      },
+      "4a_Astrophysical_BH_MinimalAeST_6DOF_LuminalProca_conditional": {
+        "n_S_real": 1,
+        "n_Weyl": 1,
+        "n_U1_vec": 1,
+        "n_Proca_Stueckelberg": 1,
+        "C_ln_AH_summedJ_exact": "253/120",
+        "C_ln_AH_summedJ_float": 2.1083333333333334,
+        "C_ln_AH_fixedJz0_exact": "193/120",
+        "C_ln_AH_SO3singlet_j0_exact": "73/120",
+        "C_ln_AH_SO3singlet_j0_float": 0.6083333333333333,
+        "shift_vs_pure_GR_ln_AH": -0.24722222222222223
+      },
+      "4b_Astrophysical_BH_ExtendedAeST_plus_sigma_LuminalProca_conditional": {
+        "n_S_real": 2,
+        "n_Weyl": 1,
+        "n_U1_vec": 1,
+        "n_Proca_Stueckelberg": 1,
+        "C_ln_AH_summedJ_exact": "763/360",
+        "C_ln_AH_summedJ_float": 2.1194444444444445,
+        "C_ln_AH_fixedJz0_exact": "583/360",
+        "C_ln_AH_SO3singlet_j0_exact": "223/360",
+        "C_ln_AH_SO3singlet_j0_float": 0.6194444444444445,
+        "shift_vs_pure_GR_ln_AH": -0.2361111111111111
+      },
+      "5_Microscopic_BH_SM_plus_3nuR_UV_rH_lt_min_Mt_MnuR_inv": {
+        "n_S_real": 4,
+        "n_Weyl": 48,
+        "n_U1_vec": 12,
+        "n_Proca_Stueckelberg": 0,
+        "C_ln_AH_summedJ_exact": "8/5",
+        "C_ln_AH_summedJ_float": 1.6,
+        "C_ln_AH_fixedJz0_exact": "11/10",
+        "C_ln_AH_SO3singlet_j0_exact": "1/10",
+        "C_ln_AH_SO3singlet_j0_float": 0.1,
+        "shift_vs_pure_GR_ln_AH": -0.7555555555555555
+      },
+      "6_Microscopic_BH_BranchII_MSSM_plus_3nuR_UV_n32_zero": {
+        "n_S_real": 104,
+        "n_Weyl": 64,
+        "n_U1_vec": 12,
+        "n_Proca_Stueckelberg": 0,
+        "C_ln_AH_summedJ_exact": "136/45",
+        "C_ln_AH_summedJ_float": 3.022222222222222,
+        "C_ln_AH_fixedJz0_exact": "227/90",
+        "C_ln_AH_SO3singlet_j0_exact": "137/90",
+        "C_ln_AH_SO3singlet_j0_float": 1.5222222222222221,
+        "shift_vs_pure_GR_ln_AH": 0.6666666666666666
+      }
+    }
+  },
+  "pillar4_raychaudhuri_vs_24cell_uv_cutoff": {
+    "gate1d_closed_form_exp1_identity_err": 2.220446049250313e-16,
+    "ell_star_over_ell_P": 8.683215054699211,
+    "G_N_over_ell_star_sq_tilde_hbar": 0.013262911924324612,
+    "bz_null_cutoff_formula": "omega_BZ(n_hat) = 2*pi / [a * (1 + |n_x| + |n_y| + |n_z|)]",
+    "convention1_coord_step_a_eq_ell_star": {
+      "a_over_ell_P": 8.683215054699211,
+      "omega_BZ_axis_over_M_Pl": 0.36180062727913387,
+      "omega_BZ_face_diag_over_M_Pl": 0.2997254533882209,
+      "omega_BZ_body_diag_over_M_Pl": 0.2648564413786163,
+      "omega_counterprop_link_phase_pi_over_M_Pl": 0.18090031363956693,
+      "unreduced_G_N_omega_BZ_sq_band": [
+        0.07014893453974441,
+        0.13089969389957476
+      ],
+      "reduced_8pi_G_N_omega_BZ_sq_band": [
+        1.7630350192576987,
+        3.2898681336964537
+      ],
+      "omega_BZ_over_reduced_M_Pl_bar_band": [
+        1.3277932893555753,
+        1.8137993642342178
+      ]
+    },
+    "convention2_root_length_sqrt2_a_eq_ell_star": {
+      "a_over_ell_P": 6.13996024767893,
+      "omega_BZ_axis_over_M_Pl": 0.5116633539732443,
+      "omega_BZ_face_diag_over_M_Pl": 0.4238758011700469,
+      "omega_BZ_body_diag_over_M_Pl": 0.37456357147951375,
+      "omega_counterprop_link_phase_pi_over_M_Pl": 0.2558316769866221,
+      "unreduced_G_N_omega_BZ_sq_band": [
+        0.1402978690794888,
+        0.26179938779914946
+      ],
+      "reduced_8pi_G_N_omega_BZ_sq_band": [
+        3.526070038515397,
+        6.5797362673929065
+      ],
+      "omega_BZ_over_reduced_M_Pl_bar_band": [
+        1.8777832778346377,
+        2.565099660323728
+      ]
+    },
+    "pair_integral_at_mu_1e_minus_5_MPl_coord_a": {
+      "c_Raych_eq_1_unreduced_G_N_axis": {
+        "continuum_raychaudhuri_only": 11.224317633691893,
+        "tau_core_24cell_plus_raychaudhuri": 10.43289468250416,
+        "tau_core_24cell_perturbative_G0": 10.496263493102928,
+        "fractional_shift_vs_continuum": -0.07050967168036368
+      },
+      "c_Raych_eq_1_unreduced_G_N_body_diag": {
+        "continuum_raychaudhuri_only": 11.224317633691893,
+        "tau_core_24cell_plus_raychaudhuri": 10.149889314120927,
+        "tau_core_24cell_perturbative_G0": 10.184358135251289,
+        "fractional_shift_vs_continuum": -0.09572326395556273
+      },
+      "c_Raych_eq_8pi_reduced_Einstein_axis": {
+        "continuum_raychaudhuri_only": 9.612231944169654,
+        "tau_core_24cell_plus_raychaudhuri": 9.607705426902518,
+        "tau_core_24cell_perturbative_G0": 10.496263493102928,
+        "fractional_shift_vs_continuum": -0.00047091219744043155
+      }
+    },
+    "gate3_continuum_limit_a_to_0_convergence": [
+      {
+        "a_over_ell_P": 2.0,
+        "abs_diff_vs_continuum": 0.013005051090967876
+      },
+      {
+        "a_over_ell_P": 1.0,
+        "abs_diff_vs_continuum": 2.3967720735501385e-06
+      },
+      {
+        "a_over_ell_P": 0.5,
+        "abs_diff_vs_continuum": 8.845873941489441e-20
+      },
+      {
+        "a_over_ell_P": 0.25,
+        "abs_diff_vs_continuum": 8.256387218575469e-72
+      }
+    ]
+  }
+}

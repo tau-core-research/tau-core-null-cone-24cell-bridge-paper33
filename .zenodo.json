@@ -1,0 +1,26 @@
+{
+  "title": "Tau Core Paper 33 (v1.0.0): Beyond the Vacuum Null Cone — Exact 24-Cell Light-Cone Decomposition, Covariant AeST Raychaudhuri Phase-Space Obstructions, and Matter-Dressed Black-Hole Logarithmic Entropy",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-11-27",
+  "creators": [
+    {
+      "name": "Olcsak, Jozsef",
+      "orcid": "0009-0003-7311-6522",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "Deterministic single-command-verified (python3 -W error -B) four-pillar mathematical audit comparing pure-vacuum null-cone gravity quantization (arXiv:2611.34924) against the coupled Tau Core framework: (I) exact Lorentzian 24 = 6+6+12+0 light-cone decomposition of D_4 and kinematic causal-diamond area law |dB_{D_4}(T)| = 4T^2 + 2; (II) Curved Double-Null Vacuum Subset Theorem (T_{vv}^{AeST} == 0) vs. unconditional 9-term real-K_B Palatini second-derivative obstruction; (III) first-principles Seeley-DeWitt a_4(x) derivation of 4D Schwarzschild logarithmic entropy across all three Sen rotational ensembles and curved Stueckelberg/Proca spin-1 reversal; and (IV) exact 4D reciprocal-24-cell directional null Brillouin cutoff vs. Raychaudhuri focusing damping. Includes complete English and Hungarian LaTeX/PDF manuscripts and verification scripts.",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "quantum gravity",
+    "null cone quantization",
+    "Raychaudhuri equation",
+    "24-cell D4 lattice",
+    "causal diamond area law",
+    "AeST theory",
+    "black hole logarithmic entropy",
+    "Tau Core"
+  ]
+}
