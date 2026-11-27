@@ -1,5 +1,6 @@
 {
-  "title": "Null-Cone Quantum Gravity Beyond the Vacuum: Raychaudhuri Phase-Space Obstructions, Matter-Dressed Horizon Entropy, and the Lorentzian 24-Cell (v1.1.0)",
+  "title": "Null-Cone Quantum Gravity Beyond the Vacuum: D4 Null Kinematics, Aether-Scalar-Tensor Constraint Couplings, and Matter-Dressed Logarithmic Entropy (v1.2.0)",
+  "version": "1.2.0",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-11-27",
@@ -10,7 +11,7 @@
       "affiliation": "Independent Researcher"
     }
   ],
-  "description": "Deterministic single-command-verified (python3 -W error -B) four-pillar mathematical audit comparing pure-vacuum null-cone gravity quantization (arXiv:2611.34924) against the coupled Tau Core framework: (I) exact Lorentzian 24 = 6+6+12+0 light-cone decomposition of D_4 and kinematic causal-diamond area law |dB_{D_4}(T)| = 4T^2 + 2; (II) Curved Double-Null Vacuum Subset Theorem (T_{vv}^{AeST} == 0) vs. unconditional 9-term real-K_B Palatini second-derivative obstruction; (III) first-principles Seeley-DeWitt a_4(x) derivation of 4D Schwarzschild logarithmic entropy across all three Sen rotational ensembles and curved Stueckelberg/Proca spin-1 reversal; and (IV) exact 4D reciprocal-24-cell directional null Brillouin cutoff vs. Raychaudhuri focusing damping. Includes complete English and Hungarian LaTeX/PDF manuscripts and verification scripts.",
+  "description": "Revised v1.2.0 release (superseding v1.1.0, correcting the Section 5 citation of arXiv:2611.34924 and adding exact Lerch-transcendent truncation results). Deterministic verification (python3 -W error) across four pillars: (I) Lorentzian 24 = 6+6+12+0 null decomposition of D_4 (spatial stabilizer T_d ~= S_4 of order 24), dispersion relation, and exact causal-diamond counting polynomials; (II) Curved Double-Null Vacuum Subset Lemma and decomposition of AeST couplings into 7 in-cone plus 2 transverse terms; (III) Seeley-DeWitt a_4 derivation of 4D Schwarzschild logarithmic entropy across Sen's ensembles, including Split-SUSY Majorana (-233/4) and Dirac-type (-233/2) gravitino rows; and (IV) exact Lerch-transcendent truncation of Chandrasekaran's pair sum showing that a fixed Planck-scale D_4 lattice remains perturbative with recovered phase fraction approaching 1/2. Includes EN/HU LaTeX/PDF manuscripts, figures, and independent verification scripts.",
   "access_right": "open",
   "license": "CC-BY-4.0",
   "keywords": [

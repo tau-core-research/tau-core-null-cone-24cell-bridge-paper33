@@ -66,9 +66,14 @@ from __future__ import annotations
 
 import json
 import math
+import warnings
 from itertools import permutations, product
 from pathlib import Path
 from typing import Any, Dict, List, Set, Tuple
+
+# mpmath >= 1.4 (pulled in by SymPy) emits an internal DeprecationWarning ("bitcount")
+# that would abort a run under -W error; it does not affect any result.
+warnings.filterwarnings("ignore", message="bitcount function is deprecated", category=DeprecationWarning)
 
 import numpy as np
 import sympy as sp

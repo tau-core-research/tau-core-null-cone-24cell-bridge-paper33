@@ -1,340 +1,158 @@
 #!/usr/bin/env python3
-"""
-Generate bilingual (EN + HU) 4-panel vector PDF figures for Paper 33 (v1.0.0):
-  - figures/fig_paper33_null_cone_24cell_bridge_en.pdf
-  - figures/fig_paper33_null_cone_24cell_bridge_hu.pdf
-Directly reads certified Stage-A outputs from data/paper33_null_cone_24cell_aest_bridge.json.
-"""
+"""Generate the bilingual (EN/HU) four-panel figure of Paper 33 (v1.2).
 
-from __future__ import annotations
-
-import json
-import math
+Every plotted number is computed here from closed-form expressions:
+  (a) D4 null causal diamonds: |dB(T)| = 4T^2+2, |B(T)|, |D(T)|;
+  (b) coefficients (2-K_B) and K_B of the two transverse (d_u d_v) terms in 8 pi G T_vv^AeST;
+  (c) one-loop log-coefficients C(ln A_H) from N_90 = 2 n_S + 7/2 n_W - 26 n_V - 24 n_P + 424 (+ gravitino);
+  (d) Chandrasekaran's graviton-pair mode sum truncated at k <= N:
+      2 s^2 S_N = sum_{k<=N} e^{-2ik/s}/k^2 = Li2(z) - z^{N+1} Phi(z,2,N+1),  z = e^{-2i/s}.
+Usage: python3 generate_paper33_figures.py   (writes figures/fig_paper33_null_cone_24cell_bridge_{en,hu}.pdf)
+"""
 from pathlib import Path
-
+import math
+import numpy as np
+import warnings
+import mpmath as mp
+warnings.filterwarnings("ignore", message="bitcount function is deprecated", category=DeprecationWarning)
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_DIR = SCRIPT_DIR.parent
-DATA_PATH = REPO_DIR / "data" / "paper33_null_cone_24cell_aest_bridge.json"
-FIG_DIR = REPO_DIR / "figures"
+ROOT = Path(__file__).resolve().parents[1]
+FIG_DIR = ROOT / "figures"
 
+# ---------------------------------------------------------------- data
+def diamond_counts(Tmax=14):
+    T = np.arange(1, Tmax + 1)
+    dB = 4 * T**2 + 2
+    B = (T + 1) * (2 * T**2 + 4 * T + 3) // 3
+    D = (T + 1)**2 * ((T + 1)**2 + 2) // 3
+    return T, dB, B, D
 
-def fmt_hu(val: float, decimals: int = 4) -> str:
-    s = f"{val:.{decimals}f}"
-    return s.replace(".", ",")
+def n90(nS, nW, nV, nP, n32_majorana=0):
+    return 2 * nS + 3.5 * nW - 26 * nV - 24 * nP + 424 - 58.25 * n32_majorana
 
+LADDER = [  # key, (nS, nW, nV, nP, n32), EN label, HU label
+    ("gr",   (0, 0, 0, 0, 0),    "Pure GR",                               "Tiszta gravitáció"),
+    ("sm_a", (0, 0, 1, 0, 0),    "Astrophys. BH: photon only",            "Asztrofiz. FL: csak foton"),
+    ("sm_b", (0, 1, 1, 0, 0),    "Astrophys. BH: photon + massless ν₁",   "Asztrofiz. FL: foton + tömeg nélküli ν₁"),
+    ("ga",   (2, 1, 1, 0, 0),    "Astrophys. BH: + two light scalars",    "Asztrofiz. FL: + két könnyű skalár"),
+    ("p_a",  (1, 1, 1, 1, 0),    "Astrophys. BH: minimal luminal AeST",   "Asztrofiz. FL: minimális luminális AeST"),
+    ("p_b",  (2, 1, 1, 1, 0),    "Astrophys. BH: extended luminal AeST",  "Asztrofiz. FL: bővített luminális AeST"),
+    ("sm_uv",(4, 48, 12, 0, 0),  "Micro BH: SM + 3 ν_R",                  "Mikro-FL: SM + 3 ν_R"),
+    ("ss",   (104, 64, 12, 0, 0),"Micro BH: MSSM + 3 ν_R, no gravitino",  "Mikro-FL: MSSM + 3 ν_R, gravitínó nélkül"),
+    ("ss_g", (104, 64, 12, 0, 1),"Micro BH: MSSM + 3 ν_R + gravitino",    "Mikro-FL: MSSM + 3 ν_R + gravitínó"),
+]
 
-def render_figure(data: dict, lang: str, out_path: Path) -> None:
-    is_hu = lang == "hu"
+def pair_ratio(s, N):
+    """Im(2 s^2 S_N) / Im(2 s^2 S_inf) via the Lerch transcendent."""
+    mp.mp.dps = 30
+    z = mp.e**(-2j / mp.mpf(s))
+    Sinf = mp.polylog(2, z)
+    SN = Sinf - z**(N + 1) * mp.lerchphi(z, 2, N + 1)
+    return float(mp.im(SN) / mp.im(Sinf))
 
-    plt.rcParams.update({
-        "font.family": "DejaVu Sans",
-        "font.size": 9.5,
-        "axes.titlesize": 10.5,
-        "axes.labelsize": 9.5,
-        "legend.fontsize": 8.2,
-        "xtick.labelsize": 8.6,
-        "ytick.labelsize": 8.6,
-        "mathtext.fontset": "dejavusans",
-    })
+# ---------------------------------------------------------------- style helpers
+BLUE, ORANGE, GREY, DARK = "#1f5fa8", "#c4661f", "#8a8a8a", "#222222"
 
-    fig, axes = plt.subplots(
-        2, 2, figsize=(14.4, 10.4),
-        gridspec_kw={"hspace": 0.36, "wspace": 0.32},
-    )
-    ax_a, ax_b = axes[0, 0], axes[0, 1]
-    ax_c, ax_d = axes[1, 0], axes[1, 1]
+def fmt(v, nd, hu):
+    s = f"{v:.{nd}f}"
+    return s.replace(".", ",") if hu else s
 
-    # ------------------------------------------------------------------
-    # PANEL (a): Lorentzian 24-cell (D_4) Causal Diamond Scaling Laws
-    # ------------------------------------------------------------------
-    T_dense = np.linspace(1.0, 12.0, 300)
-    area_curve = 4.0 * T_dense ** 2 + 2.0
-    vol3_curve = (2.0 / 3.0) * T_dense ** 3 + 2.0 * T_dense ** 2 + (7.0 / 3.0) * T_dense + 1.0
-    vol4_curve = ((T_dense + 1.0) ** 2) * ((T_dense + 1.0) ** 2 + 2.0) / 3.0
+def letter(ax, l):
+    ax.text(-0.13, 1.06, l, transform=ax.transAxes, fontsize=10, fontweight="bold", va="bottom", ha="left")
 
-    T_pts = np.arange(1, 13)
-    area_pts = 4 * T_pts ** 2 + 2
-    vol3_pts = (2 * T_pts ** 3 + 6 * T_pts ** 2 + 7 * T_pts + 3) // 3
-    vol4_pts = ((T_pts + 1) ** 2 * ((T_pts + 1) ** 2 + 2)) // 3
+def render(lang):
+    hu = lang == "hu"
+    plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
+                         "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 7,
+                         "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.titlelocation": "left", "pdf.fonttype": 42})
+    fig, axs = plt.subplots(2, 2, figsize=(7.2, 5.6))
+    (aa, ab), (ac, ad) = axs
 
-    lbl_area = (
-        r"Derék-horizont felület $|\partial\mathcal{B}_{D_4}(T)| = 4T^2 + 2$"
-        if is_hu else
-        r"Waist horizon area $|\partial\mathcal{B}_{D_4}(T)| = 4T^2 + 2$"
-    )
-    lbl_v3 = (
-        r"Derék 3-térfogat $|\mathcal{B}_{D_4}(T)| \sim \frac{2}{3}T^3$"
-        if is_hu else
-        r"Waist 3-ball $|\mathcal{B}_{D_4}(T)| \sim \frac{2}{3}T^3$"
-    )
-    lbl_v4 = (
-        r"Kauzális gyémánt $|\mathcal{D}_{D_4}(T)| = \frac{1}{3}(T+1)^2[(T+1)^2+2]$"
-        if is_hu else
-        r"Causal diamond $|\mathcal{D}_{D_4}(T)| = \frac{1}{3}(T+1)^2[(T+1)^2+2]$"
-    )
+    # (a) diamonds
+    T, dB, B, D = diamond_counts()
+    for y, lab, col, mk in [(D, r"$|\mathcal{D}(T)|$", DARK, "o"), (B, r"$|\mathcal{B}(T)|$", BLUE, "s"), (dB, r"$|\partial\mathcal{B}(T)| = 4T^2+2$", ORANGE, "^")]:
+        aa.plot(T, y, color=col, marker=mk, ms=3, lw=1.2)
+        aa.text(T[-1] + 0.3, y[-1], lab, color=col, fontsize=7, va="center")
+    aa.set_yscale("log"); aa.set_xlim(0.5, 18.5)
+    aa.set_xlabel("Félmagasság $T$ (rácslépés)" if hu else "Half-height $T$ (lattice steps)")
+    aa.set_ylabel("Rácspontok száma" if hu else "Number of lattice sites")
+    aa.set_title("Kauzális gyémántok a $D_4$ null-gyökein" if hu else "Causal diamonds from the $D_4$ null roots")
+    letter(aa, "a")
 
-    ax_a.semilogy(T_dense, vol4_curve, color="#1f4e79", lw=2.2, label=lbl_v4)
-    ax_a.semilogy(T_pts, vol4_pts, "o", color="#1f4e79", ms=4.8)
-    ax_a.semilogy(T_dense, vol3_curve, color="#2e8b57", lw=2.0, ls="--", label=lbl_v3)
-    ax_a.semilogy(T_pts, vol3_pts, "s", color="#2e8b57", ms=4.4)
-    ax_a.semilogy(T_dense, area_curve, color="#c0392b", lw=2.2, label=lbl_area)
-    ax_a.semilogy(T_pts, area_pts, "^", color="#c0392b", ms=5.0)
+    # (b) transverse coefficients
+    K = np.linspace(0, 2, 201)
+    ab.plot(K, 2 - K, color=BLUE, lw=1.4)
+    ab.plot(K, K, color=ORANGE, lw=1.4)
+    ab.text(0.12, 1.86, r"$(2-K_B)$: $\partial_u\partial_v\phi$", color=BLUE, fontsize=7)
+    ab.text(1.25, 1.86, r"$K_B$: $\partial_u\partial_v A_v$", color=ORANGE, fontsize=7)
+    ab.plot([1], [1], "o", color=GREY, ms=4, zorder=3)
+    ab.annotate(("$K_B=1$: mindkettő $=1$;\nsehol sem nulla egyszerre" if hu else "$K_B=1$: both equal 1;\nnever zero together"),
+                xy=(1, 1), xytext=(1.0, 0.16), ha="center", fontsize=6.5, color=GREY,
+                arrowprops=dict(arrowstyle="-", color=GREY, lw=0.6))
+    ab.set_xlim(-0.05, 2.05); ab.set_ylim(-0.05, 2.15)
+    ab.set_xlabel(r"AeST-vektorcsatolás $K_B$" if hu else r"AeST vector coupling $K_B$")
+    ab.set_ylabel("Együttható a $8\\pi G_N T_{vv}$-ben" if hu else "Coefficient in $8\\pi G_N T_{vv}$")
+    ab.set_title("A két keresztkúp-tag nem tűnhet el egyszerre" if hu else "The two cross-cone terms never vanish together")
+    letter(ab, "b")
 
-    box_txt = (
-        "Lorentz-féle $D_4$ (24-cella) felbontás:\n"
-        "$24 = 6_{\\mathrm{jövő\\,null}} + 6_{\\mathrm{múlt\\,null}} + 12_{\\mathrm{térszerű}} + 0_{\\mathrm{időszerű}}$\n"
-        "$|W(D_4)| = 192,\\; |O_h| = 48$; $(w_{\\mathrm{null}}, w_{\\mathrm{tér}}) = (-1/6, +1/3)$"
-        if is_hu else
-        "Lorentzian $D_4$ (24-cell) root split:\n"
-        "$24 = 6_{\\mathrm{fut\\,null}} + 6_{\\mathrm{past\\,null}} + 12_{\\mathrm{space}} + 0_{\\mathrm{time}}$\n"
-        "$|W(D_4)| = 192,\\; |O_h| = 48$; $(w_{\\mathrm{null}}, w_{\\mathrm{space}}) = (-1/6, +1/3)$"
-    )
-    ax_a.text(
-        0.035, 0.96, box_txt, transform=ax_a.transAxes, fontsize=8.0,
-        bbox={"boxstyle": "round,pad=0.38", "facecolor": "#f7f9fc", "edgecolor": "#9fb3c8", "alpha": 0.95},
-        verticalalignment="top",
-    )
+    # (c) entropy ladder (lollipop)
+    vals = [n90(*p[:4], n32_majorana=p[4]) / 180 for _, p, _, _ in LADDER]
+    labs = [h if hu else e for _, _, e, h in LADDER]
+    labs = [l.replace("ν_R", "$\\nu_R$").replace("ν₁", "$\\nu_1$") for l in labs]
+    y = np.arange(len(vals))[::-1]
+    gr = 106 / 45
+    ac.axvline(gr, color=GREY, lw=0.8, ls=":")
+    for yi, v, (key, *_r) in zip(y, vals, LADDER):
+        col = DARK if key == "gr" else (ORANGE if key in ("p_a", "p_b") else BLUE)
+        ac.plot([gr, v], [yi, yi], color=col, lw=1.0)
+        ac.plot(v, yi, "o", color=col, ms=4, mfc=("white" if key == "ss_g" else col))
+        ac.text(v + (0.04 if v >= gr else -0.04), yi + 0.32, fmt(v, 3, hu), fontsize=6.5, va="center", ha="center", color=col)
+    ac.set_yticks(y); ac.set_yticklabels(labs, fontsize=6.5)
+    ac.set_xlim(1.3, 3.3); ac.set_ylim(-0.6, len(vals) - 0.3)
+    ac.set_xlabel(r"$\ln A_H$-együttható (J-re összegzett sokaság)" if hu else r"Coefficient of $\ln A_H$ (summed-$J$ ensemble)")
+    ac.set_title("Anyaggal dúsított logaritmikus korrekció" if hu else "Matter-dressed logarithmic correction")
+    letter(ac, "c")
 
-    ax_a.set_title(
-        "(a) 4D 24-cella fénykúp-felbontás és kauzális gyémánt terület-törvény"
-        if is_hu else
-        "(a) 4D 24-Cell Light-Cone Split & Kinematic Causal-Diamond Area Law",
-        fontweight="bold",
-    )
-    ax_a.set_xlabel("Diskrét null-lépésszám $T$ (deréksík $t = T$)" if is_hu else "Discrete null step radius $T$ (waist slice $t = T$)")
-    ax_a.set_ylabel("Pontrács-csomópontok száma (log-skála)" if is_hu else "Exact lattice site count (log scale)")
-    ax_a.set_xlim(0.7, 12.3)
-    ax_a.set_ylim(4.0, 6.5e4)
-    ax_a.grid(True, which="both", ls=":", alpha=0.45)
-    ax_a.legend(loc="lower right", framealpha=0.93)
+    # (d) truncated pair sum
+    for s, col, ylab in [(1e3, BLUE, 0.30), (1e6, DARK, 0.17)]:
+        Ns = np.unique(np.round(np.logspace(0, math.log10(s) + 3, 40)).astype(np.int64))
+        x = Ns / s
+        r = [pair_ratio(s, int(n)) for n in Ns]
+        ad.plot(x, r, color=col, lw=1.3, label=("$s=10^{%d}$" % int(round(math.log10(s)))))
+    # lattice band: N_BZ/s = (omega_BZ l_P)(l_P/R)/(pi^2 kappa), kappa = 1, a = l_*, R/l_P in [10, 1e4]
+    wbz = math.pi / math.sqrt(24 * math.pi)
+    lo, hi = wbz / (math.pi**2 * 1e4), wbz / (math.pi**2 * 10)
+    ad.axvspan(lo, hi, color=ORANGE, alpha=0.18, lw=0)
+    ad.text(math.sqrt(lo * hi), 0.92, ("$D_4$-rács, $a=\\ell_*$,\n$R/\\ell_P=10\\ldots10^4$" if hu else "$D_4$ lattice, $a=\\ell_*$,\n$R/\\ell_P=10\\ldots10^4$"),
+            color=ORANGE, fontsize=6.5, ha="center", va="top")
+    ad.legend(loc="lower right", frameon=False, handlelength=1.6)
+    ad.axvline(1, color=GREY, lw=0.8, ls=":")
+    ad.text(1.25, 0.50, "$N = s$", color=GREY, fontsize=6.5)
+    ad.set_xscale("log"); ad.set_ylim(-0.02, 1.08); ad.set_xlim(5e-7, 1e4)
+    ad.set_xlabel("Levágott módusszám / $s$,  $s = A/(4G_N\\hbar)$" if hu else "Mode cutoff $N$ / $s$,  $s = A/(4G_N\\hbar)$")
+    ad.set_ylabel("Im $S_N$ / Im $S_\\infty$")
+    ad.set_title("A rács jóval $N\\sim s$ alatt vágja a párösszeget" if hu else "The lattice cuts the pair sum far below $N\\sim s$")
+    letter(ad, "d")
 
-    # ------------------------------------------------------------------
-    # PANEL (b): Unconditional Real-K_B Palatini Obstruction in AeST
-    # ------------------------------------------------------------------
-    kb_grid = np.linspace(-0.15, 2.15, 400)
-    scalar_amp = np.abs(2.0 - kb_grid)
-    vector_amp = np.abs(kb_grid)
-    combined_norm = np.sqrt((2.0 - kb_grid) ** 2 + kb_grid ** 2)
-
-    ax_b.axvspan(0.01, 0.15, color="#d4efdf", alpha=0.65,
-                 label=(r"Fenomenológiai ablak $K_B \in (0, 0{,}15]$" if is_hu else r"Viable phenomenological window $K_B \in (0, 0.15]$"))
-    ax_b.plot(kb_grid, combined_norm, color="#111111", lw=2.5,
-              label=(r"Együttes 9-tagú norma $\sqrt{(2-K_B)^2 + K_B^2} \geq \sqrt{2}$" if is_hu
-                     else r"Combined 9-term norm $\sqrt{(2-K_B)^2 + K_B^2} \geq \sqrt{2}$"))
-    ax_b.plot(kb_grid, scalar_amp, color="#c0392b", lw=2.0, ls="--",
-              label=(r"Skalár $\partial^2\phi$ blokk $|2 - K_B|$ (4 tag)" if is_hu
-                     else r"Scalar $\partial^2\phi$ block $|2 - K_B|$ (4 terms)"))
-    ax_b.plot(kb_grid, vector_amp, color="#1f618d", lw=2.0, ls="-.",
-              label=(r"Vektor $\partial^2 A_\mu$ blokk $|K_B|$ (5 tag)" if is_hu
-                     else r"Vector $\partial^2 A_\mu$ block $|K_B|$ (5 terms)"))
-
-    ax_b.axhline(math.sqrt(2.0), color="#555555", ls=":", lw=1.2)
-    ax_b.plot([1.0], [math.sqrt(2.0)], "o", color="#111111", ms=6.0)
-    ax_b.annotate(
-        r"Globális minimum $\sqrt{2} \approx 1{,}414 > 0$ ($K_B = 1$)"
-        if is_hu else
-        r"Global minimum $\sqrt{2} \approx 1.414 > 0$ ($K_B = 1$)",
-        xy=(1.0, math.sqrt(2.0)), xytext=(0.45, 1.83),
-        arrowprops={"arrowstyle": "->", "color": "#333333", "lw": 1.1},
-        fontsize=8.1,
-        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#ffffff", "edgecolor": "#bbbbbb", "alpha": 0.95},
-    )
-
-    subset_note = (
-        "Görbült vákuum-részhalmaz tétel:\n"
-        "$A_\\mu = -\\partial_\\mu T_s,\\; \\phi = \\mathrm{konst.},\\; \\mathcal{F}(0,0)=0$\n"
-        "$\\Longrightarrow T_{vv}^{\\mathrm{AeST}} \\equiv 0$ (egzakt vákuum-GR kúp)"
-        if is_hu else
-        "Curved Vacuum Subset Theorem:\n"
-        "$A_\\mu = -\\partial_\\mu T_s,\\; \\phi = \\mathrm{const},\\; \\mathcal{F}(0,0)=0$\n"
-        "$\\Longrightarrow T_{vv}^{\\mathrm{AeST}} \\equiv 0$ (exact vacuum-GR cone)"
-    )
-    ax_b.text(
-        0.36, 0.97, subset_note, transform=ax_b.transAxes, fontsize=7.9,
-        bbox={"boxstyle": "round,pad=0.36", "facecolor": "#fef9e7", "edgecolor": "#d4ac0d", "alpha": 0.95},
-        verticalalignment="top",
-    )
-
-    ax_b.set_title(
-        "(b) Feltétel nélküli valós-$K_B$ Palatini-akadály ($8\\pi G T_{vv}^{\\mathrm{AeST}}$)"
-        if is_hu else
-        "(b) Unconditional Real-$K_B$ Palatini Obstruction in $8\\pi G T_{vv}^{\\mathrm{AeST}}$",
-        fontweight="bold",
-    )
-    ax_b.set_xlabel("AeST Maxwell-szerű csatolás $K_B$" if is_hu else "AeST vector kinetic coupling $K_B$")
-    ax_b.set_ylabel("Normált másodrendű derivált-együttható" if is_hu else "Normalized 2nd-derivative obstruction amplitude")
-    ax_b.set_xlim(-0.15, 2.15)
-    ax_b.set_ylim(-0.08, 2.95)
-    ax_b.grid(True, ls=":", alpha=0.45)
-    ax_b.legend(loc="lower left", framealpha=0.94, fontsize=7.8)
-
-    # ------------------------------------------------------------------
-    # PANEL (c): 4D Schwarzschild 1-Loop ln(A_H) Coefficient Ladder
-    # ------------------------------------------------------------------
-    ladder = data["pillar3_sen_logarithmic_bh_entropy"]["horizon_scale_c_log_ladder"]
-    rows_spec = [
-        ("6_Microscopic_BH_BranchII_MSSM_plus_3nuR_UV_n32_zero",
-         "UV Split-SUSY ($\\mathrm{MSSM}+3\\nu_R$)" if is_hu else "UV Split-SUSY ($\\mathrm{MSSM}+3\\nu_R$)",
-         "#6c3483"),
-        ("1_Pure_Vacuum_GR_Chandrasekaran2026",
-         "Tiszta vákuum-GR (Chandrasekaran)" if is_hu else "Pure Vacuum GR (Chandrasekaran)",
-         "#1f4e79"),
-        ("3_Astrophysical_BH_TauCore_ScalarHelmholtz_gappedAether",
-         "Tömeges éter (skalár-Helmholtz)" if is_hu else "Gapped aether (Scalar-Helmholtz)",
-         "#2e8b57"),
-        ("2b_Astrophysical_BH_SM_rank2_massless_nu1",
-         "Asztrofiz. SM ($m_{\\nu_1}=0$)" if is_hu else "Astrophys. SM ($m_{\\nu_1}=0$)",
-         "#5499c7"),
-        ("2a_Astrophysical_BH_SM_massive_nu1",
-         "Asztrofiz. SM ($m_{\\nu_1}>0$)" if is_hu else "Astrophys. SM ($m_{\\nu_1}>0$)",
-         "#7fb3d5"),
-        ("4b_Astrophysical_BH_ExtendedAeST_plus_sigma_LuminalProca_conditional",
-         "Bővített AeST+$\\sigma$ (luminális Proca)" if is_hu else "Extended AeST+$\\sigma$ (luminal Proca)",
-         "#d35400"),
-        ("4a_Astrophysical_BH_MinimalAeST_6DOF_LuminalProca_conditional",
-         "Minimális 6-DOF AeST (luminális Proca)" if is_hu else "Minimal 6-DOF AeST (luminal Proca)",
-         "#c0392b"),
-        ("5_Microscopic_BH_SM_plus_3nuR_UV_rH_lt_min_Mt_MnuR_inv",
-         "Mikroszk. UV SM + $3\\nu_R$" if is_hu else "Microscopic UV SM + $3\\nu_R$",
-         "#7f8c8d"),
-    ]
-
-    y_pos = np.arange(len(rows_spec))[::-1]
-    vals = [ladder[k]["C_ln_AH_summedJ_float"] for k, _, _ in rows_spec]
-    fracs = [ladder[k]["C_ln_AH_summedJ_exact"] for k, _, _ in rows_spec]
-    labels_y = [lbl for _, lbl, _ in rows_spec]
-    colors_c = [col for _, _, col in rows_spec]
-
-    gr_val = ladder["1_Pure_Vacuum_GR_Chandrasekaran2026"]["C_ln_AH_summedJ_float"]
-    ax_c.axvline(gr_val, color="#1f4e79", ls="--", lw=1.4, alpha=0.75)
-
-    bars = ax_c.barh(y_pos, vals, height=0.62, color=colors_c, alpha=0.88, edgecolor="#222222", lw=0.7)
-    for bar, v_f, fr in zip(bars, vals, fracs):
-        num_str = fmt_hu(v_f, 4) if is_hu else f"{v_f:.4f}"
-        ax_c.text(
-            v_f + 0.04, bar.get_y() + bar.get_height() / 2.0,
-            f"$+{fr}$ ({num_str})",
-            va="center", ha="left", fontsize=8.0, fontweight="medium",
-            bbox={"boxstyle": "round,pad=0.12", "facecolor": "#ffffff", "edgecolor": "none", "alpha": 0.85},
-        )
-
-    ax_c.set_yticks(y_pos)
-    ax_c.set_yticklabels(labels_y, fontsize=8.3)
-    ax_c.set_xlim(0.0, 3.85)
-    ax_c.set_title(
-        "(c) 4D Schwarzschild 1-hurok $C_{\\mathrm{sum}J}(\\ln A_H)$ együttható-létra"
-        if is_hu else
-        "(c) 4D Schwarzschild 1-Loop $C_{\\mathrm{sum}J}(\\ln A_H)$ Entropy Ladder",
-        fontweight="bold",
-    )
-    ax_c.set_xlabel(
-        r"Logaritmikus horizont-entrópia együttható $C_{\mathrm{sum}J}(\ln A_H)$ (Sen-határérték)"
-        if is_hu else
-        r"Logarithmic BH entropy coefficient $C_{\mathrm{sum}J}(\ln A_H)$ (summed-$\vec{J}$ ensemble)"
-    )
-    ax_c.grid(True, axis="x", ls=":", alpha=0.45)
-
-    # ------------------------------------------------------------------
-    # PANEL (d): 4D Reciprocal-24-Cell Null Brillouin Cutoff vs Damping
-    # ------------------------------------------------------------------
-    p4 = data["pillar4_raychaudhuri_vs_24cell_uv_cutoff"]
-    c1 = p4["convention1_coord_step_a_eq_ell_star"]
-    c2 = p4["convention2_root_length_sqrt2_a_eq_ell_star"]
-
-    w_grid = np.linspace(0.015, 0.85, 500)
-    mu_plot = 0.02
-    integrand_free = w_grid / (w_grid ** 2 + mu_plot ** 2)
-    integrand_c1 = integrand_free * np.exp(-1.0 * (w_grid ** 2))
-    integrand_8pi = integrand_free * np.exp(-8.0 * math.pi * (w_grid ** 2))
-
-    ax_d.axvspan(
-        c1["omega_BZ_body_diag_over_M_Pl"], c1["omega_BZ_axis_over_M_Pl"],
-        color="#fadbd8", alpha=0.65,
-        label=(
-            f"24-cella BZ sáv ($a=\\ell_*$): $[{fmt_hu(c1['omega_BZ_body_diag_over_M_Pl'], 3)};\\; {fmt_hu(c1['omega_BZ_axis_over_M_Pl'], 3)}]\\,M_{{\\mathrm{{Pl}}}}$"
-            if is_hu else
-            f"24-cell BZ band ($a=\\ell_*$): $[{c1['omega_BZ_body_diag_over_M_Pl']:.3f},\\; {c1['omega_BZ_axis_over_M_Pl']:.3f}]\\,M_{{\\mathrm{{Pl}}}}$"
-        ),
-    )
-    ax_d.axvspan(
-        c2["omega_BZ_body_diag_over_M_Pl"], c2["omega_BZ_axis_over_M_Pl"],
-        color="#ebdef0", alpha=0.55,
-        label=(
-            f"Gyökhossz BZ sáv ($\\sqrt{{2}}a=\\ell_*$): $[{fmt_hu(c2['omega_BZ_body_diag_over_M_Pl'], 3)};\\; {fmt_hu(c2['omega_BZ_axis_over_M_Pl'], 3)}]\\,M_{{\\mathrm{{Pl}}}}$"
-            if is_hu else
-            f"Root-length BZ band ($\\sqrt{{2}}a=\\ell_*$): $[{c2['omega_BZ_body_diag_over_M_Pl']:.3f},\\; {c2['omega_BZ_axis_over_M_Pl']:.3f}]\\,M_{{\\mathrm{{Pl}}}}$"
-        ),
-    )
-
-    ax_d.semilogy(
-        w_grid, integrand_free, color="#888888", lw=1.6, ls=":",
-        label=(r"Perturbatív $G_N \to 0$: $\omega/(\omega^2+\mu^2)$ (UV-log)" if is_hu
-               else r"Perturbative $G_N \to 0$: $\omega/(\omega^2+\mu^2)$ (UV log)"),
-    )
-    ax_d.semilogy(
-        w_grid, integrand_c1, color="#1f618d", lw=2.2,
-        label=(r"Raychaudhuri-csillapítás $e^{-G_N \omega^2}$ ($c_{\mathrm{Raych}}=1$)" if is_hu
-               else r"Raychaudhuri damping $e^{-G_N \omega^2}$ ($c_{\mathrm{Raych}}=1$)"),
-    )
-    ax_d.semilogy(
-        w_grid, integrand_8pi, color="#2e8b57", lw=2.2, ls="--",
-        label=(r"Redukált Einstein-csillapítás $e^{-8\pi G_N \omega^2}$ ($c_{\mathrm{Raych}}=8\pi$)" if is_hu
-               else r"Reduced Einstein damping $e^{-8\pi G_N \omega^2}$ ($c_{\mathrm{Raych}}=8\pi$)"),
-    )
-
-    conv_note = (
-        "Kontinuum határérték ($a/\\ell_P \\to 0$):\n"
-        "$a = 0{,}5\\,\\ell_P \\Rightarrow |\\Delta I| = 8{,}8 \\times 10^{-20}$\n"
-        "$a = 0{,}25\\,\\ell_P \\Rightarrow |\\Delta I| = 8{,}3 \\times 10^{-72}$"
-        if is_hu else
-        "Super-exponential $a/\\ell_P \\to 0$ limit:\n"
-        "$a = 0.5\\,\\ell_P \\Rightarrow |\\Delta I| = 8.8 \\times 10^{-20}$\n"
-        "$a = 0.25\\,\\ell_P \\Rightarrow |\\Delta I| = 8.3 \\times 10^{-72}$"
-    )
-    ax_d.text(
-        0.44, 0.64, conv_note, transform=ax_d.transAxes, fontsize=7.9,
-        bbox={"boxstyle": "round,pad=0.36", "facecolor": "#f7f9fc", "edgecolor": "#9fb3c8", "alpha": 0.94},
-    )
-
-    ax_d.set_title(
-        "(d) 4D reciprok 24-cella null Brillouin-levágás vs. Raychaudhuri-csillapítás"
-        if is_hu else
-        "(d) 4D Reciprocal-24-Cell Null Brillouin Cutoff vs. Raychaudhuri Damping",
-        fontweight="bold",
-    )
-    ax_d.set_xlabel(r"Null-frekvencia $\omega / M_{\mathrm{Pl}}$" if is_hu else r"Null frequency $\omega / M_{\mathrm{Pl}}$")
-    ax_d.set_ylabel("Pár-amplitúdó integrandus (log-skála)" if is_hu else "Graviton-pair integrand (log scale)")
-    ax_d.set_xlim(0.015, 0.85)
-    ax_d.set_ylim(1e-8, 50.0)
-    ax_d.grid(True, which="both", ls=":", alpha=0.45)
-    ax_d.legend(loc="lower left", framealpha=0.93, fontsize=7.6)
-
-    fig.suptitle(
-        "Fénykúpos kvantumgravitáció a vákuumon túl: 24-cella kinematika, AeST Raychaudhuri-akadály és horizont-entrópia"
-        if is_hu else
-        "Null-Cone Quantum Gravity Beyond the Vacuum: 24-Cell Kinematics, AeST Raychaudhuri Obstruction & Horizon Entropy",
-        fontsize=11.6, fontweight="bold", y=0.985,
-    )
-
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, format="pdf", bbox_inches="tight")
+    if hu:  # Hungarian decimal comma on linear axes
+        from matplotlib.ticker import FuncFormatter
+        comma = FuncFormatter(lambda v, _p: f"{v:g}".replace(".", ","))
+        for ax_, which in ((ab, "xy"), (ac, "x"), (ad, "y")):
+            if "x" in which:
+                ax_.xaxis.set_major_formatter(comma)
+            if "y" in which:
+                ax_.yaxis.set_major_formatter(comma)
+    fig.tight_layout(w_pad=2.2, h_pad=2.0)
+    FIG_DIR.mkdir(exist_ok=True)
+    out = FIG_DIR / f"fig_paper33_null_cone_24cell_bridge_{lang}.pdf"
+    fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
-
-
-def main() -> None:
-    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    en_pdf = FIG_DIR / "fig_paper33_null_cone_24cell_bridge_en.pdf"
-    hu_pdf = FIG_DIR / "fig_paper33_null_cone_24cell_bridge_hu.pdf"
-    render_figure(data, "en", en_pdf)
-    render_figure(data, "hu", hu_pdf)
-    print(f"Generated {en_pdf}")
-    print(f"Generated {hu_pdf}")
-
+    return out
 
 if __name__ == "__main__":
-    main()
+    for lang in ("en", "hu"):
+        print("wrote", render(lang))
