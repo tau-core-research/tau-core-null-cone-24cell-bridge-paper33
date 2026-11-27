@@ -122,7 +122,7 @@ def render_figure(data: dict, lang: str, out_path: Path) -> None:
     combined_norm = np.sqrt((2.0 - kb_grid) ** 2 + kb_grid ** 2)
 
     ax_b.axvspan(0.01, 0.15, color="#d4efdf", alpha=0.65,
-                 label=(r"Tau Core / megfigyelési $K_B \in (0, 0{,}15]$" if is_hu else r"Viable phenomenological window $K_B \in (0, 0.15]$"))
+                 label=(r"Fenomenológiai ablak $K_B \in (0, 0{,}15]$" if is_hu else r"Viable phenomenological window $K_B \in (0, 0.15]$"))
     ax_b.plot(kb_grid, combined_norm, color="#111111", lw=2.5,
               label=(r"Együttes 9-tagú norma $\sqrt{(2-K_B)^2 + K_B^2} \geq \sqrt{2}$" if is_hu
                      else r"Combined 9-term norm $\sqrt{(2-K_B)^2 + K_B^2} \geq \sqrt{2}$"))
@@ -179,13 +179,13 @@ def render_figure(data: dict, lang: str, out_path: Path) -> None:
     ladder = data["pillar3_sen_logarithmic_bh_entropy"]["horizon_scale_c_log_ladder"]
     rows_spec = [
         ("6_Microscopic_BH_BranchII_MSSM_plus_3nuR_UV_n32_zero",
-         "UV II. ág Split-SUSY (+3$\\nu_R$)" if is_hu else "UV Branch II Split-SUSY (+3$\\nu_R$)",
+         "UV Split-SUSY ($\\mathrm{MSSM}+3\\nu_R$)" if is_hu else "UV Split-SUSY ($\\mathrm{MSSM}+3\\nu_R$)",
          "#6c3483"),
         ("1_Pure_Vacuum_GR_Chandrasekaran2026",
          "Tiszta vákuum-GR (Chandrasekaran)" if is_hu else "Pure Vacuum GR (Chandrasekaran)",
          "#1f4e79"),
         ("3_Astrophysical_BH_TauCore_ScalarHelmholtz_gappedAether",
-         "Asztrofiz. Tau Core skalár-Helmholtz" if is_hu else "Astrophys. Tau Core Scalar-Helmholtz",
+         "Tömeges éter (skalár-Helmholtz)" if is_hu else "Gapped aether (Scalar-Helmholtz)",
          "#2e8b57"),
         ("2b_Astrophysical_BH_SM_rank2_massless_nu1",
          "Asztrofiz. SM ($m_{\\nu_1}=0$)" if is_hu else "Astrophys. SM ($m_{\\nu_1}=0$)",
@@ -194,10 +194,10 @@ def render_figure(data: dict, lang: str, out_path: Path) -> None:
          "Asztrofiz. SM ($m_{\\nu_1}>0$)" if is_hu else "Astrophys. SM ($m_{\\nu_1}>0$)",
          "#7fb3d5"),
         ("4b_Astrophysical_BH_ExtendedAeST_plus_sigma_LuminalProca_conditional",
-         "Bővített AeST+$\\sigma$ (Proca, COND.)" if is_hu else "Extended AeST+$\\sigma$ (Proca, COND.)",
+         "Bővített AeST+$\\sigma$ (luminális Proca)" if is_hu else "Extended AeST+$\\sigma$ (luminal Proca)",
          "#d35400"),
         ("4a_Astrophysical_BH_MinimalAeST_6DOF_LuminalProca_conditional",
-         "Minimális 6-DOF AeST (Proca, COND.)" if is_hu else "Minimal 6-DOF AeST (Proca, COND.)",
+         "Minimális 6-DOF AeST (luminális Proca)" if is_hu else "Minimal 6-DOF AeST (luminal Proca)",
          "#c0392b"),
         ("5_Microscopic_BH_SM_plus_3nuR_UV_rH_lt_min_Mt_MnuR_inv",
          "Mikroszk. UV SM + $3\\nu_R$" if is_hu else "Microscopic UV SM + $3\\nu_R$",
@@ -256,7 +256,7 @@ def render_figure(data: dict, lang: str, out_path: Path) -> None:
         c1["omega_BZ_body_diag_over_M_Pl"], c1["omega_BZ_axis_over_M_Pl"],
         color="#fadbd8", alpha=0.65,
         label=(
-            f"24-cella BZ sáv ($a=\\ell_*$): $[{fmt_hu(c1['omega_BZ_body_diag_over_M_Pl'], 3)},\\; {fmt_hu(c1['omega_BZ_axis_over_M_Pl'], 3)}]\\,M_{{\\mathrm{{Pl}}}}$"
+            f"24-cella BZ sáv ($a=\\ell_*$): $[{fmt_hu(c1['omega_BZ_body_diag_over_M_Pl'], 3)};\\; {fmt_hu(c1['omega_BZ_axis_over_M_Pl'], 3)}]\\,M_{{\\mathrm{{Pl}}}}$"
             if is_hu else
             f"24-cell BZ band ($a=\\ell_*$): $[{c1['omega_BZ_body_diag_over_M_Pl']:.3f},\\; {c1['omega_BZ_axis_over_M_Pl']:.3f}]\\,M_{{\\mathrm{{Pl}}}}$"
         ),
@@ -265,7 +265,7 @@ def render_figure(data: dict, lang: str, out_path: Path) -> None:
         c2["omega_BZ_body_diag_over_M_Pl"], c2["omega_BZ_axis_over_M_Pl"],
         color="#ebdef0", alpha=0.55,
         label=(
-            f"Gyökhossz BZ sáv ($\\sqrt{{2}}a=\\ell_*$): $[{fmt_hu(c2['omega_BZ_body_diag_over_M_Pl'], 3)},\\; {fmt_hu(c2['omega_BZ_axis_over_M_Pl'], 3)}]\\,M_{{\\mathrm{{Pl}}}}$"
+            f"Gyökhossz BZ sáv ($\\sqrt{{2}}a=\\ell_*$): $[{fmt_hu(c2['omega_BZ_body_diag_over_M_Pl'], 3)};\\; {fmt_hu(c2['omega_BZ_axis_over_M_Pl'], 3)}]\\,M_{{\\mathrm{{Pl}}}}$"
             if is_hu else
             f"Root-length BZ band ($\\sqrt{{2}}a=\\ell_*$): $[{c2['omega_BZ_body_diag_over_M_Pl']:.3f},\\; {c2['omega_BZ_axis_over_M_Pl']:.3f}]\\,M_{{\\mathrm{{Pl}}}}$"
         ),
@@ -315,10 +315,10 @@ def render_figure(data: dict, lang: str, out_path: Path) -> None:
     ax_d.legend(loc="lower left", framealpha=0.93, fontsize=7.6)
 
     fig.suptitle(
-        "Tau Core Paper 33 — A 4D 24-cella fénykúp-felbontása, AeST Raychaudhuri-kényszer és feketelyuk-entrópia"
+        "Fénykúpos kvantumgravitáció a vákuumon túl: 24-cella kinematika, AeST Raychaudhuri-akadály és horizont-entrópia"
         if is_hu else
-        "Tau Core Paper 33 — 4D 24-Cell Light-Cone Split, AeST Raychaudhuri Obstruction & Black-Hole Entropy",
-        fontsize=12.0, fontweight="bold", y=0.985,
+        "Null-Cone Quantum Gravity Beyond the Vacuum: 24-Cell Kinematics, AeST Raychaudhuri Obstruction & Horizon Entropy",
+        fontsize=11.6, fontweight="bold", y=0.985,
     )
 
     out_path.parent.mkdir(parents=True, exist_ok=True)

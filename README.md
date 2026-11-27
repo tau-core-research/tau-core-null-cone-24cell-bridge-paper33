@@ -1,12 +1,11 @@
-# Tau Core Paper 33 (`v1.0.0`) — Beyond the Vacuum Null Cone
+# Paper 33 (`v1.1.0`) — Null-Cone Quantum Gravity Beyond the Vacuum
 
-**English Title:** *Beyond the Vacuum Null Cone: Exact 24-Cell Light-Cone Decomposition, Covariant AeST Raychaudhuri Phase-Space Obstructions, and Matter-Dressed Black-Hole Logarithmic Entropy*  
-**Hungarian Title:** *Túl a vákuum-fénykúpon: A 4D 24-cella egzakt fénykúp-felbontása, a kovariáns AeST Raychaudhuri-kényszere és az anyaggal öltöztetett feketelyuk-entrópia*
+**English Title:** *Null-Cone Quantum Gravity Beyond the Vacuum: Raychaudhuri Phase-Space Obstructions, Matter-Dressed Horizon Entropy, and the Lorentzian 24-Cell*  
+**Hungarian Title:** *Fénykúpos kvantumgravitáció a vákuumon túl: Raychaudhuri-féle fázistér-akadályok, anyaggal öltöztetett horizont-entrópia és a Lorentz-féle 24-cella*
 
 **Author:** Jozsef Olcsak (ORCID: `0009-0003-7311-6522`)  
-**Date:** 27 November 2026  
-**Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.24587908`](https://doi.org/10.5281/zenodo.24587908) · **Concept DOI:** [`10.5281/zenodo.24587907`](https://doi.org/10.5281/zenodo.24587907)  
-**GitHub Release:** [`v1.0.0`](https://github.com/tau-core-research/tau-core-null-cone-24cell-bridge-paper33/releases/tag/v1.0.0)  
+**Date:** 27 November 2026 (`v1.1.0` journal-style refinement; `v1.0.0` Zenodo DOI: [`10.5281/zenodo.24587908`](https://doi.org/10.5281/zenodo.24587908) · Concept DOI: [`10.5281/zenodo.24587907`](https://doi.org/10.5281/zenodo.24587907))  
+**GitHub Repository:** [`tau-core-null-cone-24cell-bridge-paper33`](https://github.com/tau-core-research/tau-core-null-cone-24cell-bridge-paper33)  
 **Epistemic Closure Status:** `NATURE_LEVEL_CLOSURE = false` (strict 4-tier `PROVEN` / `PROVEN NO-GO` / `CONDITIONAL` / `OPEN` separation)
 
 ## Overview

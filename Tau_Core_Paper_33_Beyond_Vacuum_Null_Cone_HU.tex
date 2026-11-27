@@ -28,55 +28,51 @@
 
 \newtheorem{tetel}{Tétel}[section]
 
-\title{\textbf{Túl a vákuum-fénykúpon: A 4D 24-cella egzakt fénykúp-felbontása, a kovariáns AeST Raychaudhuri-kényszere és az anyaggal öltöztetett feketelyuk-entrópia}}
+\title{\textbf{Fénykúpos kvantumgravitáció a vákuumon túl: Raychaudhuri-féle fázistér-akadályok, anyaggal öltöztetett horizont-entrópia és a Lorentz-féle 24-cella}}
 
 \author{Olcsák József\\[0.25em]
-\small Független kutató $\cdot$ ORCID: \href{https://orcid.org/0009-0003-7311-6522}{0009-0003-7311-6522}\\
-\small Tau Core Kutatási Program --- Paper 33 (\texttt{v1.0.0})}
+\small Független kutató $\cdot$ ORCID: \href{https://orcid.org/0009-0003-7311-6522}{0009-0003-7311-6522}}
 \date{2026.\ november 27.}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Chandrasekaran friss kézirata (\texttt{arXiv:2611.34924}) a négydimenziós \emph{tiszta vákuumbeli} általános relativitáselmélet háttérfüggetlen kanonikus kvantálását javasolja egy kauzális gyémántot határoló két metsző fénykúpon: a vákuum Sachs--Raychaudhuri fókuszálási kényszerrel kiküszöböli a fénykúp konform felületi módusát, a nemperturbatív $\exp(-c_{\mathrm{Raych}} G_N \omega^2)$ fókuszálási csillapítással végesre szelídíti a gravitonpár-amplitúdó ultraibolya divergenciáját, és visszaadja a Bekenstein--Hawking-entrópiát Sen tiszta gravitációs $+\frac{106}{45}\ln A_H$ egyhurkos logaritmikus korrekciójával együtt az összegzett perdületű sokaságban. Jelen tanulmányban determinisztikus, egyetlen paranccsal (\texttt{python3 -W error}, \texttt{rc = 0}) ellenőrzött négypilléres matematikai auditban vizsgáljuk meg, hogy e vákuum-fénykúpos kvantálás egzakt részhalmaza-e a Tau Core keretrendszernek --- amely a diszkrét 4D 24-cellás ($D_4/F_4$) kauzális kinematikát, a 4-szimplex $\mathrm{Spin}(10)$ királis anyagszektort és a kovariáns Aether-Scalar-Tensor (\texttt{AeST}) infravörös gravitációt egyesíti ---, illetve milyen egzakt elméleti akadályok lépnek fel, amint a sötét szektor és a Standard Modell mezői gerjesztett állapotba kerülnek.
-Elsőként (\textbf{I.~pillér}) $\eta = \mathrm{diag}(-1,1,1,1)$ Lorentz-előjellel bizonyítjuk, hogy a $D_4$ gyökrendszer $24$ gyökvektora ($|W(D_4)|=192$, térbeli oktaéderes részcsoport $|O_h|=48$) maradéktalanul $6$ jövőbeli null + $6$ múltbeli null + $12$ egyidejű térszerű + $0$ időszerű vektorra bomlik, izotróp égi oktaéderes $M_{\mathrm{fut}}^{\mu\nu} = \mathrm{diag}(6,2,2,2)$ momentumtenzorral. A kontinuum hullámoperátort visszaadó $-\Box_{D_4}$ rácsoperátor egyértelmű súlyai $(w_{\mathrm{null}}, w_{\mathrm{space}}) = (-1/6, +1/3)$ (amelynek egyidejű térszerű élei $\mathcal{O}(a^2 k^4)$ rendű UV-szuperluminális diszperziós eltolódást okoznak, amit szigorúan megkülönböztetünk a kinematikai null-gyök kúptól), míg a tisztán null-gyökökből felépülő $\mathcal{D}_{D_4}(T)$ kauzális gyémántra szimbolikus paritás-kioltással bizonyítjuk az egzakt $|\partial\mathcal{B}_{D_4}(T)| = 4T^2 + 2$ ($T\ge 1$) diszkrét terület-törvényt és a $|\mathcal{D}_{D_4}(T)| = \frac{1}{3}(T+1)^2[(T+1)^2+2]$ négytérfogat-képletet.
-Másodikként (\textbf{II.~pillér}) tetszőleges görbült 4D kettős-null téridőn (a geodetikus kausztikák előtt) bebizonyítjuk a \textbf{Görbült vákuum-részhalmaz tételt}: hiperfelület-ortogonális szinkron $A_\mu = -\partial_\mu T_s(u,v)$, konstans $\phi$ és $\mathcal{F}(0,0)=0$ esetén a kovariáns Skordis--Z\l{}o\'snik-féle \texttt{AeST} energia-impulzus tenzora azonosan $T_{vv}^{\mathrm{AeST}} \equiv 0$, így egzaktul visszavezetődik a vákuum $R_{vv}=0$ Raychaudhuri-kényszerre. Ezzel szemben a $g^{\mu\nu}A_\mu A_\nu = -1$ egységnormájú felületen elvégzett teljes 4D Euler--Lagrange-variáció (amelyet mind Lagrange-multiplikátoros kiküszöböléssel, mind közvetlen normabehelyettesítéssel azonosnak bizonyítunk általános $\mathcal{F}(\mathcal{Y},\mathcal{Q})$ és $A_A\neq 0$ mellett) \textbf{kilenc lineáris másodrendű Palatini-deriválttagot} tár fel a $8\pi G T_{vv}^{\mathrm{AeST}}$ kényszerben --- négy $(2-K_B)$-vel arányos skalártagot és öt $K_B$-vel arányos vektortagot ---, amelyek együttes normája $\sqrt{(2-K_B)^2 + K_B^2} \ge \sqrt{2} > 0$ semmilyen valós $K_B \in \mathbb{R}$ csatolásra nem tűnik el (\texttt{PROVEN NO-GO}).
-Harmadikként (\textbf{III.~pillér}) első elvekből levezetve a Seeley--DeWitt $a_4(x)$ hőmag-nyomokat 4D Ricci-lapos Schwarzschild-háttéren ($K=48M^2/r^6$, $\chi(\mathbb{R}^2\times S^2)=2$, $b_1=0$), reprodukáljuk Christensen--Duff és Sen egzakt racionális számlálóit $N_{90} = (+2_{\text{skalár}}, +7_{\mathrm{Dirac}}, -26_{U(1)}, -24_{\mathrm{Proca}}, +424_{\mathrm{graviton}})$ mindhárom forgási sokaságban ($\text{összegzett }\vec{J}$, rögzített $J_z=0$ és $SO(3)$ szingulett $j=0$), bebizonyítjuk, hogy a görbült érintőnyalábos Stueckelberg/Proca spin-1 módusok megfordítják a naiv spin-0 számlálás előjelét ($\Delta N_{90} = -24$ a $+6$ helyett), és felállítjuk a 8 fokozatú $C(\ln A_H)$ diagnosztikai létrát a tiszta vákuum-GR ($+\frac{106}{45} \approx +2{,}3556$), az asztrofizikai SM ($+\frac{803}{360}$ vagy $+\frac{199}{90}$), a tömeges-éteres Tau Core ($+\frac{811}{360}$), a luminális Proca \texttt{AeST} ($+\frac{253}{120}$ vagy $+\frac{763}{360}$, \texttt{CONDITIONAL}), az UV $\mathrm{SM}+3\nu_R$ ($+\frac{8}{5}$) és a II.~ágbeli Split-SUSY ($+\frac{136}{45} \approx +3{,}0222$) között.
-Negyedikként (\textbf{IV.~pillér}) levezetjük a reciprok 24-cella irányfüggő null Brillouin-levágását, $\omega_{\mathrm{BZ}}(\hat{n}) = \frac{2\pi}{a(1+|\hat{n}_x|+|\hat{n}_y|+|\hat{n}_z|)} \in [(\sqrt{3}-1)\tfrac{\pi}{a}, \tfrac{\pi}{a}] = [0{,}2649;\; 0{,}3618]\,M_{\mathrm{Pl}}$ ($a = \ell_* = \sqrt{24\pi}\,\ell_P$ mellett), összevetjük a nem redukált $G_N\omega_{\mathrm{BZ}}^2 < 1$ és a redukált Einstein-féle $8\pi G_N\omega_{\mathrm{BZ}}^2 > 1$ rezsimeket, és igazoljuk a szuperexponenciális kontinuum-konvergenciát $a/\ell_P \to 0$ határesetben.
+Chandrasekaran friss kézirata (\texttt{arXiv:2611.34924}) a négydimenziós tiszta vákuumbeli általános relativitáselmélet háttérfüggetlen kanonikus kvantálását javasolja egy kauzális gyémántot határoló két metsző fénykúpon: a vákuum Sachs--Raychaudhuri-kényszer integrálásával kiküszöböli a fénykúp konform felületi módusát, a nemperturbatív $\exp(-c_{\mathrm{Raych}} G_N \omega^2)$ fókuszálási csillapítással végesre szelídíti a gravitonpár-amplitúdó ultraibolya divergenciáját, és visszaadja a Bekenstein--Hawking-entrópiát Sen tiszta gravitációs $+\frac{106}{45}\ln A_H$ egyhurkos korrekciójával együtt az összegzett perdületű sokaságban. Kiindulópontként e konstrukció tudatosan a tiszta vákuumgravitációs szektorra szorítkozik. Jelen munkában azt vizsgáljuk meg, hogyan viselkedik a fénykúpi fázistér-redukció, a horizont logaritmikus entrópiája és az ultraibolya levágási szerkezet, amikor a rendszert kiterjesztjük a Standard Modell mezőire, relativisztikus egység-időszerű sötétszektor-kondenzátumokra --- konkrétan Skordis és Z\l{}o\'snik kovariáns Aether-Scalar-Tensor (\texttt{AeST}) elméletére ---, valamint a diszkrét négydimenziós $D_4$ (24-cellás) rácskinematikára.
+Elsőként $\eta = \mathrm{diag}(-1,1,1,1)$ Lorentz-előjellel bizonyítjuk, hogy a $D_4$ gyökrendszer $24$ gyökvektora ($|W(D_4)|=192$, térbeli oktaéderes részcsoport $|O_h|=48$) $6$ jövőbeli null + $6$ múltbeli null + $12$ egyidejű térszerű + $0$ időszerű vektorra bomlik, meghatározzuk a $-\Box_{D_4}$ hullámoperátor egyértelmű $(w_{\mathrm{null}}, w_{\mathrm{space}}) = (-1/6, +1/3)$ súlyait (elkülönítve annak $\mathcal{O}(a^2 k^4)$ rendű térszerű-él diszperzióját a tiszta null-gyök kúptól), és paritás-kioltásos rácsösszegzéssel bebizonyítjuk, hogy a kinematikai $\mathcal{D}_{D_4}(T)$ kauzális gyémánt teljesíti az egzakt $|\partial\mathcal{B}_{D_4}(T)| = 4T^2 + 2$ ($T\ge 1$) diszkrét terület-törvényt $|\mathcal{D}_{D_4}(T)| = \frac{1}{3}(T+1)^2[(T+1)^2+2]$ négytérfogattal.
+Másodikként tetszőleges görbült 4D kettős-null geometrián (a geodetikus kausztikák előtt) bebizonyítjuk a \emph{Görbült vákuum-részhalmaz tételt}: hiperfelület-ortogonális szinkron $A_\mu = -\partial_\mu T_s(u,v)$, konstans $\phi$ és $\mathcal{F}(0,0)=0$ esetén az \texttt{AeST} feszültségtenzor azonosan eltűnik ($T_{vv}^{\mathrm{AeST}} \equiv 0$), egzaktul visszaadva a vákuum $R_{vv}=0$ Raychaudhuri-kényszert. Ezzel szemben a $g^{\mu\nu}A_\mu A_\nu = -1$ egységnormán elvégzett teljes 4D Euler--Lagrange-variáció \emph{kilenc lineáris másodrendű Palatini-deriválttagot} tár fel a $8\pi G_N T_{vv}^{\mathrm{AeST}}$ kényszerben --- négy $(2-K_B)$-vel arányos skalártagot és öt $K_B$-vel arányos vektortagot ---, amelyek együttes normája $\sqrt{(2-K_B)^2 + K_B^2} \ge \sqrt{2} > 0$ semmilyen valós $K_B \in \mathbb{R}$ csatolásra nem tűnik el, akadályt állítva az egykúpos vákuumredukció elé, amint az \texttt{AeST} szektor dinamikusan gerjesztődik.
+Harmadikként a Seeley--DeWitt $a_4(x)$ hőmag-nyomok kiértékelésével 4D Ricci-lapos Schwarzschild-háttéren ($K=48G_N^2 M^2/r^6$, $\chi(\mathbb{R}^2\times S^2)=2$, $b_1=0$) reprodukáljuk Christensen--Duff és Sen egzakt racionális számlálóit $N_{90} = (+2_{\text{skalár}}, +7_{\mathrm{Dirac}}, -26_{U(1)}, -24_{\mathrm{Proca}}, +424_{\mathrm{graviton}})$ mindhárom forgási sokaságban, kimutatjuk, hogy a görbült érintőnyalábos Stueckelberg/Proca spin-1 módusok megfordítják a naiv spin-0 számlálás előjelét ($\Delta N_{90} = -24$ a $+6$ helyett), és felrajzoljuk a skálafüggő $C(\ln A_H)$ diagnosztikai létrát.
+Negyedikként levezetjük a reciprok 24-cella irányfüggő null Brillouin-levágását, $\omega_{\mathrm{BZ}}(\hat{n}) = \frac{2\pi}{a(1+|\hat{n}_x|+|\hat{n}_y|+|\hat{n}_z|)} \in [(\sqrt{3}-1)\tfrac{\pi}{a}, \tfrac{\pi}{a}]$, összevetjük a nem redukált ($G_N\omega_{\mathrm{BZ}}^2$) és redukált Einstein-féle ($8\pi G_N\omega_{\mathrm{BZ}}^2$) fókuszálási rezsimeket, és igazoljuk a szuperexponenciális kontinuum-konvergenciát $a/\ell_P \to 0$ határesetben.
 \end{abstract}
 
-\paragraph{Publikációs audit: feltételezések, állításhatárok és nyitott kapuk.}
-A munkaterületi szabályzatnak megfelelően minden állítást négy szigorú episztemikus szintbe (\texttt{PROVEN}, \texttt{PROVEN NO-GO}, \texttt{CONDITIONAL}, \texttt{OPEN}) sorolunk, amelyeket determinisztikusan igazol a \path{scripts/verify_paper33_null_cone_24cell_aest_bridge.py} szkript (\texttt{python3 -W error -B}, \texttt{rc = 0}):
+\paragraph{Érvényességi kör, előfeltevések és nyitott kérdések.}
+Az elméleti következtetések pontos elhatárolása érdekében különválasztjuk a paramétermentes matematikai tételeket, a rezsimfüggő becsléseket és a nyitott problémákat; minden levezetést nyílt forráskódú szimbolikus ellenőrző szkript kísér (\path{scripts/verify_paper33_null_cone_24cell_aest_bridge.py}):
 \begin{itemize}
-    \item \texttt{PROVEN}: A $D_4$ gyökrendszer egzakt $24 = 6+6+12+0$ Lorentz-fénykúpos felbontása, a $-\Box_{D_4}$ operátor egyértelmű $(-1/6,+1/3)$ súlyai és trigonometrikus diszperziója, az egzakt $|\partial\mathcal{B}_{D_4}(T)|=4T^2+2$ és $|\mathcal{D}_{D_4}(T)|=\frac{1}{3}(T+1)^2[(T+1)^2+2]$ kauzális gyémánt polinomok; a lokális Görbült vákuum-részhalmaz tétel ($T_{vv}^{\mathrm{AeST}}\equiv 0$ a kausztikák előtt); az A-módszer és B-módszer szerinti 4D metrikavariációk azonossága és a 9-tagú valós-$K_B$ másodrendű Palatini-akadály; Sen három forgási sokaságának első elvekből történő $a_4(x)$ reprodukálása és a görbült Stueckelberg/Proca $\Delta N_{90}=-24$ eltolódás; valamint a 4D reciprok 24-cella egzakt $\omega_{\mathrm{BZ}}(\hat{n})$ null Brillouin-levágása.
-    \item \texttt{PROVEN NO-GO}: Az egyetlen fénykúpra korlátozott vákuum-GR fázistér-redukció \emph{egyetlen} valós $K_B\in\mathbb{R}$ csatolás mellett sem képes leírni a dinamikusan gerjesztett kovariáns \texttt{AeST} mezőket a kanonikus fázistér kibővítése és a kereszt-kúpos ($\partial_u\partial_v$), illetve kúp-menti ($\partial_v^2$) másodrendű deriváltak feloldása nélkül; hasonlóképpen a görbült horizonton egy luminális egység-időszerű vektor 3 perturbációjának 3 minimálisan csatolt spin-0 skalárként való számlálása ($\Delta N_{90}=+6$) sérti a görbült érintőnyalábos Stueckelberg-ekvivalenciát ($\Delta N_{90}=-24$), és téves előjelet ad.
-    \item \texttt{CONDITIONAL}: Az asztrofizikai fekete lyukakra megadott luminális Stueckelberg/Proca \texttt{AeST} logaritmikus entrópia-értékek ($+253/120$ minimális 6-DOF; $+763/360$ bővített $+\sigma_{\mathrm{scr}}$) idealizált luminális Laplace-típusú kinetikus operátort ($c_T=c_V=c_S=1$) és elhanyagolható háttérbeli statikus gyorsulást ($J_\mu$) tételeznek fel a makro-horizont mentén; továbbá az, hogy a 24-cellás Brillouin-levágás megelőzi-e a kontinuum Raychaudhuri-csillapítás telítődését, a fókuszálási kitevő nem redukált ($c_{\mathrm{Raych}}=1 \implies G_N\omega_{\mathrm{BZ}}^2 \in [0{,}0702;\; 0{,}1309] < 1$) vagy redukált Einstein-féle ($c_{\mathrm{Raych}}=8\pi \implies 8\pi G_N\omega_{\mathrm{BZ}}^2 \in [1{,}763;\; 3{,}290] > 1$) normálásától függ.
-    \item \texttt{OPEN}: A kölcsönható 4D Lorentz-féle 24-cellás pályaintegrál szigorú operátoralgebrai konvergenciája $a\to 0$ határesetben egy I-es típusú kontinuum kauzális gyémánt von Neumann-faktorhoz, a nem-luminális ($J_\mu\neq 0$) egység-időszerű vektorok nem-Laplace-típusú horizont-hőmagja, valamint mind az \texttt{arXiv:2611.34924}, mind a Tau Core sorozat független külső szakmai lektorálása. Ennek megfelelően \texttt{NATURE\_LEVEL\_CLOSURE = false}.
+    \item \emph{Egzakt algebrai és variációs eredmények}: A $D_4$ gyökrendszer $24 = 6+6+12+0$ Lorentz-felbontása, a $-\Box_{D_4}$ operátor $(-1/6,+1/3)$ súlyai és diszperziója, a $|\partial\mathcal{B}_{D_4}(T)|=4T^2+2$ és $|\mathcal{D}_{D_4}(T)|=\frac{1}{3}(T+1)^2[(T+1)^2+2]$ kauzális gyémánt polinomok, a lokális Görbült vákuum-részhalmaz tétel ($T_{vv}^{\mathrm{AeST}}\equiv 0$ a kausztikák előtt), a Lagrange-multiplikátoros és normabehelyettesítéses 4D metrikavariációk azonossága a 9-tagú valós-$K_B$ Palatini-akadállyal együtt, a Seeley--DeWitt $a_4(x)$ együtthatók Sen három forgási sokaságában (beleértve a görbült Stueckelberg/Proca $\Delta N_{90}=-24$ járulékot), valamint a reciprok 24-cella $\omega_{\mathrm{BZ}}(\hat{n})$ null-levágása szabad paraméterek nélkül érvényesek.
+    \item \emph{Rezsimfüggő feltételezések}: Az asztrofizikai fekete lyukakra megadott luminális Stueckelberg/Proca \texttt{AeST} logaritmikus entrópia-értékek ($+253/120$ minimális 6-DOF; $+763/360$ bővített $+\sigma_{\mathrm{scr}}$) idealizált luminális Laplace-típusú kinetikus operátort ($c_T=c_V=c_S=1$) és a makro-horizont mentén elhanyagolható háttérbeli statikus gyorsulást ($J_\mu$) feltételeznek. Hasonlóképpen az, hogy az indukált $\ell_* = \sqrt{24\pi}\,\ell_P$ skálán vett 24-cellás Brillouin-határ megelőzi-e a kontinuum fókuszálási telítődést, a fókuszálási kitevő nem redukált ($c_{\mathrm{Raych}}=1 \implies G_N\omega_{\mathrm{BZ}}^2 \in [0{,}0702;\; 0{,}1309] < 1$) vagy redukált Einstein-féle ($c_{\mathrm{Raych}}=8\pi \implies 8\pi G_N\omega_{\mathrm{BZ}}^2 \in [1{,}763;\; 3{,}290] > 1$) konvenciójától függ.
+    \item \emph{Nyitott kérdések}: A kölcsönható 4D Lorentz-féle $D_4$ rácspályaintegrál szigorú operátoralgebrai konvergenciája $a\to 0$ határesetben egy I-es típusú kontinuum kauzális gyémánt von Neumann-faktorhoz, a nem-luminális ($J_\mu\neq 0$) egység-időszerű vektorok nem-Laplace-típusú horizont-hőmagja, valamint a kvantumgravitációs horizontkorrekciók megfigyelési elkülönítése nyitott probléma; jelen tanulmány nem fogalmaz meg empirikus lezárási igényt.
 \end{itemize}
 
-\section{Bevezetés: Vákuum-fénykúpos kvantálás vs.\ anyag--gravitáció egyesítés}
-A gravitációs szabadsági fokok közvetlen null-hiperfelületi (fénykúpi) kvantálása Sachs karakterisztikus kezdetiérték-formulázásától \cite{Sachs1961} és Raychaudhuri fókuszálási egyenletétől \cite{Raychaudhuri1955} a null-határ szimmetriákig \cite{CFP2018} és a horizont-termodinamikáig \cite{Wall2012} nyúlik vissza. Chandrasekaran nagy visszhangot kiváltó új kézirata \cite{Chandrasekaran2026} a négydimenziós \emph{tiszta vákuumbeli} általános relativitáselmélet algebrai kvantálását fogalmazta meg egy véges kauzális gyémántot határoló két metsző fénykúpon: a vákuum $R_{vv}=0$ Raychaudhuri-kényszer integrálásával kiküszöböli a fénykúp konform területskáláját a transzverzális $\sigma_{AB}$ nyírás javára, felépít egy Gauss-hullámfüggvényeken alapuló I-es típusú faktor Hilbert-teret, kimutatja, hogy a nemperturbatív $\exp(-c_{\mathrm{Raych}} G_N \omega^2)$ gravitációs fókuszálás extra dimenziók nélkül UV-végessé teszi a gravitonpár-amplitúdót, és visszaadja a $S_{\mathrm{BH}} = A_H/(4G_N\hbar)$ Bekenstein--Hawking-entrópiát Sen $+\frac{106}{45}\ln A_H$ tiszta gravitációs egyhurkos korrekciójával együtt \cite{Sen2013}.
+\section{Bevezetés}
+A gravitációs szabadsági fokok null-hiperfelületeken (fénykúpokon) történő kanonikus kvantálása kiemelt szerepet tölt be az elméleti fizikában. Raychaudhuri fókuszálási egyenletétől \cite{Raychaudhuri1955} és Sachs karakterisztikus kezdetiérték-formulázásától \cite{Sachs1961} indulva a null-felületi módszerek alapvető betekintést adtak a horizont-termodinamikába \cite{Jacobson1995,Wall2012}, a fénykúpi kanonikus fázisterekbe és spinháló-diszkretizációkba \cite{Reisenberger2007,Wieland2017}, valamint a null-határ és sarok-szimmetriaalgebrákba \cite{CFP2018,Ciambelli2019,Freidel2020}. Erre a hagyományra építve Chandrasekaran \cite{Chandrasekaran2026} a közelmúltban a négydimenziós tiszta vákuumbeli általános relativitáselmélet algebrai kvantálását javasolta két metsző fénykúp által határolt kauzális gyémánton: a vákuum $R_{vv}=0$ Raychaudhuri-kényszer integrálásával a konform felületi faktort a transzverzális $\sigma_{AB}$ nyírás függvényeként küszöböli ki, Gauss-hullámfüggvényeken alapuló I-es típusú faktor Hilbert-teret épít fel, amellett érvel, hogy a nemperturbatív $\exp(-c_{\mathrm{Raych}} G_N \omega^2)$ fókuszálás négy dimenzióban UV-végessé teszi a gravitonpár-amplitúdót, és visszaadja a $S_{\mathrm{BH}} = A_H/(4G_N\hbar)$ Bekenstein--Hawking-entrópiát Sen $+\frac{106}{45}\ln A_H$ tiszta gravitonos egyhurkos korrekciójával együtt \cite{Sen2013}.
 
-Ugyanakkor a tiszta vákuum-GR nem tartalmaz egyetlen Standard Modell-fermiont vagy mértékbozont sem, nem írja le a galaktikus sötétanyag-/MOND-dinamikát, és nem ad számot a korai Univerzum inflációjáról vagy bariogeneziséről. Ezzel szemben a Tau Core program (Paper~21--30 \cite{OlcsakP21,OlcsakP27,OlcsakP28,OlcsakP29,OlcsakP30}) összekapcsolt architektúrában kezeli a mikroszkopikus részecskegenezist, a rács-UV lezárást és a kozmológiai gravitációt:
+A tiszta vákuumgravitációra való szorítkozás természetes és jól motivált első lépés a tisztán spin-2 kinematika elkülönítésére. Amikor azonban a fénykúpos kvantálást a megfigyelhető univerzum felé kívánjuk kiterjeszteni, három konkrét szerkezeti kérdéssel szembesülünk:
 \begin{enumerate}
-    \item egy negyedrendben euklideszi kontinuum-izotróp 4D 24-cellás ($D_4/F_4$) rácson \cite{OlcsakP27,OlcsakP29} és a 4-szimplex ($\partial\sigma_4$) Clifford $\mathrm{Spin}(10)$ királis fermion + Yukawa szektorán \cite{OlcsakP30}; valamint
-    \item egy fundamentális $A_\mu$ egység-időszerű 1-formán ($g^{\mu\nu}A_\mu A_\nu = -1$) és $\phi$ skaláron alapuló kovariáns infravörös Aether-Scalar-Tensor (\texttt{AeST}) effektív gravitációs elméleten \cite{SkordisZlosnik2021,Bataki2023,OlcsakP28}.
+    \item \emph{Diszkrét kauzális kinematika}: Rendelkezik-e egy negyedrendben izotróp kontinuumhatárú négydimenziós szabályos rács olyan belső null-kúp részráccsal, amelynek kauzális gyémántjai már a kontinuum-regularizáció előtt egzakt horizont-területtörvényt valósítanak meg?
+    \item \emph{Kovariáns sötétszektor- és anyagcsatolások}: Ha a gravitáció Standard Modell-mezőkhöz vagy egy relativisztikus egység-időszerű vektor-skalár kondenzátumhoz --- például Skordis és Z\l{}o\'snik Aether-Scalar-Tensor (\texttt{AeST}) elméletéhez \cite{SkordisZlosnik2021,Bataki2023} --- csatolódik, pontosan milyen feltételek mellett redukálódik az $R_{vv} = 8\pi G_N T_{vv}$ egyenlet a vákuum Raychaudhuri-kényszerre, és milyen kanonikus akadályok jelennek meg a vákuumszeleten kívül?
+    \item \emph{Anyaggal öltöztetett feketelyuk-entrópia}: Hogyan tolják el a tömegtelen fotonok, a könnyű neutrínók, a görbült horizontú spin-1 Stueckelberg/Proca módusok és az ultraibolya anyagkiegészítések a 4D Schwarzschild $\ln A_H$ együtthatót a különböző forgási sokaságokban és horizontméreteken?
 \end{enumerate}
 
-A központi kérdés tehát: \emph{Matematikailag részhalmaza-e Chandrasekaran tiszta vákuum-fénykúpos konstrukciója a Tau Core-nak?} Az alábbiakban egzaktul bebizonyítjuk a kétoldalú választ:
-\begin{itemize}
-    \item \textbf{Egzakt kinematikai és vákuum-határeseti részhalmaz (\texttt{PROVEN}):} Diszkrét szinten a 24-cella gyökrendszere eleve hordoz egy 12-sugaras Lorentz-fénykúpot, amely $|\partial\mathcal{B}_{D_4}(T)| = 4T^2+2$ terület-törvényt követő véges kauzális gyémántokat feszít ki. Kontinuum szinten pedig, amíg a geometriai \texttt{AeST}-kondenzátum a gerjesztetlen szinkron állapotban van ($A_\mu = -\partial_\mu T_s$, $\phi = \text{konst.}$, $\mathcal{F}(0,0)=0$) és az anyagi mezők nyugalomban maradnak, $T_{vv}^{\mathrm{AeST}} \equiv 0$ azonosan teljesül \emph{bármely} görbült kettős-null téridőn a kausztikák előtt, vagyis a Tau Core egzaktul visszaadja Chandrasekaran vákuum-egyenletét.
-    \item \textbf{Feltétel nélküli dinamikus elválás a vákuumon túl (\texttt{PROVEN NO-GO}):} Amint a $\phi$ vagy $A_\mu$ mező dinamikusan gerjesztődik, az egység-időszerű kovariancia \emph{kilenc} lineáris másodrendű Palatini-deriválttagot injektál a $8\pi G T_{vv}^{\mathrm{AeST}}$ kényszerbe, amelyek \emph{egyetlen} valós $K_B \in \mathbb{R}$ csatolásnál sem tűnnek el egyszerre, megtörik az egykúpos vákuum fázistér-redukciót, és spin-érzékeny racionális ugrásokkal eltolják a fekete lyukak $+\frac{106}{45}\ln A_H$ logaritmikus entrópiáját.
-\end{itemize}
+A \ref{sec:d4-hu}--\ref{sec:bz-hu}.~fejezetekben mindhárom kérdésre analitikus választ adunk, minden lépést szimbolikus számítással ellenőrizve. Noha a $D_4$ (24-cellás) gyökrácsra, a kovariáns \texttt{AeST} kettős-null variációira és a 4D Schwarzschild Seeley--DeWitt $a_4(x)$ nyomokra levezetett eredményeink teljesen általánosak és modellfüggetlenek, az egyes UV- és IR-benchmarkokat összevetjük a \cite{OlcsakP27,OlcsakP28,OlcsakP30} munkákban vizsgált csatolt 24-cellás / $\mathrm{Spin}(10)$ / \texttt{AeST} keretrendszerrel is. Megmutatjuk, hogy a vákuum fénykúp-redukció tetszőleges görbült kettős-null téridőn egzakt szinkron zérus-gerjesztésű határesetként adódik a kausztikák előtt (\ref{thm:vacuum-subset-hu}.~tétel), míg az egység-időszerű vektor-skalár szektor bármely dinamikus gerjesztése kilenc lineáris másodrendű Palatini-operátort aktivál a $8\pi G_N T_{vv}^{\mathrm{AeST}}$ kényszerben, amelyek egyetlen valós $K_B \in \mathbb{R}$ csatolásra sem tűnnek el egyszerre (\ref{thm:palatini-nogo-hu}.~tétel).
 
-\section{\texorpdfstring{I.\ pillér: A Lorentz-féle 24-cella ($D_4$) fénykúp-felbontása és kauzális gyémántjai}{I. pillér: A Lorentz-féle 24-cella (D4) fénykúp-felbontása és kauzális gyémántjai}}
+\section{\texorpdfstring{A Lorentz-féle 24-cella ($D_4$) fénykúp-felbontása és kauzális gyémántjai}{A Lorentz-féle 24-cella (D4) fénykúp-felbontása és kauzális gyémántjai}}
+\label{sec:d4-hu}
 
-Tekintsük a négydimenziós $D_4$ gyökrendszert, amely a $\mathbb{Z}^4$ rács $24$ darab, $2$-es euklideszi hosszúságnégyzetű $(\pm 1, \pm 1, 0, 0)$ permutációvektorából áll. Teljes Weyl-szimmetriacsoportja $|W(D_4)| = 8 \times 24 = 192$ rendű, míg az $x^0$ időtengelyt rögzítő térbeli oktaéderes részcsoport rendje $|O_h| = 48$. Az $\eta_{\mu\nu} = \mathrm{diag}(-1,+1,+1,+1)$ Minkowski-metrikával azonnal adódik a 24-cella kauzális felbontása:
+Tekintsük a négydimenziós $D_4$ gyökrendszert, amely a $\mathbb{Z}^4$ rács $24$ darab, $2$-es euklideszi normanégyzetű $(\pm 1, \pm 1, 0, 0)$ permutációvektorából áll (amelyek csúcsai a szabályos 4D 24-cellát alkotják, negyedrendű euklideszi forgási izotrópiával \cite{OlcsakP27}). Weyl-csoportja $|W(D_4)| = 192$ rendű, míg az $x^0$ időtengelyt megőrző térbeli oktaéderes részcsoport rendje $|O_h| = 48$. Az $\eta_{\mu\nu} = \mathrm{diag}(-1,+1,+1,+1)$ Minkowski-metrikával éles kauzális felbontást kapunk:
 
-\begin{tetel}[A Lorentz-féle 24-cella fénykúp-felbontása és a $-\Box_{D_4}$ súlyai---\texttt{PROVEN}]
+\begin{tetel}[A Lorentz-féle 24-cella fénykúp-felbontása és a $-\Box_{D_4}$ súlyai]
 \label{thm:d4-split-hu}
-Az $\eta_{\mu\nu} = \mathrm{diag}(-1,1,1,1)$ metrika alatt a $\Phi(D_4)$ gyökrendszer $24$ gyökvektora zérus időszerű ($\eta_{\mu\nu} r^\mu r^\nu < 0$), tizenkét null ($\eta_{\mu\nu} r^\mu r^\nu = 0$) és tizenkét egyidejű térszerű ($\eta_{\mu\nu} r^\mu r^\nu = +2$) gyökre válik szét:
+Az $\eta_{\mu\nu} = \mathrm{diag}(-1,1,1,1)$ metrika alatt a $\Phi(D_4)$ gyökrendszer $24$ gyökvektora zérus időszerű ($\eta_{\mu\nu} r^\mu r^\nu < 0$), tizenkét null ($\eta_{\mu\nu} r^\mu r^\nu = 0$) és tizenkét egyidejű térszerű ($\eta_{\mu\nu} r^\mu r^\nu = +2$) gyökre bomlik:
 \begin{equation}
     \Phi(D_4) = \Phi_{\mathrm{null}}^+ \sqcup \Phi_{\mathrm{null}}^- \sqcup \Phi_{\mathrm{space}}, \qquad
     |\Phi_{\mathrm{null}}^+| = 6,\quad |\Phi_{\mathrm{null}}^-| = 6,\quad |\Phi_{\mathrm{space}}| = 12,\quad |\Phi_{\mathrm{time}}| = 0,
@@ -93,18 +89,18 @@ pontosan akkor adja vissza a kontinuum $\sigma(-\Box)(\omega,\mathbf{k}) = -\ome
 \end{equation}
 \end{tetel}
 
-A $\sigma(-\Box_{D_4})(\omega,\mathbf{k}) = 0$ diszperziós feltételből ($c_\mu \equiv \cos(a k_\mu)$ jelöléssel) zárt alakban adódik:
+A $\sigma(-\Box_{D_4})(\omega,\mathbf{k}) = 0$ diszperziós relációból ($c_\mu \equiv \cos(a k_\mu)$ jelöléssel) zárt alakban adódik:
 \begin{equation}
     \cos(a\omega) = \frac{2(c_x c_y + c_x c_z + c_y c_z) - 3}{c_x + c_y + c_z}
     \;\Longrightarrow\;
     \omega^2 = |\mathbf{k}|^2 + \frac{a^2}{12}\Bigl(|\mathbf{k}|^4 + k_x^4 + k_y^4 + k_z^4\Bigr) + \mathcal{O}(a^4 k^6).
     \label{eq:d4-dispersion-hu}
 \end{equation}
-A \eqref{eq:d4-dispersion-hu} egyenlet kulcsfontosságú fizikai különbségre világít rá: mivel a $-\Box_{D_4}$ hullámstencil a térbeli $M_{\mathrm{fut}}^{ij}=2\delta^{ij}$ többlet kiejtéséhez felhasználja a $12$ darab egyidejű ($r^0=0$) térszerű élt ($w_{\mathrm{space}}=+1/3$), diszperziója $\mathcal{O}(a^2 k^4) > 0$ UV-szuperluminális korrekciót kap. Ezzel szemben a szigorúan kauzális \emph{kinematikai} diszkrét fénykúpot kizárólag a $6$ jövőbeli $\Phi_{\mathrm{null}}^+$ és $6$ múltbeli $\Phi_{\mathrm{null}}^-$ null-gyök menti irányított séták generálják.
+A \eqref{eq:d4-dispersion-hu} összefüggés tanulságos különbséget mutat a dinamikus hullámstencilek és a kinematikai fénykúpok között. Mivel a $-\Box_{D_4}$ operátor a térbeli $M_{\mathrm{fut}}^{ij}=2\delta^{ij}$ többlet kiejtéséhez igénybe veszi a $12$ darab egyidejű ($r^0=0$) térszerű élt ($w_{\mathrm{space}}=+1/3$), hullámdiszperziója $\mathcal{O}(a^2 k^4) > 0$ UV-szuperluminális korrekciót kap. Ezzel szemben a szigorúan kauzális kinematikai fénykúpot a $D_4$ rácson kizárólag a $6$ jövőbeli $\Phi_{\mathrm{null}}^+$ és $6$ múltbeli $\Phi_{\mathrm{null}}^-$ null-gyök menti irányított séták feszítik ki.
 
-\begin{tetel}[A kinematikai 24-cellás kauzális gyémánt egzakt polinomjai---\texttt{PROVEN}]
+\begin{tetel}[A kinematikai 24-cellás kauzális gyémánt polinomjai]
 \label{thm:causal-diamond-hu}
-Jelölje $J_{\mathrm{null}}^+(0)$ az origóból $\Phi_{\mathrm{null}}^+$ menti lépésekkel elérhető $D_4$ rácspontok halmazát, és definiáljuk a $(0,\mathbf{0})$ és $(2T,\mathbf{0})$ csúcsok közötti $T \in \mathbb{Z}_{\ge 1}$ félmagasságú szimmetrikus kauzális gyémántot a $\mathcal{D}_{D_4}(T) = J_{\mathrm{null}}^+(0) \cap J_{\mathrm{null}}^-(2T,\mathbf{0})$ metszettel, $t=T$ derék-gömbjét $\mathcal{B}_{D_4}(T)$-vel, oktaéderes derék-horizontját pedig $\partial\mathcal{B}_{D_4}(T)$-vel. Egzakt paritáskorlátozott összegzéssel ($x_1+x_2+x_3 \equiv t \pmod 2$, $|x_1|+|x_2|+|x_3|\le t$) a páros/páratlan egészrész-tagok azonosan kiejtik egymást, és minden $T \ge 1$-re egységes polinomok adódnak:
+Jelölje $J_{\mathrm{null}}^+(0)$ az origóból $\Phi_{\mathrm{null}}^+$ menti lépésekkel elérhető $D_4$ rácspontok halmazát, és definiáljuk a $(0,\mathbf{0})$ és $(2T,\mathbf{0})$ csúcsok közötti $T \in \mathbb{Z}_{\ge 1}$ félmagasságú szimmetrikus kauzális gyémántot a $\mathcal{D}_{D_4}(T) = J_{\mathrm{null}}^+(0) \cap J_{\mathrm{null}}^-(2T,\mathbf{0})$ metszettel, $t=T$ derék-gömbjét $\mathcal{B}_{D_4}(T)$-vel, oktaéderes derék-horizontját pedig $\partial\mathcal{B}_{D_4}(T)$-vel. Egzakt paritáskorlátozott összegzéssel ($x_1+x_2+x_3 \equiv t \pmod 2$, $|x_1|+|x_2|+|x_3|\le t$) a páros/páratlan egészrész-tagok azonosan kiejtik egymást, és minden egész $T \ge 1$-re egységes zárt polinomok adódnak:
 \begin{equation}
     |\partial\mathcal{B}_{D_4}(T)| = 4T^2 + 2, \qquad
     |\mathcal{B}_{D_4}(T)| = \frac{2}{3}T^3 + 2T^2 + \frac{7}{3}T + 1, \qquad
@@ -113,11 +109,11 @@ Jelölje $J_{\mathrm{null}}^+(0)$ az origóból $\Phi_{\mathrm{null}}^+$ menti l
 \end{equation}
 \end{tetel}
 
-Az \ref{tab:diamond-hu}.~táblázat bemutatja a $T=1,\dots,6$ egzakt csomópontszámokat (amelyeket 4D szélességi kereséssel $T=14$-ig, $|\mathcal{D}_{D_4}(14)| = 17\,025$ pontig igazoltunk). Minden véges $T$-re csomópontonként $d_{\mathrm{loc}}$ dimenziós lokális szabadsági fokot rendelve a derék-horizont Hilbert-tere eleve véges dimenziós, $\dim\mathcal{H}_{\partial\mathcal{B}}(T) = d_{\mathrm{loc}}^{\,4T^2+2}$, és mesterséges kontinuum „téglafal” levágás nélkül teljesíti az egzakt $\ln\dim\mathcal{H}_{\partial\mathcal{B}}(T) = (4T^2+2)\ln d_{\mathrm{loc}} \propto A_{\text{derék}}/a^2$ terület-törvényt.
+Az \ref{tab:diamond-hu}.~táblázat bemutatja a $T=1,\dots,6$ egzakt csomópontszámokat (4D szélességi kereséssel $T=14$-ig, $|\mathcal{D}_{D_4}(14)| = 17\,025$ pontig ellenőrizve). Csomópontonként véges $d_{\mathrm{loc}}$ dimenziós lokális állapottérrel a derék-horizont Hilbert-tere véges dimenziós, $\dim\mathcal{H}_{\partial\mathcal{B}}(T) = d_{\mathrm{loc}}^{\,4T^2+2}$, és közvetlenül a diszkrét $D_4$ null-geometriából teljesíti a $\ln\dim\mathcal{H}_{\partial\mathcal{B}}(T) = (4T^2+2)\ln d_{\mathrm{loc}} \propto A_{\text{derék}}/a^2$ terület-törvényt.
 
 \begin{table}[htbp]
 \centering
-\caption{A 4D Lorentz-féle 24-cella ($D_4$) $6$ jövőbeli és $6$ múltbeli null-gyöke által kifeszített kinematikai kauzális gyémánt egzakt rácspontszámai (\ref{thm:causal-diamond-hu}.~tétel, 4D BFS-sel igazolva, \texttt{PROVEN}).}
+\caption{A 4D Lorentz-féle 24-cella ($D_4$) $6$ jövőbeli és $6$ múltbeli null-gyöke által kifeszített kinematikai kauzális gyémánt egzakt rácspontszámai (\ref{thm:causal-diamond-hu}.~tétel, 4D szélességi kereséssel ellenőrizve).}
 \label{tab:diamond-hu}
 \smallskip
 \resizebox{\textwidth}{!}{%
@@ -136,58 +132,60 @@ $6$ & $12$ & $146$ & $231$ & $833$ & $0{,}1753$ \\
 }
 \end{table}
 
-\section{II.\ pillér: Görbült vákuum-részhalmaz tétel és 9-tagú AeST Raychaudhuri-akadály}
+\section{Görbült vákuum-részhalmaz tétel és AeST Raychaudhuri-akadályok}
+\label{sec:aest-hu}
 
-Annak eldöntéséhez, hogy a kontinuum fénykúpos kvantálás \cite{Chandrasekaran2026} beágyazható-e a kovariáns \texttt{AeST} elméletbe \cite{SkordisZlosnik2021}, tekintsük az általános 4D kettős-null $(u,v,x^A)$ ($A\in\{x,y\}$) metrikát:
+Annak megvizsgálásához, hogyan lép kölcsönhatásba a kontinuum fénykúpos fázistér-redukció \cite{Chandrasekaran2026} a relativisztikus sötétszektor-kondenzátumokkal, tekintsük az általános görbült 4D kettős-null $(u,v,x^A)$ ($A\in\{x,y\}$) metrikát:
 \begin{equation}
     ds^2 = \varepsilon\,h_{uu}(u,v,x^A)\,du^2 - 2 e^{\lambda_g(u,v,x^A)}\,du\,dv + \gamma_{AB}(u,v,x^C)\,dx^A dx^B,
     \label{eq:double-null-metric-hu}
 \end{equation}
-$\varepsilon \to 0$ határesetben, ahol $u = \mathrm{konst.}$ az $\ell^\mu = (\partial_v)^\mu$ által generált null-hiperfelület ($g_{vv}=0$, $g^{vv} = -\varepsilon\,e^{-2\lambda_g} h_{uu} + \mathcal{O}(\varepsilon^2)$). A $\sqrt{\det\gamma_{AB}} = e^{\Omega}$, $\theta_v = \partial_v\Omega$ tágulás, $\kappa_v = \partial_v\lambda_g$ nem-affinitás és a nyommentes $\sigma_{AB}$ nyírás bevezetésével a Christoffel- és Ricci-komponensek közvetlen \texttt{SymPy}-számítása reprodukálja a nem-affin Sachs--Raychaudhuri-egyenletet ($v \mapsto f(V)$ mellett $R_{VV} = [f'(V)]^2 R_{vv}$):
+$\varepsilon \to 0$ határesetben, ahol $u = \mathrm{konst.}$ az $\ell^\mu = (\partial_v)^\mu$ által generált null-hiperfelület ($g_{vv}=0$, $g^{vv} = -\varepsilon\,e^{-2\lambda_g} h_{uu} + \mathcal{O}(\varepsilon^2)$). A $\sqrt{\det\gamma_{AB}} = e^{\Omega}$, $\theta_v = \partial_v\Omega$ tágulás, $\kappa_v = \partial_v\lambda_g$ nem-affinitás és a nyommentes $\sigma_{AB}$ nyírás bevezetésével a Christoffel- és Ricci-komponensek kiértékelése a nem-affin Sachs--Raychaudhuri-egyenletre vezet ($v \mapsto f(V)$ mellett $R_{VV} = [f'(V)]^2 R_{vv}$):
 \begin{equation}
     R_{vv} = -\partial_v\theta_v + \kappa_v\theta_v - \frac{1}{2}\theta_v^2 - \sigma_{AB}\sigma^{AB} = 8\pi G_N\,T_{vv}.
     \label{eq:sachs-raychaudhuri-hu}
 \end{equation}
-Tiszta vákuum-GR-ben ($T_{vv}\equiv 0$) a \eqref{eq:sachs-raychaudhuri-hu} egyenlet tisztán geometriai közönséges differenciálegyenlet minden egyes $v$ null-generátor mentén. Csatoljuk most a gravitációt a teljes kovariáns Skordis--Z\l{}o\'snik \texttt{AeST} hatáshoz \cite{SkordisZlosnik2021}:
+Tiszta vákuum-GR-ben ($T_{vv}\equiv 0$) a \eqref{eq:sachs-raychaudhuri-hu} egyenlet közönséges differenciálegyenletté válik minden egyes $v$ generátor mentén. Csatoljuk most a gravitációt a kovariáns Skordis--Z\l{}o\'snik \texttt{AeST} hatáshoz \cite{SkordisZlosnik2021}:
 \begin{equation}
     S_{\mathrm{AeST}} = \int \frac{d^4x\,\sqrt{-g}}{16\pi G_N}\Bigl[ R - \frac{K_B}{2}F_{\mu\nu}F^{\mu\nu} + 2(2 - K_B)J^\mu\nabla_\mu\phi - (2 - K_B)(1 + \lambda_s)\mathcal{Y} - \mathcal{F}(\mathcal{Y},\mathcal{Q}) - \lambda(g^{\mu\nu}A_\mu A_\nu + 1) \Bigr],
     \label{eq:aest-action-hu}
 \end{equation}
-ahol $F_{\mu\nu} = \nabla_\mu A_\nu - \nabla_\nu A_\mu$, $J_\mu = A^\alpha\nabla_\alpha A_\mu$, $\mathcal{Q} = A^\mu\nabla_\mu\phi$ és $\mathcal{Y} = (g^{\mu\nu} + A^\mu A^\nu)\nabla_\mu\phi\,\nabla_\nu\phi$. A $h_{uu}$ szerinti Euler--Lagrange-variáció $\varepsilon=0$-nál az $R_{vv} = \delta\mathcal{L}_1/\delta h_{uu} = 8\pi G_N T_{vv}^{\mathrm{AeST}}$ egyenletet adja (ellenőrizve a kanonikus Klein--Gordon $\mathcal{L}_{\mathrm{KG}} = -8\pi G_N(\nabla\psi)^2 \implies R_{vv} = +8\pi G_N(\partial_v\psi)^2 \ge 0$ benchmarkon).
+ahol $F_{\mu\nu} = \nabla_\mu A_\nu - \nabla_\nu A_\mu$, $J_\mu = A^\alpha\nabla_\alpha A_\mu$, $\mathcal{Q} = A^\mu\nabla_\mu\phi$ és $\mathcal{Y} = (g^{\mu\nu} + A^\mu A^\nu)\nabla_\mu\phi\,\nabla_\nu\phi$. A $h_{uu}$ szerinti Euler--Lagrange-variáció $\varepsilon=0$-nál az $R_{vv} = \delta\mathcal{L}_1/\delta h_{uu} = 8\pi G_N T_{vv}^{\mathrm{AeST}}$ egyenletet adja (ellenőrizve a kanonikus Klein--Gordon $\mathcal{L}_{\mathrm{KG}} = -8\pi G_N(\nabla\psi)^2 \implies R_{vv} = +8\pi G_N(\partial_v\psi)^2 \ge 0$ eseten).
 
-\begin{tetel}[Görbült kettős-null vákuum-részhalmaz tétel---\texttt{PROVEN}]
+\begin{tetel}[Görbült kettős-null vákuum-részhalmaz tétel]
 \label{thm:vacuum-subset-hu}
-Bármely olyan görbült \eqref{eq:double-null-metric-hu} kettős-null téridőn, amely az időszerű geodetikus kausztikák előtt megenged egy lokális $T_s(u,v)$ szinkron időfüggvényt ($\partial_u T_s > 0$, $\partial_v T_s > 0$, $e^{\lambda_g} = 2(\partial_u T_s)(\partial_v T_s)$), a gerjesztetlen $A_\mu = -\partial_\mu T_s$ (amelyet $\mathcal{O}(\varepsilon)$ rendben $A_u(\varepsilon) = -\partial_u T_s + \frac{\varepsilon}{2}h_{uu} e^{-\lambda_g}\partial_v T_s$ tart a $g^{\mu\nu}A_\mu A_\nu = -1$ felületen), $\phi = \mathrm{konst.}$ és $\mathcal{F}(0,0)=0$ konfigurációra tetszőleges görbült $(\Omega,\gamma_{AB})$ transzverzális geometria mellett azonosan $F_{\mu\nu}\big|_{\varepsilon=0} = 0$, $\mathcal{Q} = \mathcal{Y} = 0$ és $T_{vv}^{\mathrm{AeST}} \equiv 0$. Következésképpen Chandrasekaran $R_{vv}=0$ vákuum Raychaudhuri-kényszere a kovariáns \texttt{AeST} egzakt zérus-gerjesztésű részszektora.
+Bármely olyan görbült \eqref{eq:double-null-metric-hu} kettős-null téridőn, amely az időszerű geodetikus kausztikák előtt megenged egy lokális $T_s(u,v)$ szinkron időfüggvényt ($\partial_u T_s > 0$, $\partial_v T_s > 0$, $e^{\lambda_g} = 2(\partial_u T_s)(\partial_v T_s)$), a gerjesztetlen $A_\mu = -\partial_\mu T_s$ (amelyet $\mathcal{O}(\varepsilon)$ rendben $A_u(\varepsilon) = -\partial_u T_s + \frac{\varepsilon}{2}h_{uu} e^{-\lambda_g}\partial_v T_s$ tart a $g^{\mu\nu}A_\mu A_\nu = -1$ felületen), $\phi = \mathrm{konst.}$ és $\mathcal{F}(0,0)=0$ konfigurációra tetszőleges görbült $(\Omega,\gamma_{AB})$ transzverzális geometria mellett azonosan $F_{\mu\nu}\big|_{\varepsilon=0} = 0$, $\mathcal{Q} = \mathcal{Y} = 0$ és $T_{vv}^{\mathrm{AeST}} \equiv 0$. Következésképpen az $R_{vv}=0$ vákuum Raychaudhuri-kényszer a kovariáns \texttt{AeST} egzakt zérus-gerjesztésű részszektora.
 \end{tetel}
 
-Mi történik azonban abban a pillanatban, amikor $\phi(u,v,x^A)$ vagy $A_\mu(u,v,x^A)$ kilép ebből a szinkron vákuumból? Mivel $J_\mu = A^\alpha\nabla_\alpha A_\mu$ tartalmazza a $\Gamma^\lambda_{\mu\nu}(g)$ Levi-Civita-konnekciót, a $g^{\mu\nu}A_\mu A_\nu = -1$ kényszer pedig algebrailag összekapcsolja $A_u$-t és $h_{uu}$-t, a $\partial_\alpha h_{uu}$ szerinti parciális integrálás a $(\phi, A_\mu)$ mezők másodrendű deriváltjaiban lineáris Palatini-tagokat kelt! Kiemelten fontos az egységnorma-kényszer konzisztens kezelése: a $\lambda$ Lagrange-multiplikátor $\delta S_0/\delta A_u = 0$ egyenletből történő kiküszöbölése a metrikavariáció után (\textbf{A-módszer}) \emph{ugyanazt} az egységnormán vett $T_{vv}^{\mathrm{AeST}}$ feszültségtenzort adja, mint az $A_u(\varepsilon) = \frac{1 + A_A A^A - \varepsilon h_{uu} A_v^2}{2 A_v}$ közvetlen behelyettesítése a variáció előtt (\textbf{B-módszer}), tetszőleges $\mathcal{F}(\mathcal{Y},\mathcal{Q})$ és $A_A \neq 0$ esetén is. Megjegyezzük, hogy $\lambda$ kiküszöbölése előtt a nyers $\partial_u\partial_v\phi$ együttható $-2(2-K_B)A_v^2$; a kényszer-multiplikátor pontosan a felét ejti ki, meghagyva a $-(2-K_B)A_v^2$ tagot nyolc további 4D másodrendű deriválttag társaságában:
+Amint $\phi(u,v,x^A)$ vagy $A_\mu(u,v,x^A)$ elmozdul ebből a szinkron konfigurációból, minőségileg új szerkezet lép fel. Mivel $J_\mu = A^\alpha\nabla_\alpha A_\mu$ függ a $\Gamma^\lambda_{\mu\nu}(g)$ Levi-Civita-konnekciótól, a $g^{\mu\nu}A_\mu A_\nu = -1$ feltétel pedig algebrailag összeköti $A_u$-t és $h_{uu}$-t, a $\partial_\alpha h_{uu}$ szerinti parciális integrálás a $(\phi, A_\mu)$ mezők másodrendű deriváltjaiban lineáris Palatini-tagokat hoz létre. A $\lambda$ Lagrange-multiplikátor $\delta S_0/\delta A_u = 0$ egyenletből történő kiküszöbölése a metrikavariáció után (\textbf{A-módszer}) pontosan ugyanazt az egységnormán vett $T_{vv}^{\mathrm{AeST}}$ tenzort adja, mint az $A_u(\varepsilon) = \frac{1 + A_A A^A - \varepsilon h_{uu} A_v^2}{2 A_v}$ közvetlen behelyettesítése a variáció előtt (\textbf{B-módszer}), tetszőleges $\mathcal{F}(\mathcal{Y},\mathcal{Q})$ és $A_A \neq 0$ esetén is. Érdemes megfigyelni, hogy $\lambda$ kiküszöbölése a nyers $-2(2-K_B)A_v^2\partial_u\partial_v\phi$ együttható pontosan felét kiejti, miközben kúp-menti $\partial_v^2\phi$ és transzverzális csatolásokat vezet be:
 
-\begin{tetel}[Teljes 9-tagú valós-$K_B$ Palatini-akadály---\texttt{PROVEN} / \texttt{PROVEN NO-GO}]
+\begin{tetel}[Kilenc-tagú valós-$K_B$ Palatini-akadály kettős-null \texttt{AeST}-ben]
 \label{thm:palatini-nogo-hu}
-A $g^{\mu\nu}A_\mu A_\nu = -1$ egységnormájú felületen ($e^{\lambda_g}=1$, $\gamma_{AB}=\delta_{AB}$, tetszőleges $\mathcal{F}(\mathcal{Y},\mathcal{Q})$ és $A_v \neq 0$ mellett) a $(\phi, A_v, A_A)$ mezők összes másodrendű deriváltjának kimerítő szimbolikus vizsgálata bizonyítja, hogy $8\pi G_N T_{vv}^{\mathrm{AeST}}$ pontosan \textbf{kilenc} lineáris másodrendű deriváltoperátort tartalmaz:
+A $g^{\mu\nu}A_\mu A_\nu = -1$ egységnormájú felületen ($e^{\lambda_g}=1$, $\gamma_{AB}=\delta_{AB}$, tetszőleges $\mathcal{F}(\mathcal{Y},\mathcal{Q})$ és $A_v \neq 0$ mellett) a $(\phi, A_v, A_A)$ mezők összes másodrendű deriváltjának kimerítő szimbolikus vizsgálata igazolja, hogy $8\pi G_N T_{vv}^{\mathrm{AeST}}$ kilenc lineáris másodrendű deriváltoperátort tartalmaz:
 \begin{align}
     \bigl(8\pi G_N T_{vv}^{\mathrm{AeST}}\bigr)_{\partial^2} &=
     (2 - K_B)\Bigl[ -A_v^2\,\partial_u\partial_v\phi + \frac{1 + A_A A^A}{2}\,\partial_v^2\phi - A_v A^A\,\partial_A\partial_v\phi + A_v^2\,\Delta_\perp\phi \Bigr] \nonumber\\
     &\quad + K_B\Bigl[ -A_v\,\partial_u\partial_v A_v - \frac{1 + A_A A^A}{2 A_v}\,\partial_v^2 A_v + A_v\,\Delta_\perp A_v + A^A\,\partial_v^2 A_A - A_v\,\partial_A\partial_v A^A \Bigr].
     \label{eq:9term-palatini-hu}
 \end{align}
-A 4-tagú skalárblokk kizárólag a szinguláris $K_B = 2$ pontban tűnik el, míg az 5-tagú Maxwell/éter vektorblokk kizárólag $K_B = 0$-nál. Együttes dimenziótlan amplitúdójuk minden valós $K_B \in \mathbb{R}$-re kielégíti a $\sqrt{(2-K_B)^2 + K_B^2} \ge \sqrt{2} > 0$ korlátot, közös valós gyök nélkül. Ráadásul még konstans $A_v = c_v, A_A = 0, \mathcal{F}=0$ és $\partial^2\phi = 0$ mellett is megmarad a
+A négytagú skalárblokk kizárólag $K_B = 2$-nél tűnik el (ahol a skalár kinetikus normálás elfajul), míg az öttagú Maxwell/éter vektorblokk kizárólag $K_B = 0$-nál. Együttes dimenziótlan normájuk minden valós $K_B \in \mathbb{R}$-re kielégíti a $\sqrt{(2-K_B)^2 + K_B^2} \ge \sqrt{2} > 0$ egyenlőtlenséget. Sőt, még konstans $A_v = c_v, A_A = 0, \mathcal{F}=0$ és $\partial^2\phi = 0$ mellett is fennmarad a
 \begin{equation}
     \bigl(8\pi G_N T_{vv}^{\mathrm{AeST}}\bigr)_{(\partial\phi)^2} = (2 - K_B)(1 + \lambda_s)\Bigl[ \frac{1}{2}(\partial_v\phi)^2 - c_v^2(\partial_u\phi)(\partial_v\phi) \Bigr]
     \label{eq:indefinite-flux-hu}
 \end{equation}
-kvadratikus fluxus, amely határozatlan előjelű kereszt-kúpos $\partial_u\phi\,\partial_v\phi$ csatolást hoz létre. Ezért a tiszta egykúpos vákuum fázistér-redukció (\texttt{arXiv:2611.34924}) egyetlen valós $K_B \in \mathbb{R}$ értékre sem záródik gerjesztett kovariáns \texttt{AeST} jelenlétében.
+kvadratikus skalárfluxus, amely határozatlan előjelű kereszt-kúpos $\partial_u\phi\,\partial_v\phi$ csatolást létesít. Mindezek miatt az egyetlen fénykúpra korlátozott vákuum fázistér-redukció egyetlen valós $K_B \in \mathbb{R}$ csatolásra sem záródik dinamikusan gerjesztett \texttt{AeST} jelenlétében a kanonikus fázistér kibővítése és a csatolt kereszt-kúpos evolúció megoldása nélkül.
 \end{tetel}
 
-\section{III.\ pillér: Anyaggal öltöztetett 4D Schwarzschild logaritmikus entrópia-létra}
+\section{Anyaggal öltöztetett 4D Schwarzschild logaritmikus entrópia}
+\label{sec:sen-hu}
 
-A \cite{Chandrasekaran2026} kézirat egyik fő próbája a nem-extremális 4D Schwarzschild fekete lyuk ($A_H \equiv 4\pi r_H^2 \equiv a^2$) $+\frac{106}{45}\ln A_H$ tiszta gravitációs egyhurkos logaritmikus entrópiakorrekciójának visszaadása. Sen euklideszi pályaintegrál-tétele \cite{Sen2013} értelmében bármely, a horizontnál jóval nagyobb Compton-hullámhosszú mező $\ln A_H = 2\ln a$ együtthatóját a 4D Ricci-lapos Schwarzschild-háttéren ($R_{\mu\nu}=0$, $K = R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma} = 48 G_N^2 M^2/r^6$, Euler-karakterisztika $\chi(\mathbb{R}^2\times S^2) = 2$) a zérusmódusokkal korrigált integrált Seeley--DeWitt $a_4(x)$ hőmag-együttható \cite{ChristensenDuff1978,Vassilevich2003} határozza meg:
+A \cite{Chandrasekaran2026} kézirat egyik központi konzisztenciatesztje a nem-extremális 4D Schwarzschild fekete lyuk ($A_H \equiv 4\pi r_H^2 \equiv a^2$) $+\frac{106}{45}\ln A_H$ tiszta gravitációs egyhurkos logaritmikus entrópiakorrekciójának reprodukálása. Sen euklideszi kvantumgravitációs tétele \cite{Sen2013} alapján bármely, a horizontnál jóval nagyobb Compton-hullámhosszú mezőmultiplett $\ln A_H = 2\ln a$ együtthatóját a 4D Ricci-lapos Schwarzschild-háttéren ($R_{\mu\nu}=0$, $K = R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma} = 48 G_N^2 M^2/r^6$, Euler-karakterisztika $\chi(\mathbb{R}^2\times S^2) = 2$) az integrált Seeley--DeWitt $a_4(x)$ hőmagsűrűség \cite{ChristensenDuff1978,Vassilevich2003} és a zérusmódus-skálázás összege adja:
 \begin{equation}
     a_4(E) = \frac{1}{(4\pi)^2\cdot 360}\,\mathrm{Tr}_V\bigl(60 R E + 180 E^2 + 30\,\Omega_{\mu\nu}\Omega^{\mu\nu} + 2 K I_V\bigr)\big|_{R_{\mu\nu}=0}, \quad
     \Delta C(\ln a) = \int d^4x\sqrt{g}\,a_4 + \Delta C_{\mathrm{zm}}.
     \label{eq:a4-general-hu}
 \end{equation}
-A reprezentáció-nyomokat első elvekből \texttt{SymPy}-ban kiértékelve $\mathbb{R}^2\times S^2$-en (ahol $b_1(\mathbb{R}^2\times S^2)=0$ miatt nincs normálható $L^2$ 1-forma zérusmódus, $D=4$-ben az $U(1)$ töltésprojekció zérus log-eltolódást ad, az $\mathbb{R}^2\times S^2$ $N_{\mathrm{grav}}=6$ darab Killing-vektora pedig $\beta_{\mathrm{grav}}=2$ skáladimenzióval $\Delta C_{\mathrm{zm}}^{\mathrm{grav}}(\ln a) = (2-1)\times 6 = +6$ járulékot ad a $-\frac{58}{45}$ Lichnerowicz + szellem $a_4$-integrál mellé, kiadva a $-\frac{58}{45}+6 = +\frac{212}{45}$ értéket), megkapjuk a $\Delta C(\ln a) = N_{90}/90$ egzakt számlálóit:
+A nyalábnyomokat $\mathbb{R}^2\times S^2$-en kiértékelve (ahol $b_1(\mathbb{R}^2\times S^2)=0$ kizárja a normálható $L^2$ 1-forma zérusmódusokat, $D=4$-ben az $U(1)$ töltésprojekció nem ad log-eltolódást, az $\mathbb{R}^2\times S^2$ $N_{\mathrm{grav}}=6$ darab Killing-vektora pedig $\beta_{\mathrm{grav}}=2$ skáladimenzióval $\Delta C_{\mathrm{zm}}^{\mathrm{grav}}(\ln a) = (2-1)\times 6 = +6$ járulékot ad a $-\frac{58}{45}$ Lichnerowicz + szellem integrálhoz, kiadva a $+\frac{212}{45}$ értéket), megkapjuk a $\Delta C(\ln a) = N_{90}/90$ egzakt számlálóit:
 \begin{equation}
     N_{90}^{\text{skalár}} = +2, \quad
     N_{90}^{\mathrm{Weyl}} = +\frac{7}{2}\;\;(N_{90}^{\mathrm{Dirac}} = +7), \quad
@@ -197,58 +195,59 @@ A reprezentáció-nyomokat első elvekből \texttt{SymPy}-ban kiértékelve $\ma
     \label{eq:n90-master-hu}
 \end{equation}
 
-A \eqref{eq:n90-master-hu} képletből és Sen forgási sokaság-projekcióiból \cite{Sen2013} két döntő fizikai következmény adódik:
+A \eqref{eq:n90-master-hu} összefüggés és Sen forgási projekciói \cite{Sen2013} két lényeges pontot tisztáznak a tiszta vákuum- és az anyaggal csatolt gravitáció összevetésében:
 \begin{enumerate}
-    \item \textbf{Három forgási sokaság (\texttt{PROVEN}):} Az összes perdületállapotra összegzett sokaságban ($\Delta C_{\mathrm{rot}}=0$) a tiszta GR értéke $+\frac{106}{45}\ln A_H$ (ezt idézi \cite{Chandrasekaran2026}), míg a rögzített $J_z = 0$ sokaság $-\frac{1}{2}\ln A_H$-val ($+\frac{167}{90}\ln A_H$), a valódi nemforgó $SO(3)$ szingulett ($j=0$) állapot pedig $-\frac{3}{2}\ln A_H$-val ($+\frac{77}{90}\ln A_H$) csökkenti az együtthatót.
-    \item \textbf{Görbült érintőnyalábos spin-1 előjelváltás luminális vektorokra (\texttt{PROVEN NO-GO} vs.\ \texttt{CONDITIONAL}):} Bár sík téridőn egy egység-időszerű vektor perturbációja $3$ térbeli polarizációt hordoz, görbült Schwarzschild-horizonton e $3$ szabadsági fok három minimálisan csatolt spin-0 skalárként való leírása ($3\times(+2) = +6$) \texttt{PROVEN NO-GO}: a kovariáns Stueckelberg/Proca-felbontás $1$ mértékrögzített transzverzális 1-formát ($-26$) és $1$ longitudinális skalárt ($+2$) ad, azaz $N_{90}^{\mathrm{Proca}} = -26 + 2 = -24$! Az aktív luminális vektormódusok tehát $-\frac{2}{15}$-del \emph{lefelé} húzzák a $C(\ln A_H)$ együtthatót.
+    \item \emph{Forgási sokaságok}: Az összes perdületállapotra összegzett sokaságban ($\Delta C_{\mathrm{rot}}=0$) a tiszta GR együtthatója $+\frac{106}{45}\ln A_H$ (ahogyan \cite{Chandrasekaran2026} megadja), míg a rögzített $J_z = 0$ sokaság $-\frac{1}{2}\ln A_H$-val ($+\frac{167}{90}\ln A_H$), a nemforgó $SO(3)$ szingulett ($j=0$) projekció pedig $-\frac{3}{2}\ln A_H$-val ($+\frac{77}{90}\ln A_H$) csökkenti az együtthatót.
+    \item \emph{Görbült érintőnyalábos spin-1 előjelváltás}: Jóllehet egy egység-időszerű vagy Stueckelberg-vektor perturbációja sík téridőn három térbeli polarizációt hordoz, görbült Schwarzschild-horizonton e három módus három minimálisan csatolt spin-0 skalárral való közelítése ($3\times(+2) = +6$ az $N_{90}$-ben) hibás előjelet ad. A kovariáns Stueckelberg/Proca-felbontás egy mértékrögzített transzverzális 1-formát (amelynek $\mathrm{Tr}\,\Omega^2 = -K$ görbülete $-26$-ot ad) és egy longitudinális skalárt ($+2$) eredményez, így $N_{90}^{\mathrm{Proca}} = -26 + 2 = -24$. Az aktív luminális vektormódusok tehát $-\frac{2}{15}$-del lefelé tolják el a $C(\ln A_H)$ együtthatót.
 \end{enumerate}
 
-A \ref{tab:entropy-ladder-hu}.~táblázat összefoglalja a teljes 8 fokozatú $C(\ln A_H)$ diagnosztikai létrát a horizontméret függvényében: a tiszta vákuum-GR ($+2{,}3556$) bázistól az asztrofizikai fekete lyukakon át egészen a transz-elektrogyenge / transz-seesaw primordiális mikro-fekete-lyukakig ($r_H \ll M_t^{-1}, M_{\nu_R}^{-1}, M_S^{-1}$), ahol a Tau Core túlélő II.~ágbeli Alacsony-$\tan\beta$ Split-SUSY spektruma \cite{OlcsakP30} pozitív irányba, $+\frac{136}{45}\ln A_H \approx +3{,}0222\ln A_H$-ra fordítja az eredő egyhurkos korrekciót.
+A \ref{tab:entropy-ladder-hu}.~táblázat összefoglalja az így adódó 8 fokozatú $C(\ln A_H)$ létrát a horizontskála függvényében: a tiszta vákuum-GR ($+2{,}3556$) bázistól az asztrofizikai fekete lyukakon ($r_H \gtrsim \mathrm{km}$, ahol a töltött fermionok és a $W^\pm/Z^0$ bozonok lecsatolódnak, meghagyva a fotont, a könnyű $\nu_1$-et és az ultrakönnyű skalár/vektor sötét módusokat \cite{SkordisZlosnik2021,OlcsakP28}) egészen a transz-elektrogyenge / transz-seesaw mikro-horizontokig ($\mathrm{SM}+3\nu_R$: $+1{,}6000$; alacsony-$\tan\beta$ Split-SUSY $\mathrm{MSSM}+3\nu_R$: $+3{,}0222$ \cite{OlcsakP30}).
 
 \begin{table}[htbp]
 \centering
-\caption{A 4D nem-extremális Schwarzschild fekete lyukak egzakt egyhurkos $C(\ln A_H)$ logaritmikus entrópia-együtthatói a mezőtartalom és a horizontskála függvényében a \eqref{eq:n90-master-hu} relációból.}
+\caption{A 4D nem-extremális Schwarzschild fekete lyukak egyhurkos $C(\ln A_H)$ logaritmikus entrópia-együtthatói a mezőtartalom és a horizontskála függvényében a \eqref{eq:n90-master-hu} relációból, mindhárom forgási sokaságra. A 3., 4a., 4b.\ és 6.\ sor rezsimfüggő sötétszektor-/UV-benchmarkokat jelöl.}
 \label{tab:entropy-ladder-hu}
 \smallskip
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lccccccc@{}}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-Modell / Horizont-rezsim & $(n_S, n_W, n_{U(1)}, n_P)$ & $C_{\mathrm{sum}J}(\ln A_H)$ & Tizedes & $C_{J_z=0}$ & $C_{j=0}$ & $\Delta C$ vs.\ GR & Szint \\
+Modell / Horizontskála-rezsim & $(n_S, n_W, n_{U(1)}, n_P)$ & $C_{\mathrm{sum}J}(\ln A_H)$ & Tizedes & $C_{J_z=0}$ & $C_{j=0}$ & $\Delta C$ vs.\ GR \\
 \midrule
-1.\ Tiszta vákuum-GR \cite{Chandrasekaran2026,Sen2013} & $(0,0,0,0)$ & $+106/45$ & $+2{,}3556$ & $+167/90$ & $+77/90$ & $0$ & \texttt{PROVEN} \\
-2a.\ Asztrofiz.\ FL: SM ($m_{\nu_1} > T_H$) & $(0,0,1,0)$ & $+199/90$ & $+2{,}2111$ & $+77/45$ & $+32/45$ & $-0{,}1444$ & \texttt{PROVEN} \\
-2b.\ Asztrofiz.\ FL: SM (rang-2 $m_{\nu_1}=0$) & $(0,1,1,0)$ & $+803/360$ & $+2{,}2306$ & $+623/360$ & $+263/360$ & $-0{,}1250$ & \texttt{PROVEN} \\
-3.\ Asztrofiz.\ FL: Tömeges-éteres skalár--Helmholtz & $(2,1,1,0)$ & $+811/360$ & $+2{,}2528$ & $+631/360$ & $+271/360$ & $-0{,}1028$ & \texttt{COND.} \\
-4a.\ Asztrofiz.\ FL: Minimális 6-DOF \texttt{AeST} (Proca) & $(1,1,1,1)$ & $+253/120$ & $+2{,}1083$ & $+193/120$ & $+73/120$ & $-0{,}2472$ & \texttt{COND.} \\
-4b.\ Asztrofiz.\ FL: Bővített \texttt{AeST}$+\sigma_{\mathrm{scr}}$ (Proca) & $(2,1,1,1)$ & $+763/360$ & $+2{,}1194$ & $+583/360$ & $+223/360$ & $-0{,}2361$ & \texttt{COND.} \\
-5.\ Mikro-FL UV: $\mathrm{SM}+3\nu_R$ ($r_H \ll M_t^{-1}, M_{\nu_R}^{-1}$) & $(4,48,12,0)$ & $+8/5$ & $+1{,}6000$ & $+11/10$ & $+1/10$ & $-0{,}7556$ & \texttt{PROVEN} \\
-6.\ Mikro-FL UV: II.~ág $\mathrm{MSSM}+3\nu_R$ ($n_{3/2}=0$) & $(104,64,12,0)$ & $+136/45$ & $+3{,}0222$ & $+227/90$ & $+137/90$ & $+0{,}6667$ & \texttt{COND.} \\
+1.\ Tiszta vákuum-GR \cite{Chandrasekaran2026,Sen2013} & $(0,0,0,0)$ & $+106/45$ & $+2{,}3556$ & $+167/90$ & $+77/90$ & $0$ \\
+2a.\ Asztrofiz.\ FL: SM ($m_{\nu_1} > T_H$) & $(0,0,1,0)$ & $+199/90$ & $+2{,}2111$ & $+77/45$ & $+32/45$ & $-0{,}1444$ \\
+2b.\ Asztrofiz.\ FL: SM (tömegtelen $m_{\nu_1}=0$) & $(0,1,1,0)$ & $+803/360$ & $+2{,}2306$ & $+623/360$ & $+263/360$ & $-0{,}1250$ \\
+3.\ Asztrofiz.\ FL: Tömeges éter (skalár--Helmholtz) & $(2,1,1,0)$ & $+811/360$ & $+2{,}2528$ & $+631/360$ & $+271/360$ & $-0{,}1028$ \\
+4a.\ Asztrofiz.\ FL: Minimális 6-DOF \texttt{AeST} (luminális Proca) & $(1,1,1,1)$ & $+253/120$ & $+2{,}1083$ & $+193/120$ & $+73/120$ & $-0{,}2472$ \\
+4b.\ Asztrofiz.\ FL: Bővített \texttt{AeST}$+\sigma_{\mathrm{scr}}$ (luminális Proca) & $(2,1,1,1)$ & $+763/360$ & $+2{,}1194$ & $+583/360$ & $+223/360$ & $-0{,}2361$ \\
+5.\ Mikro-FL UV: $\mathrm{SM}+3\nu_R$ ($r_H \ll M_t^{-1}, M_{\nu_R}^{-1}$) & $(4,48,12,0)$ & $+8/5$ & $+1{,}6000$ & $+11/10$ & $+1/10$ & $-0{,}7556$ \\
+6.\ Mikro-FL UV: Split-SUSY $\mathrm{MSSM}+3\nu_R$ ($n_{3/2}=0$) & $(104,64,12,0)$ & $+136/45$ & $+3{,}0222$ & $+227/90$ & $+137/90$ & $+0{,}6667$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\section{IV.\ pillér: Reciprok 24-cellás Brillouin-levágás és Raychaudhuri-csillapítás}
+\section{Reciprok 24-cellás Brillouin-levágás és Raychaudhuri-csillapítás}
+\label{sec:bz-hu}
 
-Perturbatív kvantumgravitációban ($G_N \to 0$ az UV-integrálás előtt) a longitudinális gravitonpár-csere $\int_0^\infty \frac{\omega}{\omega^2+\mu^2}\,d\omega = \infty$ logaritmikusan divergál. A nemperturbatív Raychaudhuri-fókuszálás $\exp(-c_{\mathrm{Raych}} G_N \omega^2)$ Gauss-csillapítása \cite{Chandrasekaran2026} az egzakt exponenciális-integrál azonosságra vezet (numerikus kvadratúrával $2{,}22\times 10^{-16}$ pontosságig igazolva):
+Perturbatív gravitációban ($G_N \to 0$ a nagyfrekvenciás integrálás előtt) a longitudinális gravitonpár-csere $\int_0^\infty \frac{\omega}{\omega^2+\mu^2}\,d\omega = \infty$ logaritmikusan divergál. A nemperturbatív Raychaudhuri-fókuszálás $\exp(-c_{\mathrm{Raych}} G_N \omega^2)$ Gauss-csillapítása \cite{Chandrasekaran2026} az alábbi zárt exponenciális-integrál azonosságra vezet:
 \begin{equation}
     I(\varepsilon_r; \omega_{\mathrm{cut}}, \mu) \equiv \int_0^{\omega_{\mathrm{cut}}} \frac{\omega}{\omega^2 + \mu^2}\,e^{-\varepsilon_r \omega^2}\,d\omega
     = \frac{1}{2}\,e^{\varepsilon_r \mu^2}\Bigl[ E_1(\varepsilon_r \mu^2) - E_1\bigl(\varepsilon_r(\omega_{\mathrm{cut}}^2 + \mu^2)\bigr) \Bigr],
     \label{eq:expint-identity-hu}
 \end{equation}
-ahol $\varepsilon_r = c_{\mathrm{Raych}} G_N$, és $\lim_{\omega_{\mathrm{cut}}\to\infty} I = \frac{1}{2}e^{\varepsilon_r\mu^2} E_1(\varepsilon_r\mu^2) = \frac{1}{2}[-\ln(\varepsilon_r\mu^2) - \gamma_E] + \mathcal{O}(\varepsilon_r\mu^2\ln(\varepsilon_r\mu^2))$.
+ahol $\varepsilon_r = c_{\mathrm{Raych}} G_N$, és $\lim_{\omega_{\mathrm{cut}}\to\infty} I = \frac{1}{2}e^{\varepsilon_r\mu^2} E_1(\varepsilon_r\mu^2) = \frac{1}{2}[-\ln(\varepsilon_r\mu^2) - \gamma_E] + \mathcal{O}(\varepsilon_r\mu^2\ln(\varepsilon_r\mu^2))$, szemléltetve az $\varepsilon_r\to 0$ sorfejtés és az UV-integrálás felcserélhetetlenségét.
 
-A Tau Core-ban a 4D $D_4$ rács ($V_{\text{cella}} = 2a^4$) \emph{független, tisztán geometriai} kemény UV-határt biztosít: a $2\pi D_4^*$ reciprok rács Wigner--Seitz-féle első Brillouin-zónája egy szabályos reciprok 24-cella, amelyet $|k_\mu| \le \pi/a$ és $\sum_{\mu=0}^3 |k_\mu| \le 2\pi/a$ határol. Fénykúp menti $k^\mu = \omega(1,\hat{n})$ ($|\hat{n}|=1$) null-sugárra mindig a második egyenlőtlenség a szigorúbb, kiadva az egzakt irányfüggő null Brillouin-levágást:
+A 4D $D_4$ rácson ($V_{\text{cella}} = 2a^4$) a $2\pi D_4^*$ reciprok rács Wigner--Seitz-féle első Brillouin-zónája egy szabályos reciprok 24-cella, amelyet $|k_\mu| \le \pi/a$ és $\sum_{\mu=0}^3 |k_\mu| \le 2\pi/a$ határol. Bármely $k^\mu = \omega(1,\hat{n})$ ($|\hat{n}|=1$) null-sugár mentén az $1 \le |\hat{n}_x|+|\hat{n}_y|+|\hat{n}_z| \le \sqrt{3}$ egyenlőtlenség miatt az oktaéderes oldallap-korlát a szigorúbb, kiadva az egzakt irányfüggő null Brillouin-levágást:
 \begin{equation}
     \omega_{\mathrm{BZ}}(\hat{n}) = \frac{2\pi}{a\bigl(1 + |\hat{n}_x| + |\hat{n}_y| + |\hat{n}_z|\bigr)}
     \in \left[(\sqrt{3}-1)\frac{\pi}{a},\; \frac{\pi}{a}\right].
     \label{eq:omega-bz-hu}
 \end{equation}
-A \ref{tab:uv-cutoff-hu}.~táblázat kiértékeli a \eqref{eq:omega-bz-hu} levágást a 24-cellás indukált gravitációs $G_N/\ell_*^2 = 1/(24\pi) \implies \ell_*/\ell_P = \sqrt{24\pi} \approx 8{,}6832$ \cite{OlcsakP30} skálán mind koordinátalépéses ($a = \ell_*$), mind gyökhosszúságú ($\sqrt{2}a = \ell_*$) azonosítás mellett. Nem redukált $c_{\mathrm{Raych}} = 1$ esetén $G_N\omega_{\mathrm{BZ}}^2 \in [0{,}0702;\; 0{,}1309] < 1$, vagyis a 24-cellás Brillouin-határ már a kontinuum fókuszálási csillapítás telítődése \emph{előtt} levágja a transz-Planck-i módusokat; redukált Einstein-féle $c_{\mathrm{Raych}} = 8\pi$ normálásnál viszont $8\pi G_N\omega_{\mathrm{BZ}}^2 \in [1{,}763;\; 3{,}290] > 1$, így a Raychaudhuri-csillapítás már a Brillouin-zónán belül $\mathcal{O}(e^{-2}\text{--}e^{-3})$ faktorral elnyomja az integrandust (\texttt{CONDITIONAL}). Az $a/\ell_P \to 0$ kontinuumhatár szuperexponenciális sebességgel adja vissza a kontinuum integrált ($|\Delta I| = 8{,}85\times 10^{-20}$ már $a = 0{,}5\,\ell_P$-nél, és $8{,}26\times 10^{-72}$ $a = 0{,}25\,\ell_P$-nél, \ref{fig:main-hu}d.~ábra).
+A \ref{tab:uv-cutoff-hu}.~táblázat kiértékeli a \eqref{eq:omega-bz-hu} levágást a 24-cellás indukált gravitációs $\ell_*/\ell_P = \sqrt{24\pi} \approx 8{,}6832$ \cite{OlcsakP30} benchmark-skálán mind koordinátalépéses ($a = \ell_*$), mind gyökhosszúságú ($\sqrt{2}a = \ell_*$) azonosítás mellett. Nem redukált $c_{\mathrm{Raych}} = 1$ esetén $G_N\omega_{\mathrm{BZ}}^2 \in [0{,}0702;\; 0{,}1309] < 1$, vagyis a reciprok 24-cellás határ már a kontinuum fókuszálás telítődése előtt levágja a nagyfrekvenciás módusokat; redukált Einstein-féle $c_{\mathrm{Raych}} = 8\pi$ normálásnál viszont $8\pi G_N\omega_{\mathrm{BZ}}^2 \in [1{,}763;\; 3{,}290] > 1$, így a Raychaudhuri-csillapítás már a Brillouin-zónán belül $\mathcal{O}(e^{-2}\text{--}e^{-3})$ elnyomást ad. Az $a/\ell_P \to 0$ kontinuumhatár szuperexponenciálisan konvergál a kontinuum csillapított integrálhoz ($|\Delta I| = 8{,}85\times 10^{-20}$ $a = 0{,}5\,\ell_P$-nél és $8{,}26\times 10^{-72}$ $a = 0{,}25\,\ell_P$-nél, \ref{fig:main-hu}d.~ábra).
 
 \begin{table}[htbp]
 \centering
-\caption{A 4D reciprok 24-cella egzakt irányfüggő $\omega_{\mathrm{BZ}}(\hat{n})$ null Brillouin-levágásai $\ell_* = \sqrt{24\pi}\,\ell_P$ mellett, összevetve a koordinátalépéses ($a=\ell_*$) és gyökhosszúságú ($\sqrt{2}a=\ell_*$) konvenciókat a $c_{\mathrm{Raych}}=1$ és $c_{\mathrm{Raych}}=8\pi$ fókuszálási kitevőkkel.}
+\caption{A 4D reciprok 24-cella irányfüggő $\omega_{\mathrm{BZ}}(\hat{n})$ null Brillouin-levágásai az $\ell_* = \sqrt{24\pi}\,\ell_P$ benchmark-skálán, összevetve a koordinátalépéses ($a=\ell_*$) és gyökhosszúságú ($\sqrt{2}a=\ell_*$) konvenciókat a $c_{\mathrm{Raych}}=1$ és $c_{\mathrm{Raych}}=8\pi$ fókuszálási kitevőkkel.}
 \label{tab:uv-cutoff-hu}
 \smallskip
 \resizebox{\textwidth}{!}{%
@@ -266,52 +265,67 @@ Gyökhossz $\sqrt{2}a = \ell_*$ & $6{,}1400$ & $0{,}3746$ & $0{,}5117$ & $[0{,}1
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/fig_paper33_null_cone_24cell_bridge_hu.pdf}
-    \caption{\textbf{Négypilléres összevetés a vákuum-fénykúpos kvantálás és a Tau Core között.} (a)~A $D_4$ gyökrendszer egzakt $24 = 6+6+12+0$ fénykúp-felbontása és a $|\partial\mathcal{B}_{D_4}(T)| = 4T^2+2$ terület-törvény. (b)~A Görbült vákuum-részhalmaz tétel ($T_{vv}^{\mathrm{AeST}}\equiv 0$) szembeállítva a 9-tagú valós-$K_B$ Palatini-akadállyal ($\sqrt{(2-K_B)^2+K_B^2} \ge \sqrt{2} > 0$). (c)~A 4D Schwarzschild 1-hurok $C_{\mathrm{sum}J}(\ln A_H)$ együttható-létra. (d)~A reciprok 24-cella null Brillouin-levágási sávjai és a Raychaudhuri-csillapítás.}
+    \caption{\textbf{A diszkrét $D_4$ null-kinematika, a kettős-null \texttt{AeST} fázistér-akadályok és az anyaggal öltöztetett horizont-entrópia összefoglalása.} (a)~A $D_4$ gyökrendszer $24 = 6+6+12+0$ fénykúp-felbontása és a $|\partial\mathcal{B}_{D_4}(T)| = 4T^2+2$ terület-törvény. (b)~A Görbült vákuum-részhalmaz tétel ($T_{vv}^{\mathrm{AeST}}\equiv 0$) szembeállítva a 9-tagú valós-$K_B$ Palatini-normával ($\sqrt{(2-K_B)^2+K_B^2} \ge \sqrt{2} > 0$). (c)~A 4D Schwarzschild 1-hurok $C_{\mathrm{sum}J}(\ln A_H)$ együttható-létra. (d)~A reciprok 24-cella null Brillouin-levágási sávjai és a Raychaudhuri-csillapítás.}
     \label{fig:main-hu}
 \end{figure}
 
-\section{Szintézis és összehasonlító mérleg}
+\section{Megbeszélés és kitekintés}
+\label{sec:discussion-hu}
 
-A \ref{tab:synthesis-hu}.~táblázat összegzi a tiszta vákuum-fénykúpos kvantálás (\texttt{arXiv:2611.34924}) és a Tau Core tételes összevetését. Chandrasekaran vákuum Raychaudhuri-redukciója a Tau Core egy matematikailag konzisztens, zérus-gerjesztésű határértékének bizonyul (\ref{thm:vacuum-subset-hu}.~tétel), amelyhez a Tau Core 4D 24-cellás rácsa konkrét mikroszkopikus terület-skálázást (\ref{thm:causal-diamond-hu}.~tétel) és geometriai Brillouin-levágást (\eqref{eq:omega-bz-hu} egyenlet) ad. Ugyanakkor a \ref{thm:palatini-nogo-hu}.~tétel és a \ref{tab:entropy-ladder-hu}.~táblázat egzaktul bizonyítja, miért kell minden valósághű elméletnek kilépnie a tiszta vákuum-fénykúp mögül: a dinamikus egység-időszerű kondenzátum és a Standard Modell mezői minden $K_B \in \mathbb{R}$ csatolásra megtörik az egykúpos vákuumredukciót, mérhető előjelű ugrásokat hagynak a feketelyuk-entrópia logaritmikus együtthatóján, és összekötik a kvantumgravitáció UV-szerkezetét a protonbomlás (Hyper-K/DUNE), a CMB-lencsézés (\texttt{ACT DR6}) és a galaktikus forgásgörbék megfigyelhető világával \cite{OlcsakP28,OlcsakP29,OlcsakP30}.
+A \ref{tab:synthesis-hu}.~táblázat foglalja össze a tiszta vákuum-fénykúpos kvantálás \cite{Chandrasekaran2026} és az anyagi, illetve sötétszektor-kiterjesztések szerkezeti kapcsolatát. Konstruktív oldalon a \ref{thm:vacuum-subset-hu}.~tétel igazolja, hogy a vákuum Raychaudhuri-redukció görbült kettős-null háttereken a kausztikák előtt a kovariáns \texttt{AeST} egzakt szinkron zérus-gerjesztésű részszektoraként ágyazódik be, míg a \ref{thm:d4-split-hu}--\ref{thm:causal-diamond-hu}.~tételek megmutatják, hogy a 4D $D_4$ (24-cellás) rács természetes módon hordoz egy $|\partial\mathcal{B}_{D_4}(T)| = 4T^2+2$ polinomiális területtörvényt követő 12-sugaras diszkrét fénykúpot. Korlátozó oldalon a \ref{thm:palatini-nogo-hu}.~tétel kimutatja, hogy az egység-időszerű sötétszektor-dinamika bekapcsolása elkerülhetetlenül kilenc másodrendű Palatini-deriváltoperátort visz be a $8\pi G_N T_{vv}^{\mathrm{AeST}}$ kényszerbe, amelyek egyetlen valós $K_B \in \mathbb{R}$ mellett sem tűnnek el egyszerre, így metsző fénykúpok közötti kibővített kanonikus fázisteret követelnek meg, míg a \eqref{eq:n90-master-hu} összefüggés és a \ref{tab:entropy-ladder-hu}.~táblázat számszerűsíti a $+\frac{106}{45}\ln A_H$ értéktől való spin-1 és fermionos eltolódásokat. Annak feltárása, hogyan terjeszthetők ki a kontinuum null-határ operátoralgebrák \cite{CFP2018,Ciambelli2019,Freidel2020,Chandrasekaran2026} e Palatini-típusú egységnormás csatolások befogadására, jól körülhatárolt matematikai irányt jelöl ki a további kutatások számára.
 
 \begin{table}[htbp]
 \centering
-\caption{Strukturális összevetés a vákuum-fénykúpos kvantálás (\texttt{arXiv:2611.34924}) és az I--IV.~pillérben igazolt Tau Core keretrendszer között.}
+\caption{Összevetés a tiszta vákuum-fénykúpos kvantálás (\texttt{arXiv:2611.34924}) és annak diszkrét $D_4$ null-kinematikai, kovariáns \texttt{AeST}- és Standard Modell-kiterjesztései között.}
 \label{tab:synthesis-hu}
 \smallskip
 \footnotesize
 \begin{tabular}{@{}p{3.2cm}p{5.5cm}p{6.4cm}@{}}
 \toprule
-Fizikai / Matematikai tengely & Vákuum-fénykúpos GR (\texttt{arXiv:2611.34924}) & Tau Core architektúra (Paper 21--33) \\
+Fizikai / Matematikai tengely & Tiszta vákuum-fénykúpos GR \cite{Chandrasekaran2026} & Anyag-, \texttt{AeST}- és $D_4$-bővített rezsim \\
 \midrule
-Kauzális gyémánt és terület-törvény & Kontinuum metsző fénykúpok; véges $\dim\mathcal{H}$ fókuszálásból & Diszkrét $D_4$ $6+6$ null-oktaéder: $|\partial\mathcal{B}_{D_4}(T)|=4T^2+2$, $|\mathcal{D}_{D_4}(T)|=\frac{1}{3}(T+1)^2[(T+1)^2+2]$ (\texttt{PROVEN}) \\
-Raychaudhuri-redukció & Egzakt tiszta vákuumban ($R_{vv}=0 \implies \Omega[\sigma_{AB}]$) & Egzakt görbült szinkron vákuumban ($T_{vv}^{\mathrm{AeST}}\equiv 0$); 9 Palatini $\partial^2$-tag tiltja minden $K_B\in\mathbb{R}$-re gerjesztéskor (\texttt{PROVEN NO-GO}) \\
-Anyag és sötét szektor & Zérus SM-fermion/mértékbozon, zérus DM/MOND & 4-szimplex $\mathrm{Spin}(10)$ $\mathbf{16}$ + Alacsony-$\tan\beta$ Split-SUSY + 100\% geometriai \texttt{AeST}-kondenzátum \\
-4D FL $\ln A_H$ ($\text{összegzett }\vec{J}$) & Kizárólag tiszta graviton: $+\frac{106}{45} \approx +2{,}3556$ & Skálafüggő létra: $+2{,}2528$ (skalár--Helmholtz), $+2{,}1083/+2{,}1194$ (Proca \texttt{AeST}), $+3{,}0222$ (UV II.~ág) \\
-UV graviton-végesség & Kontinuum fókuszálási csillapítás $e^{-c_{\mathrm{Raych}}G_N\omega^2}$ & Irányfüggő reciprok 24-cellás Brillouin-levágás $\omega_{\mathrm{BZ}}(\hat{n}) \in [0{,}265;\; 0{,}362]\,M_{\mathrm{Pl}}$ + fókuszálási csillapítás \\
-Kísérleti cáfolhatóság & Kizárólag Planck-skálás; nincs közeli teszt & Hyper-K/DUNE $p\to\pi^+\bar\nu$, $m_h=125{,}25\;\mathrm{GeV}$, \texttt{SPARC} RAR, \texttt{ACT DR6} lencsézés, void ISW \\
+Kauzális gyémánt és terület-törvény & Kontinuum metsző fénykúpok; véges $\dim\mathcal{H}$ fókuszálásból & Diszkrét $D_4$ $6+6$ null-oktaéder: $|\partial\mathcal{B}_{D_4}(T)|=4T^2+2$, $|\mathcal{D}_{D_4}(T)|=\frac{1}{3}(T+1)^2[(T+1)^2+2]$ \\
+Raychaudhuri-redukció & Egzakt tiszta vákuumban ($R_{vv}=0 \implies \Omega[\sigma_{AB}]$) & Egzakt görbült szinkron vákuumban ($T_{vv}^{\mathrm{AeST}}\equiv 0$); 9 Palatini $\partial^2$-tag akadályozza minden $K_B\in\mathbb{R}$-re gerjesztéskor \\
+Aktív mezőtartalom & Tiszta spin-2 graviton-szektor & SM-mezők + kovariáns egység-időszerű \texttt{AeST} $(A_\mu,\phi)$ (és UV $\mathrm{Spin}(10)$ / Split-SUSY kiterjesztések) \\
+4D FL $\ln A_H$ ($\text{összegzett }\vec{J}$) & Tiszta graviton-bázis: $+\frac{106}{45} \approx +2{,}3556$ & Skálafüggő létra: $+2{,}2306/+2{,}2111$ (SM), $+2{,}2528$ (tömeges éter), $+2{,}1083/+2{,}1194$ (Proca \texttt{AeST}), $+3{,}0222$ (UV Split-SUSY) \\
+UV graviton-végesség & Kontinuum fókuszálási csillapítás $e^{-c_{\mathrm{Raych}}G_N\omega^2}$ & Reciprok 24-cellás irányfüggő Brillouin-levágás $\omega_{\mathrm{BZ}}(\hat{n}) \in [(\sqrt{3}-1)\tfrac{\pi}{a}, \tfrac{\pi}{a}]$ + fókuszálási csillapítás \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Reprodukálhatóság.}
-A \texttt{python3 -W error -B} futtatása a \path{scripts/verify_paper33_null_cone_24cell_aest_bridge.py} és a \path{scripts/generate_paper33_figures.py} szkriptekre $\sim 12\;\mathrm{s}$ alatt a semmiből újragenerálja az összes szimbolikus bizonyítást, numerikus táblázatot, JSON-kimenetet és az \ref{fig:main-hu}.~ábrát.
+\paragraph{Kód- és adatelérhetőség.}
+A \texttt{python3 -W error -B} futtatása a \path{scripts/verify_paper33_null_cone_24cell_aest_bridge.py} és a \path{scripts/generate_paper33_figures.py} szkriptekre $\sim 12\;\mathrm{s}$ alatt újragenerálja az összes szimbolikus levezetést, numerikus táblázatot, JSON-kimenetet és az \ref{fig:main-hu}.~ábrát szabványos \texttt{NumPy}, \texttt{SciPy}, \texttt{SymPy} és \texttt{Matplotlib} könyvtárakkal.
 
 \begin{thebibliography}{99}\small
 \bibitem{Chandrasekaran2026}
 V.~Chandrasekaran, ``An algebraic quantization of gravity from the null cone,'' Stanford University / Leinweber Institute kézirat, \texttt{arXiv:2611.34924} (2026.\ november).
 
+\bibitem{Raychaudhuri1955}
+A.~Raychaudhuri, ``Relativistic cosmology.\ I,'' \emph{Phys.\ Rev.} \textbf{98}, 1123--1126 (1955).
+
 \bibitem{Sachs1961}
 R.~K.~Sachs, ``Gravitational waves in general relativity.\ VI.\ The outgoing radiation condition,'' \emph{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{264}, 309--338 (1961).
 
-\bibitem{Raychaudhuri1955}
-A.~Raychaudhuri, ``Relativistic cosmology.\ I,'' \emph{Phys.\ Rev.} \textbf{98}, 1123--1126 (1955).
+\bibitem{Jacobson1995}
+T.~Jacobson, ``Thermodynamics of spacetime: The Einstein equation of state,'' \emph{Phys.\ Rev.\ Lett.} \textbf{75}, 1260--1263 (1995), \texttt{arXiv:gr-qc/9504004}.
+
+\bibitem{Wall2012}
+A.~C.~Wall, ``A proof of the generalized second law for rapidly changing fields and arbitrary horizon slices,'' \emph{Phys.\ Rev.\ D} \textbf{85}, 104049 (2012), \texttt{arXiv:1105.3445}.
+
+\bibitem{Reisenberger2007}
+M.~P.~Reisenberger, ``The Poisson brackets of free null initial data for gravity,'' \emph{Phys.\ Rev.\ Lett.} \textbf{101}, 211101 (2008), \texttt{arXiv:0712.2541}.
+
+\bibitem{Wieland2017}
+W.~Wieland, ``Discrete gravity as a topological field theory with light-like curvature defects,'' \emph{JHEP} \textbf{05}, 142 (2017), \texttt{arXiv:1611.02784}.
 
 \bibitem{CFP2018}
 V.~Chandrasekaran, \'E.~\'E.~Flanagan és K.~Prabhu, ``Symmetries and charges of general relativity at null boundaries,'' \emph{JHEP} \textbf{11}, 125 (2018), \texttt{arXiv:1807.11499}.
 
-\bibitem{Wall2012}
-A.~C.~Wall, ``A proof of the generalized second law for rapidly changing fields and arbitrary horizon slices,'' \emph{Phys.\ Rev.\ D} \textbf{85}, 104049 (2012), \texttt{arXiv:1105.3445}.
+\bibitem{Ciambelli2019}
+L.~Ciambelli, R.~G.~Leigh, C.~Marteau és P.~M.~Petropoulos, ``Carroll structures, null geometry and conformal isometries,'' \emph{Phys.\ Rev.\ D} \textbf{100}, 046010 (2019), \texttt{arXiv:1905.02221}.
+
+\bibitem{Freidel2020}
+L.~Freidel, M.~Geiller és D.~Pranzetti, ``Edge modes of gravity.\ I: Corner potentials and charges,'' \emph{JHEP} \textbf{11}, 026 (2020), \texttt{arXiv:2006.12527}.
 
 \bibitem{Sen2013}
 A.~Sen, ``Logarithmic corrections to Schwarzschild and other non-extremal black hole entropy in different dimensions,'' \emph{JHEP} \textbf{04}, 156 (2013), \texttt{arXiv:1205.0971}.
@@ -328,20 +342,14 @@ C.~Skordis és T.~Z\l{}o\'snik, ``New relativistic theory for modified Newtonian
 \bibitem{Bataki2023}
 M.~Bataki, C.~Skordis és T.~Z\l{}o\'snik, ``Aether scalar tensor theory: Linear stability on Minkowski space,'' \emph{Phys.\ Rev.\ D} \textbf{108}, 124070 (2023), \texttt{arXiv:2307.15126}.
 
-\bibitem{OlcsakP21}
-Olcsák J., ``Tau Core Paper~21: Fekete lyukak, Nagy Visszapattanás és kozmikus tágulás Painlev\'e--Gullstrand folyadékgeometriában,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24371529}{10.5281/zenodo.24371529}.
-
 \bibitem{OlcsakP27}
-Olcsák J., ``Tau Core Paper~27: 24-cellás $D_4/F_4$ kontinuumhatár és negyedrendű Lorentz-izotrópia,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24477434}{10.5281/zenodo.24477434}.
+Olcsák J., ``24-cellás $D_4/F_4$ kontinuumhatár és negyedrendű Lorentz-izotrópia,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24477434}{10.5281/zenodo.24477434}.
 
 \bibitem{OlcsakP28}
-Olcsák J., ``Tau Core Paper~28 (\texttt{v4.5.0}): Multiterminális kozmológia, ACT DR6 lencsézés, Hubble-óra diagnosztika és void ISW tesztek,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24564934}{10.5281/zenodo.24564934}.
-
-\bibitem{OlcsakP29}
-Olcsák J., ``Tau Core Paper~29 (\texttt{v3.6.0}): Határzárások, Q-DEC/T-DEC pointer-kiolvasás, Wald--Noether-entrópia és 24-cellás FAST-PT fénykúp-előrejelzések,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24564944}{10.5281/zenodo.24564944}.
+Olcsák J., ``Multiterminális kozmológia, ACT DR6 lencsézés, Hubble-óra diagnosztika és void ISW tesztek kovariáns AeST--Helmholtz gravitációban,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24564934}{10.5281/zenodo.24564934}.
 
 \bibitem{OlcsakP30}
-Olcsák J., ``Tau Core Paper~30 (\texttt{v1.8.0}): 4-szimplex $\mathrm{Spin}(10)$ részecskegenezis, Paritás--Hermitikus íz-zárás, $d=5$ protonbomlás és 24-cellás királis rács SMG,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24564959}{10.5281/zenodo.24564959}.
+Olcsák J., ``4-szimplex $\mathrm{Spin}(10)$ részecskegenezis, Paritás--Hermitikus íz-zárás, $d=5$ protonbomlás és 24-cellás királis rács SMG,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24564959}{10.5281/zenodo.24564959}.
 \end{thebibliography}
 
 \end{document}
