@@ -5,6 +5,8 @@
 
 **Author:** Jozsef Olcsak (ORCID: `0009-0003-7311-6522`)  
 **Date:** 27 November 2026  
+**Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.24587908`](https://doi.org/10.5281/zenodo.24587908) · **Concept DOI:** [`10.5281/zenodo.24587907`](https://doi.org/10.5281/zenodo.24587907)  
+**GitHub Release:** [`v1.0.0`](https://github.com/tau-core-research/tau-core-null-cone-24cell-bridge-paper33/releases/tag/v1.0.0)  
 **Epistemic Closure Status:** `NATURE_LEVEL_CLOSURE = false` (strict 4-tier `PROVEN` / `PROVEN NO-GO` / `CONDITIONAL` / `OPEN` separation)
 
 ## Overview
