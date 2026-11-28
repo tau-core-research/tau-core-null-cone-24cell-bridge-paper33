@@ -33,7 +33,7 @@
 \large $D_4$ null kinematics, aether--scalar--tensor constraint couplings,\\ and matter-dressed logarithmic entropy}
 \author{Jozsef Olcsak\\[0.3em]
 \small Independent researcher \quad ORCID \href{https://orcid.org/0009-0003-7311-6522}{0009-0003-7311-6522}}
-\date{Version 1.2 \quad 27 November 2026}
+\date{Version 1.3 \quad 28 November 2026}
 
 \begin{document}
 \maketitle
@@ -42,9 +42,9 @@
 \noindent
 Chandrasekaran has recently proposed an algebraic quantization of four-dimensional vacuum general relativity on intersecting null cones. In that construction the Raychaudhuri constraint removes the conformal area mode, a sum over graviton pairs is finite at every positive $G_N$ although its expansion in $G_N$ diverges, and the entropy of a Schwarzschild black hole is recovered together with Sen's correction $\tfrac{106}{45}\ln A_H$. We study three ways in which the construction meets structure beyond the vacuum.
 (i) In Lorentzian signature the 24 roots of $D_4$ split into $6+6$ null and $12$ spacelike vectors. The null roots generate polyhedral causal diamonds whose waist boundary contains exactly $4T^2+2$ sites, and the unique second-order wave stencil on all roots has weights $(-\tfrac16,\tfrac13)$ and a superluminal, cubic-anisotropic $\mathcal O(a^2)$ dispersion.
-(ii) For the aether--scalar--tensor theory of Skordis and Z\l{}o\'snik the vacuum constraint holds exactly on the sector with hypersurface-orthogonal geodesic aether and constant scalar. Away from it, $T_{vv}$ contains two second-derivative terms transverse to the cone, with coefficients $2-K_B$ and $K_B$ that cannot vanish together.
+(ii) For the aether--scalar--tensor theory of Skordis and Z\l{}o\'snik the vacuum constraint holds exactly on the sector with hypersurface-orthogonal geodesic aether and constant scalar. Away from it, $T_{vv}$ contains two second-derivative terms transverse to the cone, with coefficients $2-K_B$ and $K_B$ that cannot vanish together. Using the four-dimensional field equations on two intersecting cones, we show that whenever the scalar sound speed satisfies $c_s^2\neq1$, eliminating these terms couples $T_{vv}$ to an infinite tower of transverse derivatives $\partial_u^k$, while on clock backgrounds ($\mathcal{Q}_0\neq0$) smooth solutions exist that vanish identically on both cones yet source $T_{vv}\neq0$; around $\mathcal{Q}_0=0$, outgoing radiative modes decouple from the quadratic flux $T_{vv}^{\mathrm{eff},(2)}$ if and only if $c_s=1$.
 (iii) Massless matter shifts Sen's coefficient along a ladder from $\tfrac85$ to $\tfrac{136}{45}$; a gravitino lowers the supersymmetric value to $2.70$ or $2.38$, depending on its normalization.
-Finally, truncating the graviton-pair sum at the Brillouin zone of a $D_4$ lattice with Planck-scale spacing keeps it in the perturbative regime, which recovers only about one half of the non-perturbative $\ln s$ coefficient. Every statement is checked by accompanying scripts.
+Finally, truncating the global ($\ell=0$) graviton-pair sum at the Brillouin zone of a fixed Planck-scale $D_4$ lattice keeps it in the perturbative regime and recovers only $\tfrac12$ of the non-perturbative $\ln s$ coefficient (invariant under boosts and local stencils); angularly focused supertranslation packets recover $100\%$ kinematically on a single cone for spot widths $(a/R)^\alpha$ with $\tfrac12<\alpha<\tfrac23$ at the cost of large bulk $-\Box_{D_4}$ dispersion, whereas under continuum refinement $a\to0$ the global sum converges as $\mathcal{O}(a^2)$. Every statement is checked by accompanying scripts.
 \end{abstract}
 
 \section{Introduction}
@@ -57,9 +57,9 @@ The construction is deliberately restricted to vacuum gravity. Here we ask what 
 \paragraph{Summary of results.}
 \begin{enumerate}[(1)]
 \item \emph{Lorentzian $D_4$ kinematics} (Section~\ref{sec:d4}). The roots split as $24=6+6+12$ into future-null, past-null and spacelike vectors (Proposition~\ref{prop:split}). The null roots alone generate causal diamonds whose site counts are given in closed form (Proposition~\ref{prop:diamond}); the waist boundary contains $4T^2+2$ sites. The wave stencil that uses all roots is unique, but its leading lattice correction is superluminal and depends on the choice of time axis (Proposition~\ref{prop:stencil}).
-\item \emph{\AeST{} on a null cone} (Section~\ref{sec:aest}). The vacuum constraint is recovered exactly on a simple sector of \AeST{} (Lemma~\ref{lem:vacuum}). Off that sector, the off-shell $T_{vv}$ contains two second-derivative terms with a derivative transverse to the cone (Proposition~\ref{prop:transverse}). Whether these terms can be removed on shell is left open.
+\item \emph{\AeST{} on intersecting null cones} (Section~\ref{sec:aest}). The vacuum constraint is recovered exactly on a simple sector of \AeST{} (Lemma~\ref{lem:vacuum}). Off that sector, the off-shell $T_{vv}$ contains two second-derivative terms with a derivative transverse to the cone (Proposition~\ref{prop:transverse}). On shell (Section~\ref{sec:onshell}), whenever $c_s^2\neq1$ eliminating these terms couples $T_{vv}$ to an infinite tower of transverse jets $\partial_u^k$ (Proposition~\ref{prop:jet}); on clock backgrounds ($\mathcal{Q}_0\neq0$) smooth solutions exist that vanish identically on both cones yet source $T_{vv}\neq0$ (Proposition~\ref{prop:counterexample}); and around $\mathcal{Q}_0=0$ outgoing waves decouple from the quadratic radiative flux if and only if $c_s=1$ (Proposition~\ref{prop:luminal}).
 \item \emph{Matter-dressed logarithmic entropy} (Section~\ref{sec:sen}). Using Sen's heat-kernel result we tabulate the coefficient of $\ln A_H$ for several field contents and all three rotational ensembles (Table~\ref{tab:ladder}). We also correct the gravitino omission in the supersymmetric entry.
-\item \emph{Lattice truncation of the pair sum} (Section~\ref{sec:pairs}). We evaluate Chandrasekaran's pair sum truncated at the $D_4$ Brillouin zone in closed form. A lattice with spacing of order $\ell_*$ keeps the sum in the perturbative regime, and the fraction of the non-perturbative phase it recovers tends to $\tfrac12$ for large cones (Proposition~\ref{prop:truncation}).
+\item \emph{Lattice truncation, focused packets, and continuum refinement} (Section~\ref{sec:pairs}). We evaluate Chandrasekaran's pair sum truncated at the $D_4$ Brillouin zone in closed form. At fixed spacing $a\sim\ell_*$, the global ($\ell=0$) sum stays perturbative and recovers $\tfrac12$ of the non-perturbative phase (Proposition~\ref{prop:truncation}), invariant under boosts and local stencils. Focused supertranslation packets recover $100\%$ kinematically on a single cone for spot widths $(a/R)^\alpha$ with $\tfrac12<\alpha<\tfrac23$, but clash with four-dimensional $-\Box_{D_4}$ bulk dispersion (Proposition~\ref{prop:mesa}), whereas under continuum refinement $a\to0$ the global sum converges as $\mathcal{O}(a^2)$ (Proposition~\ref{prop:continuum}).
 \end{enumerate}
 
 \paragraph{Conventions.} We use signature $(-,+,+,+)$ and units with $\hbar=c=1$. We write $\lP^2=G_N$ and define the non-reduced Planck mass as $M_{\mathrm{Pl}}=1/\lP$. Lattice spacings are denoted by $a$. The symbol $s=A/(4G_N\hbar)$ denotes the corner (or horizon) area in Planck units, following Ref.~\cite{Chandrasekaran2026}.
@@ -226,10 +226,73 @@ The last seven terms involve only derivatives within the hypersurface $u=\mathrm
 which also contains $\partial_u\phi$ and has no definite sign.
 \end{proposition}
 
-\begin{remark}[Status of the obstruction]
+\begin{remark}[Single-cone versus two-cone data]
 \label{rem:onshell}
-For a minimally coupled scalar, $T_{vv}=(\partial_v\psi)^2$ involves only data on the cone, and the constraint~\eqref{eq:raych} remains an ordinary differential equation along each generator. In \AeST{} the unit-norm condition brings $A_u$, and with it $\partial_u$, into $T_{vv}$. Equations~\eqref{eq:terms} and~\eqref{eq:flux} are off-shell statements. On shell, the \AeST{} field equations may trade $\partial_u\partial_v\phi$ and $\partial_u\partial_vA_v$ for on-cone terms plus first-order transverse data $(\partial_u\phi,\partial_uA_v)$. Those data obey transport equations along the generators that are sourced at the corner. If this works, the constraint no longer closes on a single cone, but it may close on the data of the two cones together. We have not settled whether it does. The precise claim is therefore that the single-cone reduction of Ref.~\cite{Chandrasekaran2026} does not extend to excited \AeST{} without data from the second cone.
+For a minimally coupled scalar or Maxwell field, $T_{vv}=(\partial_v\psi)^2$ or $\gamma^{AB}F_{vA}F_{vB}$ involves only data intrinsic to the cone, and the characteristic initial-value problem on two cones $\mathcal{N}_+\cup\mathcal{N}_-$ meeting at a corner $S=\mathcal{N}_+\cap\mathcal{N}_-$ closes via generator transport~\cite{Rendall1990}. In \AeST{} the unit-norm condition brings $A_u$, and with it $\partial_u$, into the off-shell expressions~\eqref{eq:terms} and~\eqref{eq:flux}. We now examine whether the four-dimensional matter equations eliminate this dependence on $\mathcal{N}_+\cup\mathcal{N}_-$.
 \end{remark}
+
+\subsection{On-shell characteristic structure on intersecting cones}
+\label{sec:onshell}
+
+Consider the four \AeST{} matter equations $(\mathcal{E}_\phi,\mathcal{E}_{A_v},\mathcal{E}_{A_A})=0$ obtained after enforcing $g^{\mu\nu}A_\mu A_\nu=-1$. Eliminating $\lambda$ after variation and substituting $A_u=(1+A_AA^A)/(2A_v)$ before variation produce identical four-dimensional field equations for arbitrary smooth $\hat{\mathcal{F}}(\mathcal{Y},\mathcal{Q})$ and $A_A\neq0$. Linearizing around a boosted homogeneous clock background $\phi=\mathcal{Q}_0t$, $A_\mu=-\partial_\mu t$ (in double-null coordinates with constant $A_v=c_v\neq0$, $A_A=0$, $\mathcal{Y}=0$, $\mathcal{Q}=\mathcal{Q}_0$), we write $\hat{\mathcal{F}}_{\mathcal{Y}}=\partial_{\mathcal{Y}}\hat{\mathcal{F}}(0,\mathcal{Q}_0)$ and $\hat{\mathcal{F}}_{\mathcal{Q}\mathcal{Q}}(0,\mathcal{Q}_0)=-4(2-K_B)\mathcal{K}_2$~\cite{SkordisZlosnik2022,Bataki2024} (so that $\mathcal{K}_2^{\mathrm{BSZ}}=(2-K_B)\mathcal{K}_2$ in the notation of Ref.~\cite{Bataki2024}).
+
+\begin{proposition}[Principal symbol and transverse jet obstruction]
+\label{prop:jet}
+Around any homogeneous clock background with $0<K_B<2$, $\mathcal{K}_2>0$ and $(2-K_B)(2+K_B\lambda_s)+K_B\hat{\mathcal{F}}_{\mathcal{Y}}>0$, the principal symbol of $(\mathcal{E}_\phi,\mathcal{E}_{A_v},\mathcal{E}_{A_A})$ factors covariantly into three characteristic cones,
+\begin{equation}
+\det P(\xi)\propto \bigl(A^\mu\xi_\mu\bigr)^2\,\bigl(g^{\mu\nu}\xi_\mu\xi_\nu\bigr)^2\,\bigl(g_{\mathrm{ac}}^{\mu\nu}\xi_\mu\xi_\nu\bigr),
+\label{eq:symbol}
+\end{equation}
+where the scalar sound speed $c_s$ and common dispersion gap $\mu_{\mathrm{SZ}}$ are~\cite{SkordisZlosnik2022}
+\begin{equation}
+c_s^2=\frac{(2-K_B)(2+K_B\lambda_s)+K_B\hat{\mathcal{F}}_{\mathcal{Y}}}{2K_B(2-K_B)\mathcal{K}_2},\qquad
+\mu_{\mathrm{SZ}}^2=\frac{(2-K_B)(1+\lambda_s)+\hat{\mathcal{F}}_{\mathcal{Y}}}{K_B}\,\mathcal{Q}_0^2.
+\label{eq:cs}
+\end{equation}
+Write the principal operator on $\mathcal{N}_+=\{u=\mathrm{const}\}$ as $M_{uv}\partial_u\partial_v+M_{uu}\partial_u^2+M_{vv}\partial_v^2+\cdots$. In the transverse spin-$1$ block $M_{uu,AB}=0$, whereas in the coupled $(\phi,A_v)$ block $M_{uv}^{(2\times2)}$ is invertible throughout the stable parameter domain and
+\begin{equation}
+\det M_{uu}^{(2\times2)}=8K_B(2-K_B)\mathcal{K}_2\,c_v^2\,(1-c_s^2).
+\label{eq:detMuu}
+\end{equation}
+Whenever $c_s^2\neq1$, solving $(\mathcal{E}_\phi,\mathcal{E}_{A_v})=0$ for $(\partial_u\partial_v\phi,\partial_u\partial_vA_v)$ in~\eqref{eq:terms} introduces $(\partial_u^2\phi,\partial_u^2A_v)$, and differentiating along $\partial_v$ couples every transverse jet $(\partial_u^k\phi,\partial_u^kA_v)$ on $\mathcal{N}_+$ to order $k+1$ with non-vanishing two-step observability determinant $\propto K_B^3(2-K_B)\mathcal{K}_2^2c_v^9(1-c_s^2)^2$. For $0<c_s<1$, $g_{\mathrm{ac}}^{\mu\nu}(\dd u)_\mu(\dd u)_\nu=-c_v^2(1-c_s^2)/c_s^2<0$: the null cones are spacelike for the acoustic metric, so acoustic data on the past boundary of a causal diamond already determine the acoustic state on its future boundary.
+\end{proposition}
+
+\begin{proof}
+Direct symbolic expansion of the four Euler--Lagrange equations gives $\det P(\omega,\mathbf{k})=32(2-K_B)K_B^3\mathcal{K}_2\,\omega^2(\omega^2-\mathbf{k}^2-\mu_{\mathrm{SZ}}^2)^2(\omega^2-c_s^2\mathbf{k}^2-\mu_{\mathrm{SZ}}^2)$ in the rest frame $c_v=-1/\sqrt2$, whose covariant form is~\eqref{eq:symbol}. On $\mathcal{N}_+$, $\det M_{uv}^{(2\times2)}=c_v[K_BC_{\mathcal{Y}}/(2-K_B)+2K_B\mathcal{K}_2]$ with $C_{\mathcal{Y}}=(2-K_B)(2+K_B\lambda_s)+K_B\hat{\mathcal{F}}_{\mathcal{Y}}>0$, which has no zero for $0<K_B<2$ and $\mathcal{K}_2>0$. Evaluating $\det M_{uu}^{(2\times2)}$ gives~\eqref{eq:detMuu}. Substituting $\partial_u\partial_vU=-(M_{uv}^{(2\times2)})^{-1}M_{uu}^{(2\times2)}\partial_u^2U+\cdots$ into~\eqref{eq:terms} yields a row vector $c_{\mathrm{trans}}^\top\partial_u^2U$ whose Kalman determinant $\det[c_{\mathrm{trans}}^\top T_{\mathrm{jet}};\,c_{\mathrm{trans}}^\top T_{\mathrm{jet}}^2]$ with $T_{\mathrm{jet}}=-(M_{uv}^{(2\times2)})^{-1}M_{uu}^{(2\times2)}$ equals $4\mathcal{K}_2^2K_B^3c_v^9(2-K_B)(1-c_s^2)^2/[2\mathcal{K}_2K_B(1+c_s^2)+K_B-2]^2$, vanishing only at $c_s^2=1$.
+\end{proof}
+
+\begin{proposition}[Null-cone-invisible solutions on clock backgrounds]
+\label{prop:counterexample}
+Let $\mathcal{Q}_0\neq0$ satisfy $\hat{\mathcal{F}}(0,\mathcal{Q}_0)=\hat{\mathcal{F}}_{\mathcal{Q}}(0,\mathcal{Q}_0)=0$, so that $T_{\mu\nu}^{(0)}=0$ and $T_{vv}^{(1)}$ is diffeomorphism-invariant~\cite{StewartWalker1974}. In $J^+(S)=\{u\ge0,v\ge0\}$ with $t=(u+v)/\sqrt2$, $z=(v-u)/\sqrt2$ and $0<c_s<1$ ($\lambda_s=\hat{\mathcal{F}}_{\mathcal{Y}}=0$), there exist smooth solutions $(\delta\phi,\delta A_v)\in C^\infty(J^+(S))$ of the linearized \AeST{} equations that vanish identically on $\mathcal{N}_+\cup\mathcal{N}_-$ and in a neighbourhood of $S$, yet satisfy $8\pi G_NT_{vv}^{(1)}\big|_{\mathcal{N}_+}\neq0$.
+\end{proposition}
+
+\begin{proof}
+Two exact linearized families enter. First, for any $f_z\in C^\infty(\mathbb{R})$, the zero-frequency dust--khronon mode $\delta\phi_{\mathrm{dk}}=(t-z)f_z(z)$, $\delta A_{v,\mathrm{dk}}=-(t-z)f_z'(z)/(\sqrt2\,\mathcal{Q}_0)+f_z(z)/(\sqrt2\,\mathcal{Q}_0)-f_z'(z)/(\sqrt2\,\mathcal{Q}_0^2)$ solves $(\mathcal{E}_\phi^{(1)},\mathcal{E}_{A_v}^{(1)})=0$, obeys $\delta\phi_{\mathrm{dk}}|_{u=0}=0$, and sources
+\begin{equation}
+8\pi G_NT_{vv}^{(1)}[U_{\mathrm{dk}}]=\frac{2-K_B}{K_Bc_s^2}\,\mathcal{Q}_0f_z(z)-\frac{1}{\mathcal{Q}_0}\,f_z''(z).
+\label{eq:tvv-dk}
+\end{equation}
+Second, for any solution $\chi$ of $(\partial_t^2-c_s^2\partial_z^2+\tfrac{2-K_B}{K_B}\mathcal{Q}_0^2)\chi=0$, the wave potential $\delta\phi_{\mathrm{w}}=-K_B\partial_t^2\chi-(2-K_B)\mathcal{Q}_0^2\chi$, $\delta A_{v,\mathrm{w}}=\tfrac{2-K_B}{\sqrt2}(\mathcal{Q}_0\partial_z\chi+\partial_t\partial_z\chi)$ solves the linearized equations with $T_{vv}^{(1)}[U_{\mathrm{w}}]\equiv0$. On $\mathcal{N}_+=\{u=0\}$, imposing $\chi(0,v)=-\frac{2K_B}{(2-K_B)\mathcal{Q}_0^2}\chi_1'(v)$ gives $\delta\phi_{\mathrm{w}}(0,v)=0$ and reduces $\delta A_{v,\mathrm{dk}}(0,v)=\mathcal{L}_{\mathrm{dk}}[F_d](v)$ ($F_d(v)\equiv f_z(v/\sqrt2)$) and $\delta A_{v,\mathrm{w}}(0,v)=\mathcal{L}_{\mathrm{w}}[\chi_1](v)$ to constant-coefficient ordinary differential operators in $v$, which commute. Choosing $B\in C_c^\infty((v_1,v_2))$ with $0<v_1<v_2$ and setting $\chi_1=\mathcal{L}_{\mathrm{dk}}[B]$, $F_d=\mathcal{L}_{\mathrm{w}}[B]$ cancels $\delta A_v$ identically on $\mathcal{N}_+$. Because $0<c_s<1$, both forward acoustic characteristics enter $J^+(S)$ with positive slopes $\dd v/\dd u=(1\pm c_s)/(1\mp c_s)>0$, so $U_{\mathrm{dk}}-U_{\mathrm{w}}$ vanishes on $\mathcal{N}_-=\{v=0\}$ and around $S$, while $8\pi G_NT_{vv}^{(1)}\big|_{\mathcal{N}_+}$ equals~\eqref{eq:tvv-dk} and is non-zero (Figure~\ref{fig:v13}b).
+\end{proof}
+
+\begin{proposition}[Quadratic radiative flux and conditional luminal closure]
+\label{prop:luminal}
+Around the Minkowski vacuum $\mathcal{Q}_0=0$ (truncated to quadratic fluctuations, $\hat{\mathcal{F}}_{\mathcal{Y}\mathcal{Q}}=\hat{\mathcal{F}}_{\mathcal{Y}\mathcal{Y}}=\hat{\mathcal{F}}_{\mathcal{Q}\mathcal{Q}\mathcal{Q}}=0$), $T_{vv}^{(1)}$ vanishes on all oscillating eigenmodes via $8\pi G_NT_{vv}^{(1)}=-\frac{1}{4\sqrt2}\mathcal{E}_{A_v}^{(1)}+\mathrm{rem}$ with $\partial_t\mathrm{rem}=-\frac{\sqrt2}{8}\partial_z\mathcal{E}_{A_v}^{(1)}$. For planar superpositions in $(t,z)$, solving $\mathcal{E}^{(1)}[U^{(2)}]=-\mathcal{E}^{[2]}[U^{(1)},U^{(1)}]$ for the local second-order field response $U^{(2)}$ gives the effective $\mathcal{O}(\varepsilon^2)$ Raychaudhuri fluxes:
+\begin{enumerate}[(a)]
+\item for colliding transverse spin-$1$ waves $\delta A_x^{(1)}=g_u(u)+g_v(v)$, $8\pi G_NT_{vv}^{\mathrm{eff},(2)}=K_B(\partial_vg_v)^2$;
+\item for colliding acoustic waves generated by $F_+(z-c_st)+F_-(z+c_st)$ with $c_s>0$, all $F_+\times F_-$ cross-terms cancel and
+\begin{equation}
+8\pi G_NT_{vv}^{\mathrm{eff},(2)}=\bigl(1-c_s\bigr)^2C_s\bigl(F_+''\bigr)^2+\bigl(1+c_s\bigr)^2C_s\bigl(F_-''\bigr)^2,
+\label{eq:flux-o2}
+\end{equation}
+where $C_s=(2-K_B)\mathcal{K}_2c_s^2=\bigl[(2-K_B)(2+K_B\lambda_s)+K_B\hat{\mathcal{F}}_{\mathcal{Y}}\bigr]/(2K_B)>0$.
+\end{enumerate}
+Outgoing acoustic waves ($F_+$) decouple from $T_{vv}^{\mathrm{eff},(2)}$ if and only if $c_s=1$ (excluding zero-frequency secular modes; Figure~\ref{fig:v13}a).
+\end{proposition}
+
+\begin{proof}
+Expanding $8\pi G_NT_{vv}$ to $\mathcal{O}(\varepsilon^2)$ gives $T_{vv}^{[2]}[U^{(1)},U^{(1)}]+T_{vv}^{(1)}[U^{(2)}]$. By the linearized operator identity, $\partial_t\mathrm{rem}[U^{(2)}]=\frac{\sqrt2}{8}\partial_z\mathcal{E}_{A_v}^{[2]}[U^{(1)},U^{(1)}]$ determines $\mathrm{rem}[U^{(2)}]$ directly from the quadratic Euler--Lagrange source without inverting spatial boundary data. Evaluating this sum symbolically on $g_u(u)+g_v(v)$ cancels $g_u$ and the $g_ug_v$ cross-term, leaving $K_B(\partial_vg_v)^2$; evaluating it on $F_+(z-c_st)+F_-(z+c_st)$ cancels the $F_+F_-$ cross-term identically for every $c_s>0$ and leaves~\eqref{eq:flux-o2}.
+\end{proof}
 
 \section{Matter-dressed logarithmic entropy}
 \label{sec:sen}
@@ -349,34 +412,85 @@ $10^{6}$ & $3.14\times10^{12}$ & $115\,164$ & $0.421$ \\
 \label{fig:main}
 \end{figure}
 
+\subsection{Focused supertranslations, bulk dispersion, and continuum refinement}
+\label{sec:refinement}
+
+Proposition~\ref{prop:truncation} governs any observable shifted by the uniform ($\ell=0$) corner-area generator $H_{\mathrm{tot}}=\int(\dd^2\Omega/4\pi)\,P_v(\Omega)$, whose affine shift $\Delta v_{\mathrm{global}}=\lP^2/(\pi^2\kappa R)\ll a$ splits $\ln s$ equally between sub-Brillouin and trans-Brillouin modes. Replacing $-\Box_{D_4}$ by any finite-range Symanzik-improved stencil leaves $\omega_{\mathrm{BZ}}\sim 1/a$ unchanged. Active Lorentz boosts relative to the preferred $D_4$/aether frame rescale opposite null directions inversely: along a coordinate axis, $N_{\mathrm{BZ}}^{(+)}(\eta_b)N_{\mathrm{BZ}}^{(-)}(\eta_b)=[N_{\mathrm{BZ}}(0)]^2\propto R^2/a^2\propto s\ll s^2$ (and across aberrated 24-cell facets the product remains bounded), so boosting one cone to $N_{\mathrm{BZ}}^{(+)}\sim s$ drives the intersecting cone to $N_{\mathrm{BZ}}^{(-)}=\mathcal{O}(1)$. Thus neither local stencil improvement nor boosts lift the $\tfrac12$ ceiling on intersecting cones at fixed $a=\ell_*$.
+
+\begin{proposition}[Focused supertranslation packets versus bulk $D_4$ dispersion]
+\label{prop:mesa}
+On a single incoming cone with continuum angular coordinates, let $W(\Omega)$ be a smooth spin-weight-$2$ packet supported inside a cap $1-\cos\theta<u_0$ of angular width $\theta_0\sim 2(a/R)^\alpha$, paired with a smooth flat-top BMS supertranslation~\cite{CFP2018} $f_S(\Omega)$ equal to $N_S=2/(3u_0)$ on $\mathrm{supp}\,W$ and normalized by $\int(\dd^2\Omega/4\pi)f_S=1$. Then $[Q[f_S],b_{W,k}]=-k\omega_1N_Sb_{W,k}$ holds on the full nonlinear Raychaudhuri Hilbert space without orthogonal angular leakage, defining an effective packet parameter $s_{\mathrm{eff}}=s(\theta_0^2/4u_0)/N_S\sim(R/\lP)^2(a/R)^{2\alpha}$. At fixed $a\sim\ell_*$ and paraxial IR floor $k_{\min}\sim\theta_0^{-1}$,
+\begin{equation}
+\frac{N_{\mathrm{BZ}}}{s_{\mathrm{eff}}}\propto\left(\frac{R}{a}\right)^{2\alpha-1},\qquad
+\frac{s_{\mathrm{eff}}}{k_{\min}}\propto\left(\frac{R}{a}\right)^{2-3\alpha}.
+\label{eq:window}
+\end{equation}
+For $\tfrac12<\alpha<\tfrac23$ both ratios diverge as $R/a\to\infty$, and the directional cutoff~\eqref{eq:wbz} recovers $100\%$ of the packet's own continuum pair phase (Figure~\ref{fig:v13}c). Propagating that packet across distance $\sim R$ with the bulk stencil~\eqref{eq:disp-exp}, however, accumulates at $k\sim s_{\mathrm{eff}}$ a dispersion phase
+\begin{equation}
+\delta\phi_{\mathrm{disp}}\sim R\,a^2\bigl(s_{\mathrm{eff}}\omega_1\bigr)^3\propto\left(\frac{R}{a}\right)^{4-6\alpha}=\left(\frac{R}{a}\right)^{2(2-3\alpha)}\longrightarrow\infty,
+\label{eq:disp-clash}
+\end{equation}
+which diverges for every $\alpha<\tfrac23$ (with cubic-anisotropic part $\propto(R/a)^{4-7\alpha}$). Single-cone kinematic focusing and unimproved four-dimensional $-\Box_{D_4}$ bulk propagation are therefore incompatible at fixed $a=\ell_*$.
+\end{proposition}
+
+\begin{proof}
+Because $f_S(\Omega)\equiv N_S$ on $\mathrm{supp}\,W$, the point-wise shear commutator $[P_v(\Omega),\sigma_{AB}(v',\Omega')]\propto\partial_v\delta(v-v')\delta^2(\Omega,\Omega')$ pulls $N_S$ outside the angular integral on the full Hilbert space, avoiding the UV leakage of sharp angular cutoffs. Counting $s=2$ harmonics inside $\theta_0$ gives~\eqref{eq:window}. Evaluating $\Delta\omega\sim a^2\omega^3$ from~\eqref{eq:disp-exp} at $\omega=s_{\mathrm{eff}}\omega_1\propto a^{-1}(R/a)^{1-2\alpha}$ over distance $R$ gives~\eqref{eq:disp-clash}; since $4-6\alpha=2(2-3\alpha)$, $\delta\phi_{\mathrm{disp}}\ll1$ and $s_{\mathrm{eff}}\gg k_{\min}$ have no common solution.
+\end{proof}
+
+\begin{proposition}[Continuum refinement $a\to0$]
+\label{prop:continuum}
+If $a$ is treated as a regulator sent to zero at fixed physical $G_N$ and $R$, set $\rho=N_{\mathrm{BZ}}/s=a_{\mathrm{crit}}/a$ with $a_{\mathrm{crit}}=(\omega_{\mathrm{BZ}}a)\lP^2/(\pi\kappa R)$. For $N=\lfloor\rho s\rfloor$ and $\rho>0$, summation by parts of~\eqref{eq:pairsum} gives
+\begin{equation}
+1-\frac{\mathrm{Im}\,S_N}{\mathrm{Im}\,S_\infty}=\frac{\cos(2\rho+1/s)}{4\rho^2\bigl[1+\ln(s/2)\bigr]}+\mathcal{O}\!\left(\frac{1}{\rho^2s^2\ln s},\frac{1}{\rho^3\ln s}\right)=\mathcal{O}(a^2)\longrightarrow0.
+\label{eq:abel}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Applying Abel summation to $\sum_{k>N}e^{-2ik/s}/k^2$ with $\sum_{m=N+1}^{k}\sin(2m/s)=[\cos((2N+1)/s)-\cos((2k+1)/s)]/[2\sin(1/s)]$ isolates the boundary term $\cos((2N+1)/s)/[2(N+1)^2\sin(1/s)]$, while the remainder is $\mathcal{O}(s/N^3)$. Dividing by~\eqref{eq:nonpert} gives~\eqref{eq:abel}.
+\end{proof}
+
+Already at $\rho=1$ ($a=a_{\mathrm{crit}}$), the global pair sum recovers $99.78\%$ of $\mathrm{Im}\,S_\infty$ at $s=10^6$ and $99.98\%$ at $s=\pi\times10^{76}$ (Figure~\ref{fig:v13}d). In contrast to~\eqref{eq:pairsum}, the coefficient of $\ln A_H$ in the continuum proper-time integral $\int_{a^2}^{r_H^2}\dd\tau/\tau$ is independent of a fixed UV cutoff $\tau_{\min}=\ell_*^2$, and long-wavelength propagation ($ak\ll1$) acquires only $\mathcal{O}(a^2k^2)$ phase shifts ($\sim10^{-108}$ at $k=1\,\mathrm{kpc}^{-1}$ for $a=\ell_*$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_paper33_onshell_and_refinement_en.pdf}
+\caption{(a)~Normalized transverse jet determinant $1-c_s^2$, Eq.~\eqref{eq:detMuu}, and outgoing-to-incoming quadratic acoustic flux ratio $((1-c_s)/(1+c_s))^2$, Eq.~\eqref{eq:flux-o2}; both obstructions vanish only at $c_s=1$. (b)~Explicit $C^\infty$ null-cone-invisible solution on $\mathcal{N}_+$ at $\mathcal{Q}_0=1$, $K_B=c_s=\tfrac12$ (Proposition~\ref{prop:counterexample}): intrinsic cone perturbations vanish identically while $8\pi G_NT_{vv}^{(1)}|_{\mathcal{N}_+}\neq0$. (c)~At fixed $a=\ell_*$, the global ($\ell=0$) pair sum approaches $\tfrac12$, whereas a focused mesa-supertranslation packet ($\alpha=\tfrac{7}{12}$) approaches $1$ kinematically on a single cone but accumulates large bulk $-\Box_{D_4}$ dispersion phase (Proposition~\ref{prop:mesa}). (d)~Under continuum refinement $a\to0$, the residual $|1-\mathrm{Im}\,S_N/\mathrm{Im}\,S_\infty|$ follows the $\mathcal{O}(\rho^{-2})=\mathcal{O}(a^2)$ envelope of Eq.~\eqref{eq:abel}.}
+\label{fig:v13}
+\end{figure}
+
 \section{Discussion}
 \label{sec:discussion}
 
-Table~\ref{tab:status} sorts the results by logical status. The lattice statements of Section~\ref{sec:d4} and the closed forms~\eqref{eq:lerch}--\eqref{eq:half} are theorems within their stated hypotheses. The vacuum-sector lemma is exact but elementary. Proposition~\ref{prop:transverse} is an exact off-shell computation; its physical reading, that the single-cone reduction fails, depends on the open on-shell question of Remark~\ref{rem:onshell}. The matter-dressed coefficients follow from Sen's formula, but most rows also rest on assumptions about which fields are light, and the gravitino normalization needs to be confirmed against Refs.~\cite{ChristensenDuff1978,Sen2013}.
+Table~\ref{tab:status} sorts the results by logical status. The lattice statements of Section~\ref{sec:d4}, the on-shell characteristic theorems of Section~\ref{sec:onshell}, and the pair-sum bounds of Section~\ref{sec:pairs} are proved within their stated hypotheses. Together, Propositions~\ref{prop:jet}--\ref{prop:luminal} settle the two-cone question posed by Proposition~\ref{prop:transverse}: generic \AeST{} ($c_s^2\neq1$ or $\mathcal{Q}_0\neq0$) does not close on the intrinsic data of two intersecting null cones, whereas around $\mathcal{Q}_0=0$ outgoing radiative waves decouple at quadratic order precisely at the luminal point $c_s=1$. Similarly, Propositions~\ref{prop:truncation}--\ref{prop:continuum} separate the fixed-lattice regime ($a=\ell_*$), where the global $\ell=0$ pair sum is bounded by $\tfrac12$ and single-cone angular focusing clashes with unimproved bulk $-\Box_{D_4}$ dispersion, from the continuum-regulator limit ($a\to0$), which converges as $\mathcal{O}(a^2)$. The matter-dressed entropy coefficients follow from Sen's continuum formula under explicit light-field assumptions, and the gravitino normalization remains to be checked against Refs.~\cite{ChristensenDuff1978,Sen2013}.
 
-\begin{table}[t]
+\begin{table}[!htb]
 \centering
 \caption{Logical status of the main results.}
 \label{tab:status}
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
 \toprule
 Result & Status & Main caveat \\
 \midrule
 Root partition, stencil, diamond counts (Props.~\ref{prop:split}--\ref{prop:diamond}) & proved & Lorentzian split needs a preferred frame (Rem.~\ref{rem:anisotropy}) \\
 Area law for $|\partial\mathcal B|$ & site counting & entropy needs an assumed $d_{\mathrm{loc}}$ (Rem.~\ref{rem:area}) \\
 Vacuum sector of \AeST{} (Lemma~\ref{lem:vacuum}) & proved & excludes cosmological and MOND branches \\
-Transverse terms in $T_{vv}$ (Prop.~\ref{prop:transverse}) & exact, off shell & on-shell elimination open (Rem.~\ref{rem:onshell}) \\
+Transverse terms in $T_{vv}$ (Prop.~\ref{prop:transverse}) & exact, off shell & non-zero for all real $K_B$ \\
+Intersecting-cone \AeST{} non-closure for $c_s^2\neq1$ or $\mathcal{Q}_0\neq0$ (Props.~\ref{prop:jet}, \ref{prop:counterexample}) & proved (no-go) & linearized around homogeneous clock backgrounds \\
+Quadratic flux closure at $\mathcal{Q}_0=0$, $c_s=1$ (Prop.~\ref{prop:luminal}) & proved (conditional) & planar $1+1\mathrm{D}$; excludes secular zero-modes and higher $\hat{\mathcal F}$ terms \\
 Matter-dressed $\ln A_H$ ladder (Table~\ref{tab:ladder}) & computed from~\cite{Sen2013} & light-field assumptions; gravitino normalization \\
-Lattice truncation of the pair sum (Prop.~\ref{prop:truncation}) & proved & mode-basis constant $\kappa$; benchmark $\ell_*$ is an input \\
+Fixed-lattice global pair sum $\to\tfrac12$ (Prop.~\ref{prop:truncation}) & proved & invariant under boosts and local stencils; $\ell_*$ is an input \\
+Focused mesa packets vs bulk $-\Box_{D_4}$ dispersion (Prop.~\ref{prop:mesa}) & proved & kinematic single-cone recovery clashes with unimproved bulk stencil \\
+Continuum refinement $a\to0$ (Prop.~\ref{prop:continuum}) & proved & $\mathcal{O}(a^2)$ convergence of continuum mode sum; discrete $D_4$ algebra open \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Three problems are left open. The first is whether the \AeST{} constraint closes on the data of two intersecting cones once the field equations are used; this is a well-posed problem in characteristic initial data. The second is to compute the heat kernel of the \AeST{} vector on a Schwarzschild horizon without the luminal and $J_\mu\approx0$ idealizations. The third is whether a Lorentzian $D_4$ lattice can be refined with $a\to0$ in a way that preserves the null-cone algebra of Ref.~\cite{Chandrasekaran2026}. Proposition~\ref{prop:truncation} shows that a fixed lattice at the scale $\ell_*$ cannot reproduce the resummed pair amplitude.
+Two main problems remain open. The first is to compute the heat kernel of the \AeST{} vector--scalar system on a Schwarzschild horizon without the luminal ($c_s=1$) and $J_\mu\approx0$ idealizations used in rows 4a--4b of Table~\ref{tab:ladder}. The second is whether a discrete Lorentzian $D_4$ kinematics can realize the corner algebra of Ref.~\cite{Chandrasekaran2026} and the Lichnerowicz zero-mode counting directly on the lattice, or eliminate the bulk $\mathcal{O}(a^2k^4)$ dispersion that obstructs focused wavepackets in Proposition~\ref{prop:mesa}.
 
 \paragraph{Code and data availability.}
-The repository accompanying this paper (version 1.1.0 archived at \href{https://doi.org/10.5281/zenodo.24588544}{10.5281/zenodo.24588544}) contains three scripts. \path{scripts/verify_paper33_null_cone_24cell_aest_bridge.py} checks Sections~\ref{sec:d4}--\ref{sec:sen}; its Gaussian-damping block refers to a toy model of version 1.1 and is not used here. \path{scripts/verify_paper33_v12_addenda.py} checks every statement that is new or corrected in version 1.2, including the stabilizer group, the diamond proof, the gravitino rows and Section~\ref{sec:pairs}. \path{scripts/generate_paper33_figures.py} produces Figure~\ref{fig:main}. All three run in under a minute with NumPy, SciPy, SymPy, mpmath and Matplotlib.
+The repository accompanying this paper (version 1.1.0 archived at \href{https://doi.org/10.5281/zenodo.24588544}{10.5281/zenodo.24588544}) contains five scripts in version 1.3. \path{scripts/verify_paper33_null_cone_24cell_aest_bridge.py} checks Sections~\ref{sec:d4}--\ref{sec:sen}; its Gaussian-damping block refers to a toy model of version 1.1 and is not used here. \path{scripts/verify_paper33_v12_addenda.py} checks the version-1.2 additions (stabilizer group, diamond proof, gravitino rows and Proposition~\ref{prop:truncation}). \path{scripts/verify_paper33_double_null_onshell_closure.py} checks Section~\ref{sec:onshell} (Propositions~\ref{prop:jet}--\ref{prop:luminal}, including an eighth-order finite-difference PDE evolution of Proposition~\ref{prop:counterexample}). \path{scripts/verify_paper33_half_phase_resolution.py} checks Section~\ref{sec:refinement} (Propositions~\ref{prop:mesa}--\ref{prop:continuum}). \path{scripts/generate_paper33_figures.py} produces Figures~\ref{fig:main} and~\ref{fig:v13}. All run in about a minute with NumPy, SciPy, SymPy, mpmath and Matplotlib.
 
 \begin{thebibliography}{99}\small
 \setlength{\itemsep}{2pt}
@@ -410,6 +524,12 @@ L.~Freidel, M.~Geiller, and D.~Pranzetti, ``Edge modes of gravity.\ Part~I. Corn
 
 \bibitem{Chandrasekaran2026}
 V.~Chandrasekaran, ``An algebraic quantization of gravity from the null cone,'' arXiv:2611.34924 (2026).
+
+\bibitem{Rendall1990}
+A.~D.~Rendall, ``Reduction of the characteristic initial value problem to the Cauchy problem and its applications to the Einstein equations,'' Proc.\ R.\ Soc.\ Lond.\ A \textbf{427}, 221 (1990).
+
+\bibitem{StewartWalker1974}
+J.~M.~Stewart and M.~Walker, ``Perturbations of space-times in general relativity,'' Proc.\ R.\ Soc.\ Lond.\ A \textbf{341}, 49 (1974).
 
 \bibitem{Sen2013}
 A.~Sen, ``Logarithmic corrections to Schwarzschild and other non-extremal black hole entropy in different dimensions,'' JHEP \textbf{04}, 156 (2013), arXiv:1205.0971.

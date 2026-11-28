@@ -1,0 +1,126 @@
+{
+  "suite": "Paper33_Double_Null_OnShell_Closure_StageA_v13",
+  "runtime_sec": 68.452,
+  "epistemic_flags": {
+    "NATURE_LEVEL_CLOSURE": false,
+    "all_gate1_benchmarks_pass": true,
+    "all_gate2_sympy_theorems_pass": true,
+    "all_gate3_invariances_and_pde_pass": true
+  },
+  "epistemic_summary": {
+    "Theorem_1_Principal_Symbol_3Cone_Factorization": "PROVEN: Method A (Lagrange multiplier eliminated after variation) equals Method B (unit-norm A_u substituted before variation) across all four 4D Euler-Lagrange equations for arbitrary smooth Fhat(Y, Q) and A_A != 0. Around a boosted clock background (Y=0, Q=Q_0), det P(xi) factors into (A^mu xi_mu)^2 * (g^{mu nu} xi_mu xi_nu)^2 * g_ac^{mu nu} xi_mu xi_nu.",
+    "Theorem_2_Infinite_Transverse_Jet_NoGo_cs_neq_1": "PROVEN NO-GO (for local generator transport closure when c_s^2 != 1): On N_+ = {u = const}, the transverse spin-1 block has M_{uu,AB} = 0, whereas the coupled (phi, A_v) block has det M_{uu}^{(2x2)} = 8 K_B (2 - K_B) K_2 A_v^2 (1 - c_s^2) != 0 whenever c_s^2 != 1. Eliminating (d_u d_v phi, d_u d_v A_v) from 8 pi G_N T_{vv} introduces (d_u^2 phi, d_u^2 A_v) and couples every transverse jet d_u^k U along N_+ to d_u^{k+1} U. For 0 < c_s < 1, N_+ and N_- are spacelike wrt the acoustic cone, so past-cone data on a causal diamond already determine the future-cone acoustic state.",
+    "Theorem_3_Null_Cone_Invisible_Counterexample_Q0_neq_0": "PROVEN NO-GO (for intersecting-cone closure on cosmological/clock backgrounds Q_0 != 0): Combining the (A^mu xi_mu)^2 = 0 dust+khronon mode with a compactly supported acoustic wave potential chi (which has T_{vv}^{(1)} == 0 on shell) produces an explicit C^infinity on-shell solution in J^+(S) = {u >= 0, v >= 0} with identically vanishing intrinsic perturbations (delta phi, delta A_v, delta A_A) == 0 on N_+ cup N_- (and in a collar of S) yet strictly non-zero Raychaudhuri focusing 8 pi G_N T_{vv}^{(1)}|_{N_+} != 0.",
+    "Theorem_4_Quadratic_Radiative_Flux_and_Luminal_Closure": "PROVEN (conditional closure at the luminal quadratic vacuum point): Around Minkowski vacuum (Q_0 = 0), linear T_{vv}^{(1)} vanishes on all oscillating eigenmodes, and for planar 1+1D superpositions along (u, v) including the local second-order response U^{(2)} yields 8 pi G_N T_{vv}^{eff,(2)} = K_B (d_v g_v)^2 for colliding transverse spin-1 waves and (1 - c_s)^2 C_s (F_+'')^2 + (1 + c_s)^2 C_s (F_-'')^2 (with identically vanishing F_+ x F_- cross-term!) for colliding right/left-moving acoustic waves. Outgoing u-waves decouple from T_{vv} if and only if c_s = 1 (with Q_0 = 0, higher Fhat derivatives absent, and zero-frequency secular modes excluded)."
+  },
+  "gate1_benchmarks": {
+    "gate1a_klein_gordon_Tvv_single_cone_and_corner_transport": true,
+    "gate1a_maxwell_Tvv_single_cone_positive_definite": true,
+    "gate1b_skordis_zlosnik_2022_dispersion_exact": true,
+    "gate1b_sound_speed_squared_general": "[(2 - K_B)*(2 + K_B*lambda_s) + K_B*F_Y] / [2*K_B*(2 - K_B)*K_2]",
+    "gate1b_sound_speed_squared_minimal_FY0": "(2 + K_B*lambda_s)/(2*K_B*K_2) == (2 - K_B)*(2 + K_B*lambda_s)/(2*K_B*K_2_BSZ)",
+    "gate1b_common_mass_gap_squared_mu_SZ2": "Q_0**2 * [(2 - K_B)*(1 + lambda_s) + F_Y] / K_B"
+  },
+  "theorems_1_and_2_principal_symbol_and_jets": {
+    "methodA_equals_methodB_all_4_matter_EOMs_4D": true,
+    "principal_symbol_3cone_factorization_verified": true,
+    "Muv_2x2_invertible_across_entire_ghost_free_domain": true,
+    "det_Muu_2x2_homogeneous_closed_form": "8*K_B*(2 - K_B)*K_2*c_v**2*(1 - c_s**2)",
+    "det_jet_transport_matrix_T_jet": "2*K_2*K_B*c_v**4*(1 - c_s**2)/(2*K_2*K_B*(1 + c_s**2) + K_B - 2)",
+    "kalman_jet_observability_det": "4*K_2**2*K_B**3*c_v**9*(2 - K_B)*(1 - c_s**2)**2/(2*K_2*K_B*(1 + c_s**2) + K_B - 2)**2",
+    "onshell_du2_phi_coeff_in_8piG_Tvv": "4*K_2*K_B*c_v**4*(2 - K_B)/(2*K_2*K_B*(1 + c_s**2) + K_B - 2)",
+    "onshell_du2_Av_coeff_in_8piG_Tvv": "2*K_2*K_B**2*c_v**3*(1 + c_s**2)/(2*K_2*K_B*(1 + c_s**2) + K_B - 2)",
+    "acoustic_normal_norm_g_ac_du_du": "c_v**2 - c_v**2/c_s**2",
+    "gate3_lorentz_boost_covariance_detP": true
+  },
+  "theorem_3_null_cone_invisible_counterexample": {
+    "stewart_walker_T0_vanishes_diffeo_invariant": true,
+    "dust_khronon_exact_EOM_satisfied": true,
+    "wave_potential_exact_EOM_and_zero_Tvv1_satisfied": true,
+    "commuting_operator_boundary_cancellation_exact": true,
+    "Tvv1_dust_closed_form": "((2 - K_B)/(K_B*c_s^2))*Q_0*f_z(z) - (1/Q_0)*f_z''(z)",
+    "pde_grid_coarse_512": {
+      "Nv": 512,
+      "Nu": 400,
+      "max_Nplus_vp_abs": 2.093546611823372e-12,
+      "max_Nplus_av_abs": 3.337495783456131e-09,
+      "max_Nminus_collar_chi_abs": 9.528464465802645e-14,
+      "Tvv_Nplus_peak": 1.1172225215171991,
+      "Tvv_Nplus_vs_analytic_max_err": 3.197986618219684e-05,
+      "final_chi_peak_at_umax": 0.0011260833674181763
+    },
+    "pde_grid_fine_1024": {
+      "Nv": 1024,
+      "Nu": 800,
+      "max_Nplus_vp_abs": 8.767967956362218e-15,
+      "max_Nplus_av_abs": 1.494500812167232e-11,
+      "max_Nminus_collar_chi_abs": 5.79250904997851e-17,
+      "Tvv_Nplus_peak": 1.1172225847762065,
+      "Tvv_Nplus_vs_analytic_max_err": 1.7093383646330992e-07,
+      "final_chi_peak_at_umax": 0.0011260833674045308
+    }
+  },
+  "theorem_4_quadratic_fluxes_and_luminal_point": {
+    "operator_identity_alpha_id": "-sqrt(2)/8",
+    "colliding_spin1_Tvv_eff_O2": "K_B*(d_v g_v(v))**2",
+    "right_moving_acoustic_Tvv_eff_O2": "(1 - c_s)**2 * C_s * (F_+''(z - c_s t))**2",
+    "left_moving_acoustic_Tvv_eff_O2": "(1 + c_s)**2 * C_s * (F_-''(z + c_s t))**2",
+    "colliding_acoustic_superposition_Tvv_eff_O2": "(1 - c_s)**2 * C_s * (F_+'')**2 + (1 + c_s)**2 * C_s * (F_-'')**2",
+    "colliding_acoustic_cross_term_Tvv_eff_O2": "0 (exact local U_cross^(2) cancellation for all c_s > 0, planar 1+1D)",
+    "C_s_kinetic_prefactor": "[(2 - K_B)*(2 + K_B*lambda_s) + K_B*F_Y] / (2*K_B) == (2 - K_B)*K_2*c_s**2",
+    "luminal_limit_cs_eq_1_outgoing_and_cross_flux_vanish": true,
+    "KB_to_2_scalar_decoupling_verified": true,
+    "u_v_reflection_doppler_exchange_verified": true,
+    "symbolic_expressions": {
+      "right_moving_Fp": "(c_s - 1)**2*(F_Y*K_B - K_B**2*lambda_s + 2*K_B*lambda_s - 2*K_B + 4)*Subs(Derivative(Fp(_xi_1), (_xi_1, 2)), _xi_1, -sqrt(2)*c_s*u/2 - sqrt(2)*c_s*v/2 - sqrt(2)*u/2 + sqrt(2)*v/2)**2/(2*K_B)",
+      "left_moving_Fm": "(c_s + 1)**2*(F_Y*K_B - K_B**2*lambda_s + 2*K_B*lambda_s - 2*K_B + 4)*Subs(Derivative(Fm(_xi_1), (_xi_1, 2)), _xi_1, sqrt(2)*c_s*u/2 + sqrt(2)*c_s*v/2 - sqrt(2)*u/2 + sqrt(2)*v/2)**2/(2*K_B)"
+    }
+  },
+  "doppler_leakage_curve": [
+    {
+      "c_s": 0.0,
+      "outgoing_to_incoming_flux_ratio": 1.0,
+      "normalized_det_Muu_factor_1_minus_cs2": 1.0
+    },
+    {
+      "c_s": 0.01,
+      "outgoing_to_incoming_flux_ratio": 0.96078816,
+      "normalized_det_Muu_factor_1_minus_cs2": 0.9999
+    },
+    {
+      "c_s": 0.1,
+      "outgoing_to_incoming_flux_ratio": 0.66942149,
+      "normalized_det_Muu_factor_1_minus_cs2": 0.99
+    },
+    {
+      "c_s": 0.25,
+      "outgoing_to_incoming_flux_ratio": 0.36,
+      "normalized_det_Muu_factor_1_minus_cs2": 0.9375
+    },
+    {
+      "c_s": 0.5,
+      "outgoing_to_incoming_flux_ratio": 0.11111111,
+      "normalized_det_Muu_factor_1_minus_cs2": 0.75
+    },
+    {
+      "c_s": 0.75,
+      "outgoing_to_incoming_flux_ratio": 0.02040816,
+      "normalized_det_Muu_factor_1_minus_cs2": 0.4375
+    },
+    {
+      "c_s": 0.9,
+      "outgoing_to_incoming_flux_ratio": 0.00277008,
+      "normalized_det_Muu_factor_1_minus_cs2": 0.19
+    },
+    {
+      "c_s": 0.99,
+      "outgoing_to_incoming_flux_ratio": 2.525e-05,
+      "normalized_det_Muu_factor_1_minus_cs2": 0.0199
+    },
+    {
+      "c_s": 1.0,
+      "outgoing_to_incoming_flux_ratio": 0.0,
+      "normalized_det_Muu_factor_1_minus_cs2": 0.0
+    }
+  ]
+}

@@ -43,7 +43,7 @@
 \large $D_4$ null-kinematika, éter--skalár--tenzor kényszercsatolások\\ és anyaggal dúsított logaritmikus entrópia}
 \author{Olcsák József\\[0.3em]
 \small Független kutató \quad ORCID \href{https://orcid.org/0009-0003-7311-6522}{0009-0003-7311-6522}}
-\date{1.2-es változat \quad 2026.\ november 27.}
+\date{1.3-as változat \quad 2026.\ november 28.}
 
 \begin{document}
 \maketitle
@@ -52,9 +52,9 @@
 \noindent
 Chandrasekaran nemrég algebrai kvantálást javasolt a négydimenziós vákuum-általános relativitáselméletre egymást metsz\H{o} fénykúpokon. A konstrukcióban a Raychaudhuri-kényszer kiküszöböli a konform területmódust. A gravitonpárokra vett összeg minden pozitív $G_N$ mellett véges, noha $G_N$ szerinti sorfejtése divergál, és a Schwarzschild-fekete lyuk entrópiája Sen $\tfrac{106}{45}\ln A_H$ korrekciójával együtt adódik. Három irányban vizsgáljuk, mi történik, amikor a konstrukció a vákuumon túli szerkezettel találkozik.
 (i) Lorentz-szignatúrában a $D_4$ 24 gyöke $6+6$ null- és $12$ térszer\H{u} vektorra bomlik. A nullgyökök poliéder alakú kauzális gyémántokat generálnak, amelyek derékhatára pontosan $4T^2+2$ rácspontot tartalmaz. Az összes gyököt használó egyetlen másodrend\H{u} hullámséma súlyai $(-\tfrac16,\tfrac13)$, $\mathcal O(a^2)$ diszperziója pedig fénynél gyorsabb és köbösen anizotrop.
-(ii) Skordis és Z\l{}o\'snik éter--skalár--tenzor elméletében a vákuumkényszer pontosan teljesül azon a szektoron, ahol az éter hiperfelület-ortogonális és geodetikus, a skalár pedig állandó. Ezen kívül $T_{vv}$ két, a kúpra transzverzális másodrend\H{u} tagot tartalmaz, amelyek $2-K_B$ és $K_B$ együtthatói nem t\H{u}nhetnek el egyszerre.
+(ii) Skordis és Z\l{}o\'snik éter--skalár--tenzor elméletében a vákuumkényszer pontosan teljesül azon a szektoron, ahol az éter hiperfelület-ortogonális és geodetikus, a skalár pedig állandó. Ezen kívül $T_{vv}$ két, a kúpra transzverzális másodrend\H{u} tagot tartalmaz, amelyek $2-K_B$ és $K_B$ együtthatói nem t\H{u}nhetnek el egyszerre. A négydimenziós téregyenleteket két metsz\H{o} kúpon felhasználva megmutatjuk, hogy $c_s^2\neq1$ skalár-hangsebesség esetén e tagok kiküszöbölése $T_{vv}$-t a $\partial_u^k$ transzverzális deriváltak végtelen tornyához csatolja, óraháttereken ($\mathcal{Q}_0\neq0$) pedig léteznek olyan sima megoldások, amelyek mindkét kúpon azonosan elt\H{u}nnek, mégis $T_{vv}\neq0$ forrást adnak; $\mathcal{Q}_0=0$ körül a kimen\H{o} sugárzó módusok pontosan $c_s=1$ esetén csatolódnak le a kvadratikus $T_{vv}^{\mathrm{eff},(2)}$ fluxusról.
 (iii) A tömeg nélküli anyag Sen együtthatóját egy $\tfrac85$ és $\tfrac{136}{45}$ közötti létra mentén tolja el. Gravitínóval a szuperszimmetrikus érték a normálástól függ\H{o}en $2{,}70$-re vagy $2{,}38$-ra csökken.
-Végül megmutatjuk, hogy ha a gravitonpár-összeget egy Planck-skálájú rácsállandójú $D_4$-rács Brillouin-zónájánál levágjuk, az összeg perturbatív tartományban marad, és a nemperturbatív $\ln s$ együtthatónak csak nagyjából a felét adja vissza. Minden állítást a mellékelt szkriptek ellen\H{o}riznek.
+Végül megmutatjuk, hogy egy rögzített Planck-skálájú $D_4$-rács Brillouin-zónájánál levágva a globális ($\ell=0$) gravitonpár-összeg perturbatív marad, és a nemperturbatív $\ln s$ együttható $\tfrac12$ részét adja vissza (boostokra és lokális sémákra invariánsan); a szögben fókuszált szupertranszlációs csomagok egyetlen kúpon kinematikusan $\tfrac12<\alpha<\tfrac23$ mellett $100\%$-ot adnak vissza nagy tömbi $-\Box_{D_4}$-diszperzió árán, míg $a\to0$ kontinuum-finomítás mellett a globális összeg $\mathcal{O}(a^2)$ szerint konvergál. Minden állítást a mellékelt szkriptek ellen\H{o}riznek.
 \end{abstract}
 
 \section{Bevezetés}
@@ -67,9 +67,9 @@ A konstrukció szándékosan a vákuumgravitációra szorítkozik. Azt vizsgálj
 \paragraph{Az eredmények összefoglalása.}
 \begin{enumerate}[(1)]
 \item \emph{Lorentz-féle $D_4$-kinematika} (\ref{sec:d4}.~szakasz). A gyökök $24=6+6+12$ szerint jöv\H{o}beli null-, múltbeli null- és térszer\H{u} vektorokra bomlanak (\ref{prop:split}~állítás). A nullgyökök önmagukban kauzális gyémántokat generálnak, amelyek pontszámai zárt alakban megadhatók (\ref{prop:diamond}~állítás); a derékhatár $4T^2+2$ pontot tartalmaz. Az összes gyököt használó hullámséma egyértelm\H{u}, de vezet\H{o} rácskorrekciója fénynél gyorsabb, és függ az id\H{o}tengely megválasztásától (\ref{prop:stencil}~állítás).
-\item \emph{\AeST{} fénykúpon} (\ref{sec:aest}.~szakasz). A vákuumkényszer pontosan teljesül az \AeST{} egy egyszer\H{u} szektorán (\ref{lem:vacuum}~lemma). E szektoron kívül a héjon kívüli $T_{vv}$ két olyan másodrend\H{u} tagot tartalmaz, amelyben a kúpra transzverzális derivált szerepel (\ref{prop:transverse}~állítás). Nyitva hagyjuk, hogy ezek a tagok a héjon kiküszöbölhet\H{o}k-e.
+\item \emph{\AeST{} metsz\H{o} fénykúpokon} (\ref{sec:aest}.~szakasz). A vákuumkényszer pontosan teljesül az \AeST{} egy egyszer\H{u} szektorán (\ref{lem:vacuum}~lemma). E szektoron kívül a héjon kívüli $T_{vv}$ két olyan másodrend\H{u} tagot tartalmaz, amelyben a kúpra transzverzális derivált szerepel (\ref{prop:transverse}~állítás). A héjon (\ref{sec:onshell}.~szakasz) $c_s^2\neq1$ esetén e tagok kiküszöbölése $T_{vv}$-t a $\partial_u^k$ transzverzális jetek végtelen tornyához csatolja (\ref{prop:jet}~állítás); óraháttereken ($\mathcal{Q}_0\neq0$) léteznek olyan sima megoldások, amelyek mindkét kúpon azonosan elt\H{u}nnek, mégis $T_{vv}\neq0$ forrást adnak (\ref{prop:counterexample}~állítás); $\mathcal{Q}_0=0$ körül pedig a kimen\H{o} hullámok pontosan $c_s=1$ esetén csatolódnak le a kvadratikus sugárzó fluxusról (\ref{prop:luminal}~állítás).
 \item \emph{Anyaggal dúsított logaritmikus entrópia} (\ref{sec:sen}.~szakasz). Sen h\H{o}mag-eredménye alapján táblázatba foglaljuk a $\ln A_H$ együtthatóját több mez\H{o}tartalomra, mindhárom forgási sokaságban (\ref{tab:ladder}.~táblázat). Pótoljuk a szuperszimmetrikus sorból kimaradt gravitínót is.
-\item \emph{A párösszeg rácsos levágása} (\ref{sec:pairs}.~szakasz). Zárt alakban kiértékeljük Chandrasekaran párösszegét a $D_4$ Brillouin-zónájánál levágva. Egy $\ell_*$ nagyságrend\H{u} rácsállandójú rács perturbatív tartományban tartja az összeget. A nemperturbatív fázisból visszanyert hányad nagy kúpokra $\tfrac12$-hez tart (\ref{prop:truncation}~állítás).
+\item \emph{Rácsos levágás, fókuszált csomagok és kontinuum-finomítás} (\ref{sec:pairs}.~szakasz). Zárt alakban kiértékeljük Chandrasekaran párösszegét a $D_4$ Brillouin-zónájánál levágva. Rögzített $a\sim\ell_*$ mellett a globális ($\ell=0$) összeg perturbatív marad, és a nemperturbatív fázis $\tfrac12$ részét adja vissza (\ref{prop:truncation}~állítás), boostokra és lokális sémákra invariánsan. A fókuszált szupertranszlációs csomagok egyetlen kúpon kinematikusan $\tfrac12<\alpha<\tfrac23$ mellett $100\%$-ot adnak vissza, de ütköznek a négydimenziós $-\Box_{D_4}$ tömbi diszperzióval (\ref{prop:mesa}~állítás), míg $a\to0$ kontinuum-finomítás mellett a globális összeg $\mathcal{O}(a^2)$ szerint konvergál (\ref{prop:continuum}~állítás).
 \end{enumerate}
 
 \paragraph{Jelölések.} A szignatúra $(-,+,+,+)$, az egységek $\hbar=c=1$. $\lP^2=G_N$, a nem redukált Planck-tömeg $M_{\mathrm{Pl}}=1/\lP$. A rácsállandót $a$ jelöli. A~\cite{Chandrasekaran2026} munka nyomán $s=A/(4G_N\hbar)$ a sarok- (vagy horizont-) terület Planck-egységekben.
@@ -236,10 +236,73 @@ Az utolsó hét tag csak az $u=\mathrm{const}$ hiperfelületen belüli derivált
 Ebben is szerepel $\partial_u\phi$, és az el\H{o}jele nem határozott.
 \end{proposition}
 
-\begin{remark}[Az akadály státusza]
+\begin{remark}[Egykúpos és kétkúpos adatok]
 \label{rem:onshell}
-Minimálisan csatolt skalárra $T_{vv}=(\partial_v\psi)^2$ csak a kúpon lév\H{o} adatokat tartalmazza, és a~\eqref{eq:raych} kényszer minden generátor mentén közönséges differenciálegyenlet marad. Az \AeST-ben az egységnorma-feltétel $A_u$-t, és vele $\partial_u$-t, behozza $T_{vv}$-be. \eqref{eq:terms} és~\eqref{eq:flux} héjon kívüli állítások. A héjon az \AeST{} téregyenletei a $\partial_u\partial_v\phi$ és $\partial_u\partial_vA_v$ tagokat kúpon belüli tagokra és els\H{o}rend\H{u} transzverzális adatokra, $(\partial_u\phi,\partial_uA_v)$-ra cserélhetik. Ezek az adatok a sarokban forrásozó, generátorok menti transzportegyenleteknek engedelmeskednek. Ha ez m\H{u}ködik, a kényszer egyetlen kúpon nem záródik, de a két kúp adatain együtt záródhat. Ezt a kérdést nem döntöttük el. A pontos állítás ezért az, hogy a~\cite{Chandrasekaran2026}~munka egykúpos redukciója a második kúp adatai nélkül nem terjed ki a gerjesztett \AeST-re.
+Minimálisan csatolt skalár- vagy Maxwell-mez\H{o}re $T_{vv}=(\partial_v\psi)^2$, illetve $\gamma^{AB}F_{vA}F_{vB}$ csak a kúpon belüli adatokat tartalmazza, és a két, $S=\mathcal{N}_+\cap\mathcal{N}_-$ sarokban metsz\H{o} $\mathcal{N}_+\cup\mathcal{N}_-$ kúpon a karakterisztikus kezdetiérték-probléma generátortranszporttal záródik~\cite{Rendall1990}. Az \AeST-ben az egységnorma-feltétel $A_u$-t, és vele $\partial_u$-t behozza a héjon kívüli~\eqref{eq:terms} és~\eqref{eq:flux} kifejezésekbe. Megvizsgáljuk, hogy a négydimenziós anyag-téregyenletek kiküszöbölik-e ezt a függést az $\mathcal{N}_+\cup\mathcal{N}_-$ halmazon.
 \end{remark}
+
+\subsection{Karakterisztikus szerkezet a héjon, metsz\H{o} kúpokon}
+\label{sec:onshell}
+
+Tekintsük a $g^{\mu\nu}A_\mu A_\nu=-1$ kényszer érvényesítése után kapott négy \AeST{} anyag-téregyenletet: $(\mathcal{E}_\phi,\mathcal{E}_{A_v},\mathcal{E}_{A_A})=0$. A variálás utáni $\lambda$-kiküszöbölés és az $A_u=(1+A_AA^A)/(2A_v)$ variálás el\H{o}tti behelyettesítése tetsz\H{o}leges sima $\hat{\mathcal{F}}(\mathcal{Y},\mathcal{Q})$ és $A_A\neq0$ mellett azonos négydimenziós téregyenleteket ad. Egy boostolt homogén $\phi=\mathcal{Q}_0t$, $A_\mu=-\partial_\mu t$ óraháttér körül linearizálva (kett\H{o}s null-koordinátákban állandó $A_v=c_v\neq0$, $A_A=0$, $\mathcal{Y}=0$, $\mathcal{Q}=\mathcal{Q}_0$ mellett) vezessük be az $\hat{\mathcal{F}}_{\mathcal{Y}}=\partial_{\mathcal{Y}}\hat{\mathcal{F}}(0,\mathcal{Q}_0)$ és $\hat{\mathcal{F}}_{\mathcal{Q}\mathcal{Q}}(0,\mathcal{Q}_0)=-4(2-K_B)\mathcal{K}_2$ jelölést~\cite{SkordisZlosnik2022,Bataki2024} (a~\cite{Bataki2024}~munka jelölésében $\mathcal{K}_2^{\mathrm{BSZ}}=(2-K_B)\mathcal{K}_2$).
+
+\begin{proposition}[F\H{o}szimbólum és transzverzális jet-akadály]
+\label{prop:jet}
+Tetsz\H{o}leges olyan homogén óraháttér körül, amelyre $0<K_B<2$, $\mathcal{K}_2>0$ és $(2-K_B)(2+K_B\lambda_s)+K_B\hat{\mathcal{F}}_{\mathcal{Y}}>0$, az $(\mathcal{E}_\phi,\mathcal{E}_{A_v},\mathcal{E}_{A_A})$ rendszer f\H{o}szimbóluma kovariánsan három karakterisztikus kúpra bomlik:
+\begin{equation}
+\det P(\xi)\propto \bigl(A^\mu\xi_\mu\bigr)^2\,\bigl(g^{\mu\nu}\xi_\mu\xi_\nu\bigr)^2\,\bigl(g_{\mathrm{ac}}^{\mu\nu}\xi_\mu\xi_\nu\bigr),
+\label{eq:symbol}
+\end{equation}
+ahol a $c_s$ skalár-hangsebesség és a közös $\mu_{\mathrm{SZ}}$ diszperziós rés~\cite{SkordisZlosnik2022}:
+\begin{equation}
+c_s^2=\frac{(2-K_B)(2+K_B\lambda_s)+K_B\hat{\mathcal{F}}_{\mathcal{Y}}}{2K_B(2-K_B)\mathcal{K}_2},\qquad
+\mu_{\mathrm{SZ}}^2=\frac{(2-K_B)(1+\lambda_s)+\hat{\mathcal{F}}_{\mathcal{Y}}}{K_B}\,\mathcal{Q}_0^2.
+\label{eq:cs}
+\end{equation}
+Írjuk a f\H{o}operátort az $\mathcal{N}_+=\{u=\mathrm{const}\}$ kúpon $M_{uv}\partial_u\partial_v+M_{uu}\partial_u^2+M_{vv}\partial_v^2+\cdots$ alakba. A transzverzális spin-$1$ blokkban $M_{uu,AB}=0$, a csatolt $(\phi,A_v)$ blokkban viszont $M_{uv}^{(2\times2)}$ a teljes stabil tartományon invertálható, és
+\begin{equation}
+\det M_{uu}^{(2\times2)}=8K_B(2-K_B)\mathcal{K}_2\,c_v^2\,(1-c_s^2).
+\label{eq:detMuu}
+\end{equation}
+Valahányszor $c_s^2\neq1$, az $(\mathcal{E}_\phi,\mathcal{E}_{A_v})=0$ egyenletekb\H{o}l $(\partial_u\partial_v\phi,\partial_u\partial_vA_v)$-t kifejezve és~\eqref{eq:terms}-be helyettesítve megjelenik $(\partial_u^2\phi,\partial_u^2A_v)$, a $\partial_v$ menti deriválás pedig minden $(\partial_u^k\phi,\partial_u^kA_v)$ transzverzális jetet a $(k+1)$-edik rendhez csatol nem elt\H{u}n\H{o}, $\propto K_B^3(2-K_B)\mathcal{K}_2^2c_v^9(1-c_s^2)^2$ kétlépéses megfigyelhet\H{o}ségi determinánssal. $0<c_s<1$ esetén $g_{\mathrm{ac}}^{\mu\nu}(\dd u)_\mu(\dd u)_\nu=-c_v^2(1-c_s^2)/c_s^2<0$: a fénykúpok az akusztikus metrikára nézve térszer\H{u}ek, így egy kauzális gyémánt múltbeli határán el\H{o}írt akusztikus adatok már meghatározzák a jöv\H{o}beli határ akusztikus állapotát.
+\end{proposition}
+
+\begin{proof}
+A négy Euler--Lagrange-egyenlet közvetlen szimbolikus kifejtése a $c_v=-1/\sqrt2$ nyugalmi rendszerben $\det P(\omega,\mathbf{k})=32(2-K_B)K_B^3\mathcal{K}_2\,\omega^2(\omega^2-\mathbf{k}^2-\mu_{\mathrm{SZ}}^2)^2(\omega^2-c_s^2\mathbf{k}^2-\mu_{\mathrm{SZ}}^2)$-et ad, amelynek kovariáns alakja~\eqref{eq:symbol}. Az $\mathcal{N}_+$ kúpon $\det M_{uv}^{(2\times2)}=c_v[K_BC_{\mathcal{Y}}/(2-K_B)+2K_B\mathcal{K}_2]$, ahol $C_{\mathcal{Y}}=(2-K_B)(2+K_B\lambda_s)+K_B\hat{\mathcal{F}}_{\mathcal{Y}}>0$, így $0<K_B<2$ és $\mathcal{K}_2>0$ mellett nincs zérushelye; $\det M_{uu}^{(2\times2)}$ értéke~\eqref{eq:detMuu}. A $\partial_u\partial_vU=-(M_{uv}^{(2\times2)})^{-1}M_{uu}^{(2\times2)}\partial_u^2U+\cdots$ helyettesítés~\eqref{eq:terms}-ben $c_{\mathrm{trans}}^\top\partial_u^2U$ alakú tagot ad, amelyre a $T_{\mathrm{jet}}=-(M_{uv}^{(2\times2)})^{-1}M_{uu}^{(2\times2)}$ mátrixszal képzett $\det[c_{\mathrm{trans}}^\top T_{\mathrm{jet}};\,c_{\mathrm{trans}}^\top T_{\mathrm{jet}}^2]$ Kalman-determináns $4\mathcal{K}_2^2K_B^3c_v^9(2-K_B)(1-c_s^2)^2/[2\mathcal{K}_2K_B(1+c_s^2)+K_B-2]^2$, ami kizárólag $c_s^2=1$-nél t\H{u}nik el.
+\end{proof}
+
+\begin{proposition}[Fénykúpon láthatatlan megoldások óraháttereken]
+\label{prop:counterexample}
+Legyen $\mathcal{Q}_0\neq0$ olyan, hogy $\hat{\mathcal{F}}(0,\mathcal{Q}_0)=\hat{\mathcal{F}}_{\mathcal{Q}}(0,\mathcal{Q}_0)=0$; ekkor $T_{\mu\nu}^{(0)}=0$, és $T_{vv}^{(1)}$ diffeomorfizmus-invariáns~\cite{StewartWalker1974}. A $J^+(S)=\{u\ge0,v\ge0\}$ tartományon, $t=(u+v)/\sqrt2$, $z=(v-u)/\sqrt2$ és $0<c_s<1$ ($\lambda_s=\hat{\mathcal{F}}_{\mathcal{Y}}=0$) mellett léteznek a linearizált \AeST-egyenleteknek olyan sima $(\delta\phi,\delta A_v)\in C^\infty(J^+(S))$ megoldásai, amelyek azonosan elt\H{u}nnek $\mathcal{N}_+\cup\mathcal{N}_-$-on és $S$ egy környezetében, mégis $8\pi G_NT_{vv}^{(1)}\big|_{\mathcal{N}_+}\neq0$.
+\end{proposition}
+
+\begin{proof}
+Két egzakt linearizált megoldáscsaládot kombinálunk. El\H{o}ször, tetsz\H{o}leges $f_z\in C^\infty(\mathbb{R})$ esetén a zérusfrekvenciás por--khronon módus, $\delta\phi_{\mathrm{dk}}=(t-z)f_z(z)$, $\delta A_{v,\mathrm{dk}}=-(t-z)f_z'(z)/(\sqrt2\,\mathcal{Q}_0)+f_z(z)/(\sqrt2\,\mathcal{Q}_0)-f_z'(z)/(\sqrt2\,\mathcal{Q}_0^2)$, kielégíti az $(\mathcal{E}_\phi^{(1)},\mathcal{E}_{A_v}^{(1)})=0$ egyenleteket, teljesíti a $\delta\phi_{\mathrm{dk}}|_{u=0}=0$ feltételt, és forrása
+\begin{equation}
+8\pi G_NT_{vv}^{(1)}[U_{\mathrm{dk}}]=\frac{2-K_B}{K_Bc_s^2}\,\mathcal{Q}_0f_z(z)-\frac{1}{\mathcal{Q}_0}\,f_z''(z).
+\label{eq:tvv-dk}
+\end{equation}
+Másodszor, a $(\partial_t^2-c_s^2\partial_z^2+\tfrac{2-K_B}{K_B}\mathcal{Q}_0^2)\chi=0$ egyenlet tetsz\H{o}leges $\chi$ megoldására a $\delta\phi_{\mathrm{w}}=-K_B\partial_t^2\chi-(2-K_B)\mathcal{Q}_0^2\chi$, $\delta A_{v,\mathrm{w}}=\tfrac{2-K_B}{\sqrt2}(\mathcal{Q}_0\partial_z\chi+\partial_t\partial_z\chi)$ hullámpotenciál megoldja a linearizált egyenleteket $T_{vv}^{(1)}[U_{\mathrm{w}}]\equiv0$ mellett. Az $\mathcal{N}_+=\{u=0\}$ kúpon a $\chi(0,v)=-\frac{2K_B}{(2-K_B)\mathcal{Q}_0^2}\chi_1'(v)$ választás biztosítja $\delta\phi_{\mathrm{w}}(0,v)=0$-t, és $\delta A_{v,\mathrm{dk}}(0,v)=\mathcal{L}_{\mathrm{dk}}[F_d](v)$-t ($F_d(v)\equiv f_z(v/\sqrt2)$), valamint $\delta A_{v,\mathrm{w}}(0,v)=\mathcal{L}_{\mathrm{w}}[\chi_1](v)$-t állandó együtthatós közönséges $v$-differenciáloperátorokká alakítja, amelyek felcserélhet\H{o}k. Nemnulla $B\in C_c^\infty((v_1,v_2))$ ($0<v_1<v_2$) sima harangfüggvényre $\chi_1=\mathcal{L}_{\mathrm{dk}}[B]$ és $F_d=\mathcal{L}_{\mathrm{w}}[B]$ azonosan kiejti $\delta A_v$-t $\mathcal{N}_+$-on. Mivel $0<c_s<1$, mindkét el\H{o}rehaladó akusztikus karakterisztika pozitív $\dd v/\dd u=(1\pm c_s)/(1\mp c_s)>0$ meredekséggel lép $J^+(S)$-be, így $U_{\mathrm{dk}}-U_{\mathrm{w}}$ azonosan elt\H{u}nik $\mathcal{N}_-=\{v=0\}$-n és $S$ környezetében is, miközben $8\pi G_NT_{vv}^{(1)}\big|_{\mathcal{N}_+}$ a nemnulla~\eqref{eq:tvv-dk} kifejezéssel egyenl\H{o} (\ref{fig:v13}b.~ábra).
+\end{proof}
+
+\begin{proposition}[Kvadratikus sugárzó fluxus és feltételes luminális záródás]
+\label{prop:luminal}
+A $\mathcal{Q}_0=0$ Minkowski-vákuum körül (kvadratikus fluktuációkra szorítkozva, $\hat{\mathcal{F}}_{\mathcal{Y}\mathcal{Q}}=\hat{\mathcal{F}}_{\mathcal{Y}\mathcal{Y}}=\hat{\mathcal{F}}_{\mathcal{Q}\mathcal{Q}\mathcal{Q}}=0$) minden oszcilláló sajátmóduson $T_{vv}^{(1)}=0$ a $8\pi G_NT_{vv}^{(1)}=-\frac{1}{4\sqrt2}\mathcal{E}_{A_v}^{(1)}+\mathrm{rem}$, $\partial_t\mathrm{rem}=-\frac{\sqrt2}{8}\partial_z\mathcal{E}_{A_v}^{(1)}$ azonosság miatt. Síkhullám-szuperpozíciókra $(t,z)$-ben az $\mathcal{E}^{(1)}[U^{(2)}]=-\mathcal{E}^{[2]}[U^{(1)},U^{(1)}]$ egyenletb\H{o}l kapott lokális másodrend\H{u} $U^{(2)}$ mez\H{o}válasszal a teljes effektív $\mathcal{O}(\varepsilon^2)$ Raychaudhuri-fluxus:
+\begin{enumerate}[(a)]
+\item ütköz\H{o} $\delta A_x^{(1)}=g_u(u)+g_v(v)$ transzverzális spin-$1$ hullámokra $8\pi G_NT_{vv}^{\mathrm{eff},(2)}=K_B(\partial_vg_v)^2$;
+\item $F_+(z-c_st)+F_-(z+c_st)$ ($c_s>0$) által generált ütköz\H{o} akusztikus hullámokra minden $F_+\times F_-$ kereszttag kiesik, és
+\begin{equation}
+8\pi G_NT_{vv}^{\mathrm{eff},(2)}=\bigl(1-c_s\bigr)^2C_s\bigl(F_+''\bigr)^2+\bigl(1+c_s\bigr)^2C_s\bigl(F_-''\bigr)^2,
+\label{eq:flux-o2}
+\end{equation}
+ahol $C_s=(2-K_B)\mathcal{K}_2c_s^2=\bigl[(2-K_B)(2+K_B\lambda_s)+K_B\hat{\mathcal{F}}_{\mathcal{Y}}\bigr]/(2K_B)>0$.
+\end{enumerate}
+A kimen\H{o} ($F_+$) akusztikus hullámok akkor és csak akkor csatolódnak le $T_{vv}^{\mathrm{eff},(2)}$-r\H{o}l, ha $c_s=1$ (a zérusfrekvenciás szekuláris módusokat kizárva; \ref{fig:v13}a.~ábra).
+\end{proposition}
+
+\begin{proof}
+$8\pi G_NT_{vv}$-t $\mathcal{O}(\varepsilon^2)$ rendig kifejtve $T_{vv}^{[2]}[U^{(1)},U^{(1)}]+T_{vv}^{(1)}[U^{(2)}]$ adódik. A linearizált operátorazonosság alapján $\partial_t\mathrm{rem}[U^{(2)}]=\frac{\sqrt2}{8}\partial_z\mathcal{E}_{A_v}^{[2]}[U^{(1)},U^{(1)}]$ közvetlenül meghatározza $\mathrm{rem}[U^{(2)}]$-t a kvadratikus Euler--Lagrange-forrásból, térbeli peremadatok invertálása nélkül. Az összeget $g_u(u)+g_v(v)$-n szimbolikusan kiértékelve $g_u$ és a $g_ug_v$ kereszttag kiesik, és $K_B(\partial_vg_v)^2$ marad; $F_+(z-c_st)+F_-(z+c_st)$-n kiértékelve pedig az $F_+F_-$ kereszttag minden $c_s>0$-ra azonosan elt\H{u}nik, és~\eqref{eq:flux-o2} adódik.
+\end{proof}
 
 \section{Anyaggal dúsított logaritmikus entrópia}
 \label{sec:sen}
@@ -358,34 +421,85 @@ $10^{6}$ & $3{,}14\times10^{12}$ & $115\,164$ & $0{,}421$ \\
 \label{fig:main}
 \end{figure}
 
+\subsection{Fókuszált szupertranszlációk, tömbi diszperzió és kontinuum-finomítás}
+\label{sec:refinement}
+
+A~\ref{prop:truncation}~állítás minden olyan megfigyelhet\H{o}re érvényes, amelynek eltolását az egyenletes ($\ell=0$) $H_{\mathrm{tot}}=\int(\dd^2\Omega/4\pi)\,P_v(\Omega)$ sarokterület-generátor állítja el\H{o}: ennek $\Delta v_{\mathrm{global}}=\lP^2/(\pi^2\kappa R)\ll a$ affin lépése egyenl\H{o} arányban osztja meg $\ln s$-t a Brillouin-zónán belüli és azon túli módusok között. Ha $-\Box_{D_4}$-et bármely véges hatótávú Symanzik-javított sémára cseréljük, $\omega_{\mathrm{BZ}}\sim 1/a$ változatlan marad. A kitüntetett $D_4$/éter-rendszerhez viszonyított aktív Lorentz-boostok az ellentétes nullirányokat reciprok módon skálázzák: egy koordinátatengely mentén $N_{\mathrm{BZ}}^{(+)}(\eta_b)N_{\mathrm{BZ}}^{(-)}(\eta_b)=[N_{\mathrm{BZ}}(0)]^2\propto R^2/a^2\propto s\ll s^2$ (és az aberrált 24-cella-lapokon is korlátos marad a szorzat), így az egyik kúp $N_{\mathrm{BZ}}^{(+)}\sim s$-ig való boostolása a metsz\H{o} kúpot $N_{\mathrm{BZ}}^{(-)}=\mathcal{O}(1)$-re nyomja le. Sem lokális sémajavítás, sem boost nem emeli tehát meg az $\tfrac12$-es plafont metsz\H{o} kúpokon rögzített $a=\ell_*$ mellett.
+
+\begin{proposition}[Fókuszált szupertranszlációs csomagok vs tömbi $D_4$-diszperzió]
+\label{prop:mesa}
+Egyetlen, folytonos szögkoordinátákkal ellátott bejöv\H{o} kúpon legyen $W(\Omega)$ sima, $2$-es spinsúlyú hullámcsomag egy $\theta_0\sim 2(a/R)^\alpha$ szögszélesség\H{u} $1-\cos\theta<u_0$ sapkán belül, párosítva egy olyan sima, lapos tetej\H{u} BMS-szuper\-transz\-lációval~\cite{CFP2018}, amelyre $\mathrm{supp}\,W$-n $f_S(\Omega)\equiv N_S=2/(3u_0)$ és $\int(\dd^2\Omega/4\pi)f_S=1$. Ekkor $[Q[f_S],b_{W,k}]=\allowbreak -k\omega_1N_Sb_{W,k}$ a teljes nemlineáris Raychaudhuri--Hilbert-téren teljesül ortogonális szög\-szivárgás nélkül, és az effektív csomag\-paraméter $s_{\mathrm{eff}}=s(\theta_0^2/4u_0)/N_S$, azaz $s_{\mathrm{eff}}\sim(R/\lP)^2(a/R)^{2\alpha}$. Rögzített $a\sim\ell_*$ és $k_{\min}\sim\theta_0^{-1}$ paraxiális IR-küszöb mellett
+\begin{equation}
+\frac{N_{\mathrm{BZ}}}{s_{\mathrm{eff}}}\propto\left(\frac{R}{a}\right)^{2\alpha-1},\qquad
+\frac{s_{\mathrm{eff}}}{k_{\min}}\propto\left(\frac{R}{a}\right)^{2-3\alpha}.
+\label{eq:window}
+\end{equation}
+Az $\tfrac12<\alpha<\tfrac23$ tartományban mindkét arány divergál $R/a\to\infty$ esetén, és a~\eqref{eq:wbz} irányfügg\H{o} levágás $100\%$-ban visszaadja a csomag saját kontinuum párfázisát (\ref{fig:v13}c.~ábra). Ha azonban a csomagot $\sim R$ távolságon át a~\eqref{eq:disp-exp} tömbi sémával terjesztjük, $k\sim s_{\mathrm{eff}}$-nél a felhalmozódó diszperziós fázis
+\begin{equation}
+\delta\phi_{\mathrm{disp}}\sim R\,a^2\bigl(s_{\mathrm{eff}}\omega_1\bigr)^3\propto\left(\frac{R}{a}\right)^{4-6\alpha}=\left(\frac{R}{a}\right)^{2(2-3\alpha)}\longrightarrow\infty,
+\label{eq:disp-clash}
+\end{equation}
+ami minden $\alpha<\tfrac23$-ra divergál (köbösen anizotrop része $\propto(R/a)^{4-7\alpha}$). Az egykúpos kinematikus fókuszálás és a javítatlan négydimenziós $-\Box_{D_4}$ tömbi terjedés tehát nem valósítható meg egyszerre rögzített $a=\ell_*$ mellett.
+\end{proposition}
+
+\begin{proof}
+Mivel $\mathrm{supp}\,W$-n $f_S(\Omega)\equiv N_S$, a pontonkénti $[P_v(\Omega),\sigma_{AB}(v',\Omega')]\propto\partial_v\delta(v-v')\delta^2(\Omega,\Omega')$ nyíráskommutátor kiemeli $N_S$-t a szögintegrál elé a teljes Hilbert-téren, elkerülve az éles szöglevágások UV-szivárgását. A $\theta_0$ sapkában lév\H{o} $s=2$ harmonikusok leszámlálása~\eqref{eq:window}-t adja. A~\eqref{eq:disp-exp}-b\H{o}l adódó $\Delta\omega\sim a^2\omega^3$ eltolást $\omega=s_{\mathrm{eff}}\omega_1\propto a^{-1}(R/a)^{1-2\alpha}$-nál $R$ úthosszon kiértékelve~\eqref{eq:disp-clash}-t kapjuk; mivel $4-6\alpha=2(2-3\alpha)$, a $\delta\phi_{\mathrm{disp}}\ll1$ és az $s_{\mathrm{eff}}\gg k_{\min}$ feltételnek nincs közös megoldása.
+\end{proof}
+
+\begin{proposition}[Kontinuum-finomítás, $a\to0$]
+\label{prop:continuum}
+Ha $a$-t rögzített fizikai $G_N$ és $R$ mellett nullához tartó regulátorként kezeljük, legyen $\rho=N_{\mathrm{BZ}}/s=a_{\mathrm{crit}}/a$, ahol $a_{\mathrm{crit}}=(\omega_{\mathrm{BZ}}a)\lP^2/(\pi\kappa R)$. $N=\lfloor\rho s\rfloor$ és $\rho>0$ esetén~\eqref{eq:pairsum} parciális összegzése:
+\begin{equation}
+1-\frac{\mathrm{Im}\,S_N}{\mathrm{Im}\,S_\infty}=\frac{\cos(2\rho+1/s)}{4\rho^2\bigl[1+\ln(s/2)\bigr]}+\mathcal{O}\!\left(\frac{1}{\rho^2s^2\ln s},\frac{1}{\rho^3\ln s}\right)=\mathcal{O}(a^2)\longrightarrow0.
+\label{eq:abel}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Az Abel-féle parciális összegzést a $\sum_{k>N}e^{-2ik/s}/k^2$ farokra alkalmazva, a $\sum_{m=N+1}^{k}\sin(2m/s)=\allowbreak[\cos((2N+1)/s)-\allowbreak\cos((2k+1)/s)]/\allowbreak[2\sin(1/s)]$ azonossággal kiemel\-het\H{o} a $\cos((2N+1)/s)/\allowbreak[2(N+1)^2\sin(1/s)]$ peremtag, míg a maradék $\mathcal{O}(s/N^3)$. \eqref{eq:nonpert}-gyel osztva~\eqref{eq:abel} adódik.
+\end{proof}
+
+Már $\rho=1$-nél ($a=a_{\mathrm{crit}}$) a globális párösszeg $99{,}78\%$-ban adja vissza $\mathrm{Im}\,S_\infty$-et $s=10^6$ mellett, és $99{,}98\%$-ban $s=\pi\times10^{76}$ mellett (\ref{fig:v13}d.~ábra). A~\eqref{eq:pairsum} összeggel szemben az $\int_{a^2}^{r_H^2}\dd\tau/\tau$ kontinuum sajátid\H{o}-integrálban a $\ln A_H$ együtthatója független a rögzített $\tau_{\min}=\ell_*^2$ UV-levágástól, a hosszú hullámhosszú ($ak\ll1$) terjedés pedig csak $\mathcal{O}(a^2k^2)$ fáziseltolást szenved ($\sim10^{-108}$ a $k=1\,\mathrm{kpc}^{-1}$ skálán $a=\ell_*$ mellett).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_paper33_onshell_and_refinement_hu.pdf}
+\caption{(a)~A normált $1-c_s^2$ transzverzális jet-determináns, \eqref{eq:detMuu}, és a $((1-c_s)/(1+c_s))^2$ kimen\H{o}/bejöv\H{o} kvadratikus akusztikus fluxusarány, \eqref{eq:flux-o2}; mindkét akadály kizárólag $c_s=1$-nél t\H{u}nik el. (b)~Explicit $C^\infty$ fénykúpon láthatatlan megoldás $\mathcal{N}_+$-on $\mathcal{Q}_0=1$, $K_B=c_s=\tfrac12$ mellett (\ref{prop:counterexample}~állítás): a kúpon belüli perturbációk azonosan elt\H{u}nnek, miközben $8\pi G_NT_{vv}^{(1)}|_{\mathcal{N}_+}\neq0$. (c)~Rögzített $a=\ell_*$ mellett a globális ($\ell=0$) párösszeg $\tfrac12$-hez tart, míg egy fókuszált mesa-szupertranszlációs csomag ($\alpha=\tfrac{7}{12}$) egyetlen kúpon kinematikusan $1$-hez tart, de nagy tömbi $-\Box_{D_4}$ diszperziós fázist halmoz fel (\ref{prop:mesa}~állítás). (d)~$a\to0$ kontinuum-finomítás mellett az $|1-\mathrm{Im}\,S_N/\mathrm{Im}\,S_\infty|$ maradék hiba a~\eqref{eq:abel} $\mathcal{O}(\rho^{-2})=\mathcal{O}(a^2)$ burkát követi.}
+\label{fig:v13}
+\end{figure}
+
 \section{Diszkusszió}
 \label{sec:discussion}
 
-A~\ref{tab:status}.~táblázat logikai státusz szerint rendezi az eredményeket. A~\ref{sec:d4}.~szakasz rácsállításai és a~\eqref{eq:lerch}--\eqref{eq:half} zárt alakok a kimondott feltevések mellett tételek. A vákuumszektor-lemma pontos, de elemi. A~\ref{prop:transverse}~állítás pontos, héjon kívüli számítás; fizikai olvasata, hogy az egykúpos redukció nem m\H{u}ködik, a~\ref{rem:onshell}~megjegyzés nyitott, héjon vett kérdését\H{o}l függ. Az anyaggal dúsított együtthatók Sen képletéb\H{o}l következnek, de a sorok többsége arra vonatkozó feltevéseken is nyugszik, hogy mely mez\H{o}k könny\H{u}ek. A gravitínó normálását a~\cite{ChristensenDuff1978,Sen2013} munkákkal még össze kell vetni.
+A~\ref{tab:status}.~táblázat logikai státusz szerint rendezi az eredményeket. A~\ref{sec:d4}.~szakasz rácsállításai, a~\ref{sec:onshell}.~szakasz héjon vett karakterisztikus tételei és az~\ref{sec:pairs}.~szakasz párösszeg-korlátai a kimondott feltevések mellett bizonyított tételek. A~\ref{prop:jet}--\ref{prop:luminal}~állítások együtt eldöntik a~\ref{prop:transverse}~állítás által felvetett kétkúpos kérdést: az általános \AeST{} ($c_s^2\neq1$ vagy $\mathcal{Q}_0\neq0$) nem záródik két metsz\H{o} fénykúp bels\H{o} adatain, míg $\mathcal{Q}_0=0$ körül a kimen\H{o} sugárzó hullámok másodrendben pontosan a $c_s=1$ luminális pontban csatolódnak le. Hasonlóképpen, a~\ref{prop:truncation}--\ref{prop:continuum}~állítások szétválasztják a rögzített rácsrezsimet ($a=\ell_*$), ahol a globális $\ell=0$ párösszeget felülr\H{o}l $\tfrac12$ korlátozza, az egykúpos szögfókuszálás pedig ütközik a javítatlan tömbi $-\Box_{D_4}$-diszperzióval, az $\mathcal{O}(a^2)$ szerint konvergáló kontinuum-regulátor határértékt\H{o}l ($a\to0$). Az anyaggal dúsított entrópiaegyütthatók Sen kontinuum-képletéb\H{o}l következnek explicit könny\H{u}mez\H{o}-feltevések mellett; a gravitínó normálását a~\cite{ChristensenDuff1978,Sen2013} munkákkal még össze kell vetni.
 
-\begin{table}[t]
+\begin{table}[!htb]
 \centering
 \caption{A f\H{o} eredmények logikai státusza.}
 \label{tab:status}
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
 \toprule
 Eredmény & Státusz & F\H{o} fenntartás \\
 \midrule
 Gyökfelbontás, hullámséma, gyémántpontszámok (\ref{prop:split}--\ref{prop:diamond}~állítás) & bizonyított & a Lorentz-felbontás kitüntetett rendszert igényel (\ref{rem:anisotropy}~megj.) \\
 $|\partial\mathcal B|$ területtörvénye & pontszámlálás & az entrópiához feltételezett $d_{\mathrm{loc}}$ kell (\ref{rem:area}~megj.) \\
 Az \AeST{} vákuumszektora (\ref{lem:vacuum}~lemma) & bizonyított & kizárja a kozmológiai és a MOND-ágat \\
-Transzverzális tagok $T_{vv}$-ben (\ref{prop:transverse}~állítás) & pontos, héjon kívül & a héjon vett kiküszöbölés nyitott (\ref{rem:onshell}~megj.) \\
+Transzverzális tagok $T_{vv}$-ben (\ref{prop:transverse}~állítás) & pontos, héjon kívül & semmilyen valós $K_B$-re nem nulla \\
+Metsz\H{o} kúpos \AeST{} nem-záródás $c_s^2\neq1$ vagy $\mathcal{Q}_0\neq0$ esetén (\ref{prop:jet}, \ref{prop:counterexample}~áll.) & bizonyított (no-go) & homogén órahátterek körül linearizálva \\
+Kvadratikus fluxuszáródás $\mathcal{Q}_0=0$, $c_s=1$ mellett (\ref{prop:luminal}~állítás) & bizonyított (feltételes) & síkbeli $1+1\mathrm{D}$; szekuláris zérusmódusok és magasabb $\hat{\mathcal F}$-tagok nélkül \\
 Anyaggal dúsított $\ln A_H$-létra (\ref{tab:ladder}.~táblázat) & \cite{Sen2013} alapján számolt & könny\H{u}mez\H{o}-feltevések; gravitínó normálása \\
-A párösszeg rácsos levágása (\ref{prop:truncation}~állítás) & bizonyított & $\kappa$ módusbázis-állandó; az $\ell_*$ referenciaskála bemenet \\
+Rögzített rácsos globális párösszeg $\to\tfrac12$ (\ref{prop:truncation}~állítás) & bizonyított & boost- és lokálisséma-invariáns; $\ell_*$ küls\H{o} bemenet \\
+Fókuszált mesa-csomagok vs tömbi $-\Box_{D_4}$-diszperzió (\ref{prop:mesa}~állítás) & bizonyított & az egykúpos kinematikus visszanyerés ütközik a javítatlan tömbi sémával \\
+Kontinuum-finomítás $a\to0$ (\ref{prop:continuum}~állítás) & bizonyított & a kontinuum módusösszeg $\mathcal{O}(a^2)$ konvergenciája; diszkrét $D_4$-algebra nyitott \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Három probléma marad nyitva. Az els\H{o}, hogy az \AeST-kényszer a téregyenletek felhasználása után záródik-e két metsz\H{o} kúp adatain; ez jól definiált karakterisztikus kezdetiérték-probléma. A második az \AeST-vektor h\H{o}magjának kiszámítása Schwarzschild-horizonton, a luminális és a $J_\mu\approx0$ idealizáció nélkül. A harmadik, hogy egy Lorentz-féle $D_4$-rács finomítható-e $a\to0$ felé úgy, hogy meg\H{o}rizze a~\cite{Chandrasekaran2026}~munka fénykúp-algebráját. A~\ref{prop:truncation}~állítás szerint egy rögzített, $\ell_*$ skálájú rács nem adhatja vissza az újraösszegzett páramplitúdót.
+Két f\H{o} kérdés marad nyitva. Az els\H{o} az \AeST{} vektor--skalár rendszer h\H{o}magjának kiszámítása Schwarzschild-horizonton, a~\ref{tab:ladder}.~táblázat 4a--4b. sorában használt luminális ($c_s=1$) és $J_\mu\approx0$ idealizáció nélkül. A második, hogy egy diszkrét Lorentz-féle $D_4$-kinematika megvalósíthatja-e közvetlenül a rácson a~\cite{Chandrasekaran2026}~munka sarokalgebráját és a Lichnerowicz-zérusmódusok leszámlálását, illetve kiküszöbölheti-e a fókuszált hullámcsomagokat akadályozó tömbi $\mathcal{O}(a^2k^4)$ diszperziót (\ref{prop:mesa}~állítás).
 
 \paragraph{Kód és adatok elérhet\H{o}sége.}
-A cikkhez tartozó tároló (1.1.0-s változata archiválva: \href{https://doi.org/10.5281/zenodo.24588544}{10.5281/zenodo.24588544}) három szkriptet tartalmaz. A \path{scripts/verify_paper33_null_cone_24cell_aest_bridge.py} a~\ref{sec:d4}--\ref{sec:sen}.~szakaszt ellen\H{o}rzi; Gauss-csillapítási blokkja az 1.1-es változat játékmodelljére vonatkozik, és itt nem használjuk. A \path{scripts/verify_paper33_v12_addenda.py} az 1.2-es változat minden új vagy javított állítását ellen\H{o}rzi, köztük a stabilizátorcsoportot, a gyémántbizonyítást, a gravitínós sorokat és az~\ref{sec:pairs}.~szakaszt. A \path{scripts/generate_paper33_figures.py} az~\ref{fig:main}.~ábrát állítja el\H{o}. Mindhárom egy percen belül lefut NumPy, SciPy, SymPy, mpmath és Matplotlib mellett.
+A cikkhez tartozó tároló (1.1.0-s változata archiválva: \href{https://doi.org/10.5281/zenodo.24588544}{10.5281/zenodo.24588544}) az 1.3-as változatban öt szkriptet tartalmaz. A \path{scripts/verify_paper33_null_cone_24cell_aest_bridge.py} a~\ref{sec:d4}--\ref{sec:sen}.~szakaszt ellen\H{o}rzi; Gauss-csillapítási blokkja az 1.1-es változat játékmodelljére vonatkozik, és itt nem használjuk. A \path{scripts/verify_paper33_v12_addenda.py} az 1.2-es változat kiegészítéseit ellen\H{o}rzi (stabilizátorcsoport, gyémántbizonyítás, gravitínós sorok és a~\ref{prop:truncation}~állítás). A \path{scripts/verify_paper33_double_null_onshell_closure.py} a~\ref{sec:onshell}.~szakaszt ellen\H{o}rzi (\ref{prop:jet}--\ref{prop:luminal}~állítás, beleértve a~\ref{prop:counterexample}~állítás nyolcadrend\H{u} véges differenciás PDE-id\H{o}fejl\H{o}dését). A \path{scripts/verify_paper33_half_phase_resolution.py} az~\ref{sec:refinement}.~szakaszt ellen\H{o}rzi (\ref{prop:mesa}--\ref{prop:continuum}~állítás). A \path{scripts/generate_paper33_figures.py} az~\ref{fig:main}. és a~\ref{fig:v13}.~ábrát állítja el\H{o}. Mind az öt nagyjából egy perc alatt lefut NumPy, SciPy, SymPy, mpmath és Matplotlib mellett.
 
 \begin{thebibliography}{99}\small
 \setlength{\itemsep}{2pt}
@@ -419,6 +533,12 @@ L.~Freidel, M.~Geiller, and D.~Pranzetti, ``Edge modes of gravity.\ Part~I. Corn
 
 \bibitem{Chandrasekaran2026}
 V.~Chandrasekaran, ``An algebraic quantization of gravity from the null cone,'' arXiv:2611.34924 (2026).
+
+\bibitem{Rendall1990}
+A.~D.~Rendall, ``Reduction of the characteristic initial value problem to the Cauchy problem and its applications to the Einstein equations,'' Proc.\ R.\ Soc.\ Lond.\ A \textbf{427}, 221 (1990).
+
+\bibitem{StewartWalker1974}
+J.~M.~Stewart and M.~Walker, ``Perturbations of space-times in general relativity,'' Proc.\ R.\ Soc.\ Lond.\ A \textbf{341}, 49 (1974).
 
 \bibitem{Sen2013}
 A.~Sen, ``Logarithmic corrections to Schwarzschild and other non-extremal black hole entropy in different dimensions,'' JHEP \textbf{04}, 156 (2013), arXiv:1205.0971.
