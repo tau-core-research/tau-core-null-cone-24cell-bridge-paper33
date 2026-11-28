@@ -4,8 +4,7 @@
 **Hungarian title:** *Fénykúpos kvantumgravitáció a vákuumon túl: D4 null-kinematika, éter–skalár–tenzor kényszercsatolások és anyaggal dúsított logaritmikus entrópia*
 
 **Author:** Jozsef Olcsak (ORCID [0009-0003-7311-6522](https://orcid.org/0009-0003-7311-6522))
-**Working version:** 1.3 (28 November 2026, not yet released)
-**Last archived release:** v1.1.0, Zenodo DOI [10.5281/zenodo.24588544](https://doi.org/10.5281/zenodo.24588544) · concept DOI [10.5281/zenodo.24587907](https://doi.org/10.5281/zenodo.24587907)
+**Current archived release:** v1.3.0 (28 November 2026), Zenodo DOI [10.5281/zenodo.24633955](https://doi.org/10.5281/zenodo.24633955) · concept DOI [10.5281/zenodo.24587907](https://doi.org/10.5281/zenodo.24587907) (earlier releases: v1.2.0 [10.5281/zenodo.24606740](https://doi.org/10.5281/zenodo.24606740), v1.1.0 [10.5281/zenodo.24588544](https://doi.org/10.5281/zenodo.24588544))
 
 ## What the paper does
 
